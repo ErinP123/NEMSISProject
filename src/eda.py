@@ -14,6 +14,8 @@ def eda_graph(df):
     plt.show()
 
 def main():
-    df=pd.read_pickle('data/events_renamed.pickle')
+    df=pd.read_pickle('../data/events_renamed.pickle')
     eda_graph(df)
 
+if __name__ == "__main__":
+    main()

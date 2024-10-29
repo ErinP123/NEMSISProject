@@ -1,8 +1,5 @@
 # Nemsis Data Dictionary
 
-import pandas as pd
-
-
 def data_dict(key_name=None):
     """
     Prints the definition of a specified key in the Nemsis Data Dictionary, or all key-value pairs if no key is provided.
@@ -102,7 +99,13 @@ def data_dict(key_name=None):
     # Print all terms if no specific key is provided
     if key_name is None:
         for k, v in dictionary.items():
-            print(f"{k}: {v}")
+            print(f"{k}: {v}\n")
     else:
         # Print the definition for the specified key or a message if key is not found
         print(dictionary.get(key_name, "Key not found in the Nemsis Data Dictionary."))
+
+def main():
+    data_dict(None)
+
+if __name__ == "__main__":
+    main()
