@@ -17,3 +17,5 @@ def main():
     df=pd.read_pickle('data/events_renamed.pickle')
     eda_graph(df)
 
+if __name__ == "__main__":
+    main()
