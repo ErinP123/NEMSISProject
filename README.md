@@ -10,8 +10,7 @@ It is a repository for EMS data from across the US.
 >NEMSIS is a collaborative system to improve prehospital patient care through the standardization, aggregation, and utilization of point of care EMS data at a local, state, and national level. 
   
 ### [Project Purpose](docs/draft.md)
-We seek to replicate the data analysis conducted in the [referenced study](docs/Summary_Differences_OHCA_Urban_rural.md).
-We further seek to incorporate additional features of interest to the project stakeholders. 
+We seek to replicate the data analysis conducted in the [referenced study](docs/Summary_Differences_OHCA_Urban_rural.md). This analysis primarily considers the difference in outcomes between rural and non-rural settings cardiac arrest patients. We further seek to incorporate additional features of interest to the project stakeholders. 
 
 ### Project Steps and Progress
 1. [Request Data](https://nemsis.org/using-ems-data/request-research-data/)  
