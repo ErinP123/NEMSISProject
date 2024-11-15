@@ -17,9 +17,13 @@ We further seek to incorporate additional features of interest to the project st
 1. [Request Data](https://nemsis.org/using-ems-data/request-research-data/)
    We are working with 2022 dataset.
 3. Data Cleaning 
-   We initally worked with data output from https://github.com/ds5500/project-aaronfihn
+   We initally worked with data output from [Aaron Fihn's Repo](https://github.com/ds5500/project-aaronfihn)
    Improved data processing processes to be added.
 5. [Exploratory Data Analysis](/eda.md)
-6. [Project Proposal](docs/draft.md)
-7. Project Presentation
+   To be revisited with revamped dataset
+7. [Project Proposal](docs/draft.md)
+8. Project Presentation
    To Do
+
+### Notes on Collaboration
+Conversations about the dataset as well as essential features with the project stakeholders as well as the other student team have been critical.
