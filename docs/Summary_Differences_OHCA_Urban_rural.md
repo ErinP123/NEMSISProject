@@ -56,7 +56,7 @@ Sections pulled from abstract with additional notes from the reader
 - Analysis performed on 47,666 complete records
 - Rural OHCA patients had 19% lower chance of ROSC than urban after controlling for other factors(what are those other factors, check tabel 2)
 ### Conclusions
-In this national sample of EMS-treated OHCAs, rural patients had lower odds of a favorable outcome (e.g., ROSC or presumptively alive) compared to those in urban settings.
+>In this national sample of EMS-treated OHCAs, rural patients had lower odds of a favorable outcome (e.g., ROSC or presumptively alive) compared to those in urban settings.
 #### Notes
 
 ### Notes on Limitations
