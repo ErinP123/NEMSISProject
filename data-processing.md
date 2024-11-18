@@ -35,15 +35,10 @@ In addition, the hope is that with small adjustments to the Makefile and shell s
 - [x]  TO DO - redo txt to csv with pipe delimiter 
 I think that using comma separators is an issue in the medication table (as Tristan suggested it might). When building the db I am getting additional unexpected columns. My guess is that multiple medications are included in a single field and separated by comma's. Need to re-run all of this and instead of comma convert from '~|~' to '|' (pipe separated).
 (redoing this now 11/17 3:37 so will also hopefully address the issue of missing table)
-- [ ]  TO DO - I could not get this to make the database in a different directory than where the csv's were. it's probably something dume.
-- [ ]  TO DO - If there is a way to get it to print out progress, that would be helpful...
-<<<<<<< 9-dataneeds
+- [ ]  TO DO - I could not get this to make the database in a different directory than where the csv's were. it's probably something dumb.
 - [ ]  TO DO - Shell script Not working from Makefile
-I had to run this from terminal and could not get a makefile command to work. It does seem to work when you run it from the terminal. 
-=======
+I had to run this from terminal and could not get a makefile command to work. It does seem to work when you run it from the terminal. follow directions in how-to-build 
 - [x] TO DO - add .schema 'tablename' after each import in the shell script
-- [ ]  TO DO - Not working from Makefile
-I had to run shell script from terminal and could not get a makefile command to work. It does seem to work when you run it from the terminal. 
 - [x]  TO DO - Fix FACTPCRALCOHOLDRUGUSEINDICATOR.csv
 Had the wrong filepath in the script so didn't load as a table.
 - [ ]  TO DO - make script to add tables to a built database
