@@ -21,11 +21,11 @@ We seek to replicate the data analysis conducted in the [referenced study](docs/
 3. Data Cleaning   
    We initally worked with data output from [Aaron Fihn's Repo](https://github.com/ds5500/project-aaronfihn)
    After putting the data into his data/raw folder to get a usable pickle file you can use 
-   ```
-   make
-   ```
    
-   Aaron Fin's data set did an excellent job at uncorrupting the files and demonstrating how to produce a working file, however his criteria for his project is far different than this one and ours needs to include more columns.  We expect to be able to update his make to uncorrupt the original zip and get the csvs we'll be working with. 
+   Aaron Fin's data set did an excellent job at uncorrupting the files and demonstrating how to produce a working file, however his criteria for his project is far different than this one and ours needs to include more tables and more features. 
+   
+   We are attempting to build a sqlite database with the additional tables needed. More on our ongoing data processing efforts [here](/data-processing.md).
+   
 4. [Exploratory Data Analysis](/eda.md)  
    Once we have the data we will need to move forward from this project we plan on making a data frame from a series of queries in our data base.  This has been far more combersome than previously anticipated (even if we were warned). Once we are able to produce a dataframe with key components of our analysis we will be able to run two sided t-tests using pre-authored python libraries. 
 5. [Project Proposal](docs/draft.md)  
