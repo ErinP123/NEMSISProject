@@ -1,18 +1,14 @@
-
 # first few sets of instructions in makefile from AFihn repo
 # instructions to uncorrupt, unzip, and turn from txt to csv
+$(unzipped_csvs) &: ./data/repaired/ASCII\ 2022_repaired.zip
+	unzip -jo "./data/repaired/ASCII 2022_repaired.zip" -d ./data/interim
+	touch -c ./data/interim/*
 
 # The zip file from NEMSIS is corrupted and must be repaired before unzipping
 ./data/repaired/ASCII\ 2022_repaired.zip: ./data/raw/ASCII\ 2022.zip
 	zip -FFfz "./data/raw/ASCII 2022.zip" --out "./data/repaired/ASCII 2022_repaired.zip"
 
-# unzip files
-$(unzipped_csvs) &: ./data/repaired/ASCII\ 2022_repaired.zip
-	unzip -jo "./data/repaired/ASCII 2022_repaired.zip" -d ./data/interim
-	touch -c ./data/interim/*
-
-
-unzipped_csvs := ./data/interim/ComputedElements.txt \
+unzipped_csvs = ./data/interim/ComputedElements.txt \
                 ./data/interim/EINJURY_01REF.txt \
                 ./data/interim/EPROCEDURES_03REF.txt \
                 ./data/interim/ESITUATION_09REF.txt \
@@ -56,7 +52,7 @@ unzipped_csvs := ./data/interim/ComputedElements.txt \
                 ./data/interim/Pub_PCRevents.txt
 
 # files based on article analysis and stakeholder interest
-target_tables := ./data/interim/Pub_PCRevents.txt \
+target_tables = ./data/interim/Pub_PCRevents.txt \
 				./data/interim/ComputedElements.txt \
 				./data/interim/FACTPCRARRESTROSC.txt \
 				./data/interim/FACTPCRARRESTWITNESS.txt \
@@ -80,7 +76,7 @@ target_tables := ./data/interim/Pub_PCRevents.txt \
 # add additional conversions if additional target_tables needed for analysis
 # this does take quite some time
 # Converting .txt files to .csv using sed (target_tables files)
-./data/csv/%.csv: ./data/interim/%.txt
+./data/csv/%.csv: ./data/interim/%.txt 
 	@echo "Converting $< to $@..."
 	@sed 's/~|~/|/g' $< > $@
 	@echo "Converted $< to $@"
@@ -88,10 +84,7 @@ target_tables := ./data/interim/Pub_PCRevents.txt \
 # Default rule to convert all .txt files in target_tables to .csv files
 csvs: $(patsubst ./data/interim/%.txt, ./data/csv/%.csv, $(target_tables))
 
-give_permissions:csvs
-	chmod -R a+x data/csv/
-
-database: give_permissions
+database: csvs
 	./src/make_DB.sh 
 
 clean:
