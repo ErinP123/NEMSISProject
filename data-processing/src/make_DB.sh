@@ -1,7 +1,7 @@
 #!/bin/sh
 # add additional files if a necessary table is missing
 
-chmod -R a+x data/csv/
+chmod -R a+x ../data/csv/
 cd ../data/csv
 sqlite3 NEMSIS2022.db <<EOF
 .mode csv

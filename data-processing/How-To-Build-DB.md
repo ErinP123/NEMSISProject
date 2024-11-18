@@ -31,8 +31,9 @@ Storage requirements:
 Note on Reducibility - We aimed to keep a significant portion of the data based on the fields that the stakeholder expressed interest in. A smaller scope is easily acheived by reducing the list of target_tables in the makefile and making paralel eidts in the make_DB.sh file in data-processing/src folder.
 
 ## 4. Import CSV's to SQL DB
-Note - Did I get the make command to work? If not the directions are to run ./make_DB.sh from terminal... waiting on latest csv conversion to try the make database command again
+cd into the src folder and run ./make_DB.sh from terminal... 
 
+Trying to get this make command to work... 
 `
     make database
 `
