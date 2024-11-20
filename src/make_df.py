@@ -30,9 +30,8 @@ def make_dict():
 def queryCE(con):
     '''Query ComputedElements for data excluding children or long run times'''
     con = sqlite3.connect('data/NEMSIS2022.db')
-    cursor = con.cursor()
     query="""
-    SELECT * FROM computed
+    SELECT  "'PcrKey'", "'ageinyear'", "'Urbanicity'", "'EMSSystemResponseTimeMin'" FROM computed
     WHERE CAST("'ageinyear'"  AS INT)> 18 AND CAST("'EMSSceneResponseTimeMin'" AS INT)< 60;
       """
     dfCE = pd.read_sql_query(query, con)
@@ -43,11 +42,12 @@ def queryPUBPCREVENTS(con):
     '''query PubPCR excluding injurys'''
     query="""
     SELECT * FROM PUB_PCREVENTS
-    WHERE AND ("'eArrest_01'" = 3001003 OR "'eArrest_01'" = 3001005)
-    AND "'eArrest_02'" != 9922005
-    AND ("'eDisposition_12"' = 4212013 OR "'eDisposition_12"' = 4212017 OR "'eDisposition_12"' = 4212023
-    OR "'eDisposition_12"' = 4212031 OR "'eDisposition_12"' = 4212033 OR "'eDisposition_12"' = 4212035
-   OR "'eDisposition_12" = 4212037);
+    WHERE  "'eArrest_01'" LIKE '%3001003%' OR "'eArrest_01'" LIKE '%3001005%'
+    AND "'eArrest_02'" != '9922005' 
+    AND ("'eDisposition_12'" LIKE '%4212013%' OR "'eDisposition_12'" LIKE '%4212017%' 
+    OR "'eDisposition_12'" LIKE '%4212023%' OR "'eDisposition_12'" LIKE '%4212031%' 
+    OR "'eDisposition_12'" LIKE '%4212033%' OR "'eDisposition_12'" LIKE '%4212035%' 
+    OR "'eDisposition_12'" LIKE '%4212037%');
 
 """
     dfPPCR = pd.read_sql_query(query, con)
@@ -133,6 +133,6 @@ def main():
 
     merged_df.to_pickle('data/merged_df.pkl')
     print("Merged DataFrame saved to 'data/merged_df.pkl'.")
-
+    con.close()
 if __name__ == "__main__":
     main()
