@@ -30,9 +30,8 @@ def make_dict():
 def queryCE(con):
     '''Query ComputedElements for data excluding children or long run times'''
     con = sqlite3.connect('data/NEMSIS2022.db')
-    cursor = con.cursor()
     query="""
-    SELECT * FROM computed
+    SELECT  "'PcrKey'", "'ageinyear'", "'Urbanicity'", "'EMSSystemResponseTimeMin'" FROM computed
     WHERE CAST("'ageinyear'"  AS INT)> 18 AND CAST("'EMSSceneResponseTimeMin'" AS INT)< 60;
       """
     dfCE = pd.read_sql_query(query, con)
@@ -133,6 +132,6 @@ def main():
 
     merged_df.to_pickle('data/merged_df.pkl')
     print("Merged DataFrame saved to 'data/merged_df.pkl'.")
-
+    con.close()
 if __name__ == "__main__":
     main()
