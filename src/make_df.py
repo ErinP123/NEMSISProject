@@ -1,9 +1,9 @@
 import sqlite3
 import pandas as pd
-
 import json
 
-con = sqlite3.connect('data/NEMSIS2022.db')
+con = sqlite3.connect('data-processing/data/csv/NEMSIS2022.db')
+'''
 def make_dict():
     
     #Get Tables
@@ -25,14 +25,14 @@ def make_dict():
     print(f"Database schema is saved to {output_file}")
 
     con.close()
-   
+'''
 
 def queryCE(con):
     '''Query ComputedElements for data excluding children or long run times'''
     con = sqlite3.connect('data/NEMSIS2022.db')
     cursor = con.cursor()
     query="""
-    SELECT * FROM computed
+    SELECT * FROM `'computed'`
     WHERE CAST("'ageinyear'"  AS INT)> 18 AND CAST("'EMSSceneResponseTimeMin'" AS INT)< 60;
       """
     dfCE = pd.read_sql_query(query, con)
@@ -120,7 +120,7 @@ def main():
     dfFactMedication = pd.read_pickle('data/dfFactMedication.pkl')
     dfFactProcedure = pd.read_pickle('data/dfFactProcedure.pkl')
     dfFactVital = pd.read_pickle('data/dfFactVital.pkl')
-
+    '''
     print("Merging Files...")
     merged_df = dfCE.merge(dfPPCR, on='PcrKey', how='outer')
     merged_df = merged_df.merge(dfFactPCRA, on='PcrKey', how='outer')
@@ -133,6 +133,6 @@ def main():
 
     merged_df.to_pickle('data/merged_df.pkl')
     print("Merged DataFrame saved to 'data/merged_df.pkl'.")
-
+    '''
 if __name__ == "__main__":
     main()

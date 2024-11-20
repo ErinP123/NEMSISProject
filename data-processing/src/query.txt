@@ -1,0 +1,62 @@
+'''
+SELECT 
+    Computed.PcrKey, 
+    Computed.Ageinyear, 
+    Computed.EMSSystemResponseTimeMin, 
+    Computed.Urbanicity, 
+    PUB_PCREVENTS.eArrest_01, 
+    PUB_PCREVENTS.eArrest_02, 
+    PUB_PCREVENTS.eArrest_05, 
+    PUB_PCREVENTS.eArrest_11, 
+    PUB_PCREVENTS.eArrest_16, 
+    PUB_PCREVENTS.eArrest_17, 
+    PUB_PCREVENTS.eArrest_18, 
+    PUB_PCREVENTS.Disposition_12,
+    PUB_PCREVENTS.eDisposition_19, 
+    PUB_PCREVENTS.eOutcome_01,
+    PUB_PCREVENTS.eOutcome_02, 
+    PUB_PCREVENTS.ePatient_13, 
+    PUB_PCREVENTS.eResponse_15, 
+    PUB_PCREVENTS.eScene_08,
+    PUB_PCREVENTS.eScene_09, 
+    PUB_PCREVENTS.eSituation_02, 
+    PUB_PCREVENTS.eSituation_13, 
+    FACTPCRARRESTRESUSCITATION.eArrest_03, 
+    FACTPCRARRESTWITNESS.eArrest_04, 
+    FACTPCRARRESTCPRPROVIDED.eArrest_09, 
+    FACTPCRARRESTROSC.eArrest_12, 
+    FACTPCRMEDICATION.eMedications_03, 
+    FACTPCRPROCEDURE.eProcedures_03, 
+    FACTPCRVITAL.eVitals_06
+FROM 
+    ComputedElements
+JOIN PUB_PCREVENTS 
+    ON ComputedElements.PcrKey = PUB_PCREVENTS.PcrKey
+JOIN FACTPCRARRESTRESUSCITATION
+    ON ComputedElements.PcrKey = FACTPCRARRESTRESUSCITATION.PcrKey
+JOIN FACTPCRARRESTWITNESS
+    ON ComputedElements.PcrKey = FACTPCRARRESTWITNESS.PcrKey
+JOIN FACTPCRARRESTCPRPROVIDED
+    ON ComputedElements.PcrKey = FACTPCRARRESTCPRPROVIDED.PcrKey
+JOIN FACTPCRARRESTROSC
+    ON ComputedElements.PcrKey = FACTPCRARRESTROSC.PcrKey
+JOIN FACTPCRMEDICATION
+    ON ComputedElements.PcrKey = FACTPCRMEDICATION.PcrKey
+JOIN FACTPCRPROCEDURE
+    ON ComputedElements.PcrKey = FACTPCRPROCEDURE.PcrKey
+JOIN FACTPCRVITAL
+    ON ComputedElements.PcrKey = FACTPCRVITAL.PcrKey
+WHERE 
+    CAST(ComputedElements.Ageinyear AS INTEGER) > 18
+    AND ComputedElements.Ageinyear IS NOT NULL
+    AND CAST(ComputedElements.EMSSystemResponseTimeMin AS INTEGER) < 60
+    AND ComputedElements.EMSSystemResponseTimeMin AS INTEGER IS NOT NULL
+    AND PUB_PCREVENTS.eArrest_01 = 'SOME code for cardiac arrest' 
+    AND PUB_PCREVENTS.eArrest_01 IS NOT NULL
+    AND PUB_PCREVENTS.eArrest_02 = 'some codes that means no trauma/injury' 
+    AND PUB_PCREVENTS.eArrest_02 IS NOT NULL
+    AND PUB_PCREVENTS.eDisposition_12 = 'some codes that means the EMS transported patient' 
+    AND PUB_PCREVENTS.eDisposition_12 IS NOT NULL
+    AND PUB_PCREVENTS.eSituation_02 = 'some codes that mean no injury'
+    AND PUB_PCREVENTS.eSituation_02 IS NOT NULL;
+'''
