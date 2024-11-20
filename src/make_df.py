@@ -35,7 +35,7 @@ def queryCE():
     cursor = con.cursor()
     query="""
     SELECT * FROM computed
-    WHERE "'ageinyear'" > 18 AND "'EMSSceneResponseTimeMin'" < 60;
+    WHERE CAST("'ageinyear'" > 18 AS INT) AND CAST("'EMSSceneResponseTimeMin'" AS INT)< 60;
       """
     dfCE = pd.read_sql_query(query, con)
     dfCE.to_pickle('data/dfCE.pkl')
