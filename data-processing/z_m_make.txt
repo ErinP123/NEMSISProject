@@ -1,0 +1,23 @@
+
+database: csvs
+	./src/make_DB.sh 
+
+# Rule to generate pickle from the database
+data/merged_df.pkl: database ./src/make_df.py
+	@echo "Creating pickle file (merged_df.pkl) using the database..."
+	@python ./src/make_df.py
+	@echo "Pickle file (merged_df.pkl) created successfully."
+
+# Rule to impute missing values for binary outcomes
+data/imputed_merged_df.pkl: data/merged_df.pkl ./src/binary_outcome_impute.py
+	@echo "Imputing missing values using binary_outcome_impute.py..."
+	@python ./src/binary_outcome_impute.py
+	@echo "Imputed pickle file (imputed_merged_df.pkl) created successfully."
+
+# Rule to execute both pickle creation and imputation
+impute: data/imputed_merged_df.pkl
+
+# Default rule to prepare the database, create pickle, and impute missing values
+all: database data/merged_df.pkl impute
+
+find ./data/ -type f -name '*.pkl' -delete
