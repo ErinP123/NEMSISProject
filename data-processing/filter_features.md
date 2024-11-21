@@ -52,6 +52,11 @@ We included the following codes
 
 ### Was CPR Attempted? 
 We only incuded cases where CPR was attempted 
+- Table : FACTPCRARRESTRESUSCITATION
+    - eArrest_03
+        - 3003001
+        - 3003003
+        - 3003005
 
 
 
