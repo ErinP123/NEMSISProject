@@ -32,6 +32,7 @@ This script creates a sqlite database from the converted csv's. To choose differ
 In addition, the hope is that with small adjustments to the Makefile and shell script file that this work is easily modifiable (can include more tables, fewer tables, or be run for different years of NEMSIS data).
 
 ## To Do List
+Some of this will be done for this project and some will be ways other's can build on this work.
 - [x]  TO DO - redo txt to csv with pipe delimiter 
 I think that using comma separators is an issue in the medication table (as Tristan suggested it might). When building the db I am getting additional unexpected columns. My guess is that multiple medications are included in a single field and separated by comma's. Need to re-run all of this and instead of comma convert from '~|~' to '|' (pipe separated).
 (redoing this now 11/17 3:37 so will also hopefully address the issue of missing table)
@@ -40,9 +41,12 @@ I think that using comma separators is an issue in the medication table (as Tris
 I had to run this from terminal and could not get a makefile command to work. It does seem to work when you run it from the terminal. follow directions in how-to-build 
 - [x] TO DO - add .schema 'tablename' after each import in the shell script
 - [x]  TO DO - Fix FACTPCRALCOHOLDRUGUSEINDICATOR.csv
+- [x]  TO DO - Add FACTPCRARRESTRHYTHMDESTINATION.csv and .import to DB for missing eArrest_17
 Had the wrong filepath in the script so didn't load as a table.
-- [ ]  TO DO - make script to add tables to a built database
+- [ ]  TO DO - make script to easily add tables to a built database
+- [ ]  TO DO - clean up table names to take out " ' " - this requires changing the query scripts as well
+- [ ] TO DO - trim spaces from attributes to ensure that there are no spaces and that Queries don't need to include wildcard indicators
 - [ ]  TO DO - Attribution
-I think I have read the entire internet. Find the critical elements that guided me beyond conversations with other group and the 
+I think I have read the entire internet. Find the critical elements that guided me beyond conversations with other group and the... make attribution md file with the helpful resources used? 
 - [ ]  TO DO - Optimization
 Research ways to optimize the slow steps - making csv's and building the db... found some things about doing this faster but didn't understand them so didn't use them yet. Seems like PRAGMA statements? https://sqlite.org/forum/info/a48a944442d5ed5a. https://avi.im/blag/2021/fast-sqlite-inserts/
