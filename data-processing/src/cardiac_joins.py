@@ -1,0 +1,63 @@
+import sqlite3
+import pandas as pd
+
+
+# Create your connection.
+filepath = 'data-processing/data/csv/NEMSIS2022.db'
+con = sqlite3.connect(filepath)
+query = '''
+SELECT 
+    computed.`'PcrKey'`,
+    computed.`'Ageinyear'`, 
+    computed.`'EMSSystemResponseTimeMin'`, 
+    computed.`'Urbanicity'`, 
+    PUB_PCREVENTS.`'eArrest_01'`, 
+    PUB_PCREVENTS.`'eArrest_02'`, 
+    PUB_PCREVENTS.`'eArrest_05'`, 
+    PUB_PCREVENTS.`'eArrest_11'`, 
+    PUB_PCREVENTS.`'eArrest_16'`,  
+    PUB_PCREVENTS.`'eArrest_18'`, 
+    PUB_PCREVENTS.`'eDisposition_12'`,
+    PUB_PCREVENTS.`'eDisposition_19'`, 
+    PUB_PCREVENTS.`'eOutcome_01'`,
+    PUB_PCREVENTS.`'eOutcome_02'`, 
+    PUB_PCREVENTS.`'ePatient_13'`, 
+    PUB_PCREVENTS.`'eResponse_15'`, 
+    PUB_PCREVENTS.`'eScene_08'`,
+    PUB_PCREVENTS.`'eScene_09'`, 
+    PUB_PCREVENTS.`'eSituation_02'`, 
+    PUB_PCREVENTS.`'eSituation_13'`, 
+    FACTPCRARRESTRESUSCITATION.`'eArrest_03'`, 
+    FACTPCRARRESTWITNESS.`'eArrest_04'`, 
+    FACTPCRARRESTCPRPROVIDED.`'eArrest_09'`, 
+    FACTPCRARRESTROSC.`'eArrest_12'`, 
+    FACTPCRMEDICATION.`'eMedications_03'`, 
+    FACTPCRPROCEDURE.`'eProcedures_03'`, 
+    FACTPCRVITAL.`'eVitals_06'`
+FROM computed
+    INNER JOIN PUB_PCREVENTS ON computed.`'PcrKey'`=PUB_PCREVENTS.`'PcrKey'`
+    LEFT JOIN FACTPCRARRESTRESUSCITATION ON computed.`'PcrKey'`=FACTPCRARRESTRESUSCITATION.`'PcrKey'`
+    LEFT JOIN FACTPCRARRESTWITNESS ON computed.`'PcrKey'`=FACTPCRARRESTWITNESS.`'PcrKey'`
+    LEFT JOIN FACTPCRARRESTCPRPROVIDED ON computed.`'PcrKey'`=FACTPCRARRESTCPRPROVIDED.`'PcrKey'`
+    LEFT JOIN FACTPCRARRESTROSC ON computed.`'PcrKey'`=FACTPCRARRESTROSC.`'PcrKey'`
+    LEFT JOIN FACTPCRMEDICATION ON computed.`'PcrKey'`=FACTPCRMEDICATION.`'PcrKey'`
+    LEFT JOIN FACTPCRPROCEDURE ON computed.`'PcrKey'`=FACTPCRPROCEDURE.`'PcrKey'`
+    LEFT JOIN FACTPCRVITAL ON computed.`'PcrKey'`=FACTPCRVITAL.`'PcrKey'`
+WHERE 
+    CAST(computed.`'ageinyear'` AS INTEGER) > 18
+    AND CAST(computed.`'EMSSystemResponseTimeMin'` AS INTEGER) < 60
+    AND
+    (PUB_PCREVENTS.`'eArrest_01'` LIKE '%3001003%' OR PUB_PCREVENTS.`'eArrest_01'` LIKE '%3001005%'
+    AND PUB_PCREVENTS.`'eArrest_02'` != '9922005' 
+    AND (PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212013%' OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212017%' 
+    OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212023%' OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212031%' 
+    OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212033%' OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212035%' 
+    OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212037%'))
+GROUP BY computed.`'PcrKey'`;
+'''
+
+df = pd.read_sql_query(query, con)
+#print(df)
+df.to_pickle('data-processing/data/processed/cardiac_joins.pickle')
+
+

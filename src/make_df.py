@@ -120,7 +120,7 @@ def main():
     dfFactMedication = pd.read_pickle('data/dfFactMedication.pkl')
     dfFactProcedure = pd.read_pickle('data/dfFactProcedure.pkl')
     dfFactVital = pd.read_pickle('data/dfFactVital.pkl')
-    '''
+    
     print("Merging Files...")
     merged_df = dfCE.merge(dfPPCR, on='PcrKey', how='outer')
     merged_df = merged_df.merge(dfFactPCRA, on='PcrKey', how='outer')
@@ -133,6 +133,6 @@ def main():
 
     merged_df.to_pickle('data/merged_df.pkl')
     print("Merged DataFrame saved to 'data/merged_df.pkl'.")
-    '''
+   
 if __name__ == "__main__":
     main()
