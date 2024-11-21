@@ -68,7 +68,8 @@ target_tables = ./data/interim/Pub_PCRevents.txt \
 				./data/interim/FACTPCRTRANSPORTDELAY.txt \
 				./data/interim/FACTPCRVITAL.txt \
 				./data/interim/FACTPCRPROCEDURE.txt \
-				./data/interim/PCRPATIENTRACEGROUP.txt 
+				./data/interim/PCRPATIENTRACEGROUP.txt \
+				./data/interim/FACTPCRARRESTRHYTHMDESTINATION.txt
 
 # Pub_PCRevents.txt uses a multi-character delimiter, 
 # this caused issues for Afihn with import

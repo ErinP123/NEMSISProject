@@ -1,7 +1,7 @@
 #!/bin/sh
 # add additional files if a necessary table is missing
 
-chmod -R a+x ../data/csv/
+chmod -R a+x data-processing/data/csv/
 cd ../data/csv
 sqlite3 NEMSIS2022.db <<EOF
 .mode csv
@@ -40,3 +40,5 @@ sqlite3 NEMSIS2022.db <<EOF
 .schema FACTPCRPROCEDURE
 .import ./PCRPATIENTRACEGROUP.csv PCRPATIENTRACEGROUP
 .schema PCRPATIENTRACEGROUP
+.import ./FACTPCRARRESTRHYTHMDESTINATION.csv FACTPCRARRESTRHYTHMDESTINATION
+.schema FACTPCRARRESTRHYTHMDESTINATION
