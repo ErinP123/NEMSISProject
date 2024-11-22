@@ -24,11 +24,11 @@ We seek to replicate the data analysis conducted in the [referenced study](docs/
    
    Aaron Fin's data set did an excellent job at uncorrupting the files and demonstrating how to produce a working file, however his criteria for his project is far different than this one and ours needs to include more tables and more features. 
    
-   We are attempting to build a sqlite database with the additional tables needed. More on our ongoing data processing efforts [here](/data-processing.md).
+   We have built a sqlite database with the additional tables needed and queried it down to ~165K cases that we think meet the criteria outlined in the the article. More on our ongoing data processing efforts [here](/data-processing.md).
    
 4. [Exploratory Data Analysis](/eda.md)  
-   Once we have the data we will need to move forward from this project we plan on making a data frame from a series of queries in our data base.  This has been far more combersome than previously anticipated (even if we were warned). Once we are able to produce a dataframe with key components of our analysis we will be able to run two sided t-tests using pre-authored python libraries. 
-5. [Project Proposal](docs/draft.md)  
+   Above was our initial EDA. A new round of EDA will be conducted using the output from the data cleaning described above. Once we are able to produce a dataframe with key components of our analysis we will be able to run two sided t-tests using pre-authored python libraries. 
+5. [Project Proposal](proposal.md)  
 6. Project Presentation  
    To Do
 
