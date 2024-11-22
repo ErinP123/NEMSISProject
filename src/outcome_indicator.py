@@ -5,7 +5,7 @@ import numpy as np
 df = pd.read_pickle('data/merged_df.pkl')
 
 # Define the function to impute binary outcomes
-def impute_binary_outcome(row):
+def outcome_indicator(row):
     # Criteria for "presumptively dead"
     if (
         row.get("escene_08") == 2708009 or  # MCI triage classification: deceased
@@ -40,7 +40,7 @@ def impute_binary_outcome(row):
     return np.nan
 
 # Apply the function to the dataset
-df['end_of_event'] = df.apply(impute_binary_outcome, axis=1)
+df['end_of_event'] = df.apply(outcome_indicator, axis=1)
 
 # Impute missing values using the most frequent class or another strategy
 most_frequent_class = df['end_of_event'].mode()[0]
