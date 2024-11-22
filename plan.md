@@ -1,10 +1,10 @@
 # Plan
 
-We believe after the inital project of getting a data base we can bring this together cohesively. 
+We believe after the inital project of getting a database we can bring this together cohesively. 
 
-11/19 - Have working data base converting the many csvs into one quereably sqlite base (This has been agressively attacked and managed by Christine Voyer this groups CS student)
+11/21 - Have working database converting the 18 csvs into one quereable sqlite base.[completed by CV]
 
-11-22- Have a manageable data frame working with the data we are looking to work with (Erin and Zach will be managing this as 5010 alums)
+11/22 - Have a manageable data frame working with the data we are looking to work with (Erin and Zach will be managing this as 5010 alums)
 There will also be a stakeholder meeting on 11/22 to assure we are analyzing the data that is key to the forward momentum of this project 
 
 11-26 - Protype - have at least a proof of concept in for this day (team)

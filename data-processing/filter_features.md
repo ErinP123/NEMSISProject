@@ -1,6 +1,6 @@
 ## Filtering Methodology
 
-This database is built using 17 tables (targeted tables in the make file)
+This database is built using 18 tables (targeted tables in the make file)
 
 - Pub_PCRevents
 - ComputedElements
@@ -19,9 +19,10 @@ This database is built using 17 tables (targeted tables in the make file)
 - FACTPCRVITAL
 - FACTPCRPROCEDURE
 - PCRPATIENTRACEGROUP
+- FACTPCRARRESTRHYTHMDESTINATION
 
 ## Making the Pickle File
-To make the pickle file of stakeholder interests we used the [Nemesis Data Dictionary](https://nemsis.org/media/nemsis_v3/release-3.5.1/DataDictionary/PDFHTML/EMSDEMSTATE/NEMSISDataDictionary.pdf) to filter relevant cardiac arrest cases from these tables. We invluded this list of 17 tables as they mapped on what our stakeholder (Dr Chu) had expressed interest in
+To make the pickle file of stakeholder interests we used the [Nemesis Data Dictionary](https://nemsis.org/media/nemsis_v3/release-3.5.1/DataDictionary/PDFHTML/EMSDEMSTATE/NEMSISDataDictionary.pdf) to filter relevant cardiac arrest cases from these tables. We invluded this list of 18 tables as they mapped on what our stakeholder (Dr Jin) had expressed interest in.
 
 ### Pediatric Cases
 We filtered out pediatric cases 
@@ -44,11 +45,7 @@ We excluded traumatic injury
 We included the following codes 
 - Table: PUB_PCREVENTS
     - eDisposition_12
-        - 4212013
-        - 4212017
-        - 4212023
-        - 4212031
-        - 4212033
+        - 4212033 - Transported by EMS
 
 ### Was CPR Attempted? 
 We only incuded cases where CPR was attempted 
@@ -57,6 +54,3 @@ We only incuded cases where CPR was attempted
         - 3003001
         - 3003003
         - 3003005
-
-
-
