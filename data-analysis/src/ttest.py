@@ -1,0 +1,92 @@
+import pandas as pd
+import scipy.stats as stats
+filepath='./data-processing/data/processed/cardiac_joins.pickle' ##Put in main when main is made
+
+def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pickle'):
+    '''cleans data frame
+    This is ongoing as i run into type issues and spacing'''
+    df=pd.read_pickle(filepath) 
+    df.columns = df.columns.str.replace(r'["\']', '', regex=True) #columns had lots of characters 
+    df=df.drop(df[df['Urbanicity'].str.strip() == ''].index) #doesn't come up as NA just as a bunch of spaces
+    df['Urbanicity']=df['Urbanicity'].str.strip()
+    df['ageinyear']=df['ageinyear'].astype(int)
+    df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].str.replace('. ', '')
+    df=df.drop(df[df['EMSSystemResponseTimeMin'].str.strip() == ''].index)
+    df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].astype(float) #everythin is an OBJECT
+    df['eMedications_03']=df['eMedications_03'].str.replace(r'\s+', '', regex=True).str.strip() #so many leading spaces
+    df['eArrest_05']=df['eArrest_05'].str.replace(r'\s+', '', regex=True).str.strip()
+    df['ePatient_13']=df['ePatient_13'].str.replace(r'\s+', '', regex=True).str.strip()
+
+    #TO Do-They'll probabbly all need a strip - write a loop that does it all 
+    return df
+
+def by_urbanicity(df):
+    '''Splits them for analysis - 
+    probably not necessary but EP playing with data will fix in future'''
+    df=clean_dataframe(filepath)
+    dfurban=df[df['Urbanicity'].isin(['Urban','Suburban'])]
+    dfrural= df[df['Urbanicity'] == 'Rural']
+    return dfurban, dfrural 
+##NOt sure if we need this - Revisit 2 sided 
+
+def chidf():
+    '''Replaces suburban with urban for chi square analysis. 
+    Drops wilderness for now until we figure out what to do with it'''
+    dfchi=clean_dataframe(filepath)
+
+    dfchi['Urbanicity'] = dfchi['Urbanicity'].apply(
+        lambda place: 'Urban' if place in ['Urban', 'Suburban']
+        else 'Rural' if place in ['Rural']
+        else None)
+    return dfchi
+
+def tscores():
+    '''Article used 2 sample T testing for Age in Years,
+      & Response time in minutes'''
+    df=clean_dataframe()
+    dfurban, dfrural=by_urbanicity(df)  #these will probably go in a main function at some point
+    p_valueAge = stats.ttest_ind(dfurban['ageinyear'], dfrural['ageinyear'])[1] #don't need tstat 
+    p_valueMinutes = stats.ttest_ind(dfurban['EMSSystemResponseTimeMin'], dfrural['EMSSystemResponseTimeMin'])[1]
+    print(f'Average Age for Urban Areas {dfurban['ageinyear'].mean():.2f}\nAverage Age for Rural Areas {dfrural['ageinyear'].mean():.2f}')
+    print(f'Age In Year P Score {p_valueAge:.4f}')
+    print(f'Average Time of response for Urban Areas {dfurban['EMSSystemResponseTimeMin'].mean():.2f} minutes\nAverage Age for Rural Areas {dfrural['EMSSystemResponseTimeMin'].mean():.2f} minutes')
+    print(f'Time in min P Score {p_valueMinutes:.4f}')
+
+def epinephrineusage(): #add df in here
+    '''used chi square for epinephrane- this uses chi square test'''
+    dfchi=chidf() #will almost defo go into main
+    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eMedications_03'].isin(['317361','328316','330545', '727345', '727316']))
+    print("Contingency Table:")
+    print(contingency_table)
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results:")
+    print(f"Chi-Square Stat for Epinephrine Usage: {chi2:.2f}")
+    print(f"p-score Epinephrine: {p:.4f}")
+
+
+def cpr_prior():
+    '''Works with CPR Prior to ems getting there (eArrest_05)
+    this has 4 codes - do we want to work with all 4 or scrub the 2? '''
+    dfchi=chidf() #will almost defo go into main
+    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eArrest_05'] == '9923003')
+    print("Contingency Table:")
+    print(contingency_table)
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results:")
+    print(f"Chi-Square Stat for CPR being administerd prior to EMS arrival (eArrest05): {chi2:.2f}")
+    print(f"p-score CPR being administerd prior to EMS arrival (eArrest05): {p:.4f}")
+
+def gender_differences():
+    '''Differences in gender (epatient_13)
+    Only using code 9906003 which is Assigned male at birth-
+    can expand to include trandgender folx'''
+    
+    dfchi=chidf() #will almost defo go into main
+    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['ePatient_13'] == '9906003')
+    print("Contingency Table:")
+    print(contingency_table)
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results:")
+    print(f"Chi-Square Stat Male: {chi2:.4f}")
+    print(f"p-score Male: {p:.4f}")
+
