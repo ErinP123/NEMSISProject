@@ -12,8 +12,8 @@ def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pic
     df['ageinyear']=df['ageinyear'].astype(int)
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].str.replace('. ', '')
     df=df.drop(df[df['EMSSystemResponseTimeMin'].str.strip() == ''].index)
-    df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].astype(float)
-    df['eMedications_03']=df['eMedications_03'].str.replace(r'\s+', '', regex=True).str.strip()
+    df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].astype(float) #everythin is an OBJECT
+    df['eMedications_03']=df['eMedications_03'].str.replace(r'\s+', '', regex=True).str.strip() #so many leading spaces
     #TO Do-They'll probabbly all need a strip - write a loop that does it all 
     return df
 
@@ -25,6 +25,15 @@ def by_urbanicity(df):
     dfrural= df[df['Urbanicity'] == 'Rural']
     return dfurban, dfrural 
 ##NOt sure if we need this or we can just lump them all with lambda function and analyze from there 
+
+def chidf():
+    df=clean_dataframe(filepath)
+
+    df['Urbanicity'] = df['Urbanicity'].apply(
+        lambda place: 'Urban' if place in ['Urban', 'Suburban']
+        else 'Rural' if place in ['Rural']
+        else None)
+    return df
 
 def tscores():
     '''Article used 2 sample T testing for Age in Years,
@@ -38,23 +47,15 @@ def tscores():
     print(f'Average Time of response for Urban Areas {dfurban['EMSSystemResponseTimeMin'].mean():.2f} minutes\nAverage Age for Rural Areas {dfrural['EMSSystemResponseTimeMin'].mean():.2f} minutes')
     print(f'Time in min P Score {p_valueMinutes:.4f}')
 
-def epinephrineusage(df):
+def epinephrineusage(): #add df in here
     '''used chi square for epinephrane- this uses chi square test'''
-    df=clean_dataframe() #will almost defo go into main
-    df['Urbanicity'] = df['Urbanicity'].apply(
-        lambda place: 'Urban' if place in ['Urban', 'Suburban']
-        else 'Rural' if place in ['Rural']
-        else None)  #lumps things together and removes wilderness until we know what to do with it
-  
-    contingency_table = pd.crosstab(df['Urbanicity'], df['eMedications_03'].isin(['317361','328316','330545', '727345', '727316'])
-)
+    dfchi=chidf() #will almost defo go into main
+    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eMedications_03'].isin(['317361','328316','330545', '727345', '727316']))
     print("Contingency Table:")
     print(contingency_table)
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-
-
     print("\nChi-Square Test Results:")
-    print(f"Chi-Square Stat: {chi2}")
-    print(f"p-value: {p}")
+    print(f"Chi-Square Stat for Epinephrine Usage: {chi2:.4f}")
+    print(f"p-score Epinephrine: {p:.4f}")
 
 epinephrineusage()
