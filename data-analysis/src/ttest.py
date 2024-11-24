@@ -1,6 +1,6 @@
 import pandas as pd
 import scipy.stats as stats
-filepath='./data-processing/data/processed/cardiac_joins.pickle'
+filepath='./data-processing/data/processed/cardiac_joins.pickle' ##Put in main when main is made
 
 def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pickle'):
     '''cleans data frame
@@ -25,14 +25,14 @@ def by_urbanicity(df):
     dfurban=df[df['Urbanicity'].isin(['Urban','Suburban'])]
     dfrural= df[df['Urbanicity'] == 'Rural']
     return dfurban, dfrural 
-##NOt sure if we need this 
+##NOt sure if we need this - Revisit 2 sided 
 
 def chidf():
     '''Replaces suburban with urban for chi square analysis. 
     Drops wilderness for now until we figure out what to do with it'''
-    df=clean_dataframe(filepath)
+    dfchi=clean_dataframe(filepath)
 
-    df['Urbanicity'] = df['Urbanicity'].apply(
+    dfchi['Urbanicity'] = dfchi['Urbanicity'].apply(
         lambda place: 'Urban' if place in ['Urban', 'Suburban']
         else 'Rural' if place in ['Rural']
         else None)
@@ -63,6 +63,8 @@ def epinephrineusage(): #add df in here
 
 
 def cpr_prior():
+    '''Works with CPR Prior to ems getting there (eArrest_05)
+    this has 4 codes - do we want to work with all 4 or scrub the 2? '''
     dfchi=chidf() #will almost defo go into main
     contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eArrest_05'] == '9923003')
     print("Contingency Table:")
