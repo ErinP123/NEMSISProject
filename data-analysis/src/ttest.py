@@ -34,7 +34,7 @@ def tscores():
     print(f'Average Age for Urban Areas {dfurban['ageinyear'].mean():.2f}\nAverage Age for Rural Areas {dfrural['ageinyear'].mean():.2f}')
     print(f'Age In Year P Score {p_valueAge:.3f}')
     print(f'Average Time of response for Urban Areas {dfurban['EMSSystemResponseTimeMin'].mean():.2f} minutes\nAverage Age for Rural Areas {dfrural['EMSSystemResponseTimeMin'].mean():.2f} minutes')
-    print(f'Age In Year P Score {p_valueMinutes:.3f}')
+    print(f'Time in min P Score {p_valueMinutes:.3f}')
 
 def chisquaretest():
     '''used chi square for all other variables'''
