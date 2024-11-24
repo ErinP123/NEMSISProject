@@ -13,8 +13,9 @@ def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pic
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].str.replace('. ', '')
     df=df.drop(df[df['EMSSystemResponseTimeMin'].str.strip() == ''].index)
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].astype(float)
+    df['eMedications_03']=df['eMedications_03'].str.replace(r'\s+', '', regex=True).str.strip()
+    #TO Do-They'll probabbly all need a strip - write a loop that does it all 
     return df
-
 
 def by_urbanicity(df):
     '''Splits them for analysis - 
@@ -22,7 +23,8 @@ def by_urbanicity(df):
     df=clean_dataframe(filepath)
     dfurban=df[df['Urbanicity'].isin(['Urban','Suburban'])]
     dfrural= df[df['Urbanicity'] == 'Rural']
-    return dfurban, dfrural
+    return dfurban, dfrural 
+##NOt sure if we need this or we can just lump them all with lambda function and analyze from there 
 
 def tscores():
     '''Article used 2 sample T testing for Age in Years,
@@ -32,14 +34,27 @@ def tscores():
     p_valueAge = stats.ttest_ind(dfurban['ageinyear'], dfrural['ageinyear'])[1] #don't need tstat 
     p_valueMinutes = stats.ttest_ind(dfurban['EMSSystemResponseTimeMin'], dfrural['EMSSystemResponseTimeMin'])[1]
     print(f'Average Age for Urban Areas {dfurban['ageinyear'].mean():.2f}\nAverage Age for Rural Areas {dfrural['ageinyear'].mean():.2f}')
-    print(f'Age In Year P Score {p_valueAge:.3f}')
+    print(f'Age In Year P Score {p_valueAge:.4f}')
     print(f'Average Time of response for Urban Areas {dfurban['EMSSystemResponseTimeMin'].mean():.2f} minutes\nAverage Age for Rural Areas {dfrural['EMSSystemResponseTimeMin'].mean():.2f} minutes')
-    print(f'Time in min P Score {p_valueMinutes:.3f}')
+    print(f'Time in min P Score {p_valueMinutes:.4f}')
 
-def chisquaretest():
-    '''used chi square for all other variables'''
-    pass
+def epinephrineusage(df):
+    '''used chi square for epinephrane- this uses chi square test'''
+    df=clean_dataframe() #will almost defo go into main
+    df['Urbanicity'] = df['Urbanicity'].apply(
+        lambda place: 'Urban' if place in ['Urban', 'Suburban']
+        else 'Rural' if place in ['Rural']
+        else None)  #lumps things together and removes wilderness until we know what to do with it
+  
+    contingency_table = pd.crosstab(df['Urbanicity'], df['eMedications_03'].isin(['317361','328316','330545', '727345', '727316'])
+)
+    print("Contingency Table:")
+    print(contingency_table)
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
 
 
+    print("\nChi-Square Test Results:")
+    print(f"Chi-Square Stat: {chi2}")
+    print(f"p-value: {p}")
 
-
+epinephrineusage()
