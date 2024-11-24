@@ -1,7 +1,7 @@
 # EDA 
 
 ## 
-This dataset is unwieldly, but luckily we stand on the shoulders of giants - all major awards go to Aaron Finh 
+This data set is unweildy but luckily we stand on the shoulders of giants - all major awards go to Aaron Finh 
 
 ## Data Visualization
 We were able to work with the data and start visualizing the data 
