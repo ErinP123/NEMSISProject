@@ -1,6 +1,5 @@
 import pandas as pd
 import scipy.stats as stats
-filepath='./data-processing/data/processed/cardiac_joins.pickle' ##Put in main when main is made
 
 def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pickle'):
     '''cleans data frame
@@ -40,11 +39,9 @@ def chidf():
         else None)
     return dfchi
 
-def tscores():
+def tscores(dfurban, dfrural):
     '''Article used 2 sample T testing for Age in Years,
       & Response time in minutes'''
-    df=clean_dataframe()
-    dfurban, dfrural=by_urbanicity(df)  #these will probably go in a main function at some point
     p_valueAge = stats.ttest_ind(dfurban['ageinyear'], dfrural['ageinyear'])[1] #don't need tstat 
     p_valueMinutes = stats.ttest_ind(dfurban['EMSSystemResponseTimeMin'], dfrural['EMSSystemResponseTimeMin'])[1]
     print(f'Average Age for Urban Areas {dfurban['ageinyear'].mean():.2f}\nAverage Age for Rural Areas {dfrural['ageinyear'].mean():.2f}')
@@ -52,9 +49,9 @@ def tscores():
     print(f'Average Time of response for Urban Areas {dfurban['EMSSystemResponseTimeMin'].mean():.2f} minutes\nAverage Age for Rural Areas {dfrural['EMSSystemResponseTimeMin'].mean():.2f} minutes')
     print(f'Time in min P Score {p_valueMinutes:.4f}')
 
-def epinephrineusage(): #add df in here
+def epinephrineusage(dfchi): #add df in here
     '''used chi square for epinephrane- this uses chi square test'''
-    dfchi=chidf() #will almost defo go into main
+    
     contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eMedications_03'].isin(['317361','328316','330545', '727345', '727316']))
     print("Contingency Table:")
     print(contingency_table)
@@ -64,10 +61,10 @@ def epinephrineusage(): #add df in here
     print(f"p-score Epinephrine: {p:.4f}")
 
 
-def cpr_prior():
+def cpr_prior(dfchi):
     '''Works with CPR Prior to ems getting there (eArrest_05)
     this has 4 codes - do we want to work with all 4 or scrub the 2? '''
-    dfchi=chidf() #will almost defo go into main
+    
     contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eArrest_05'] == '9923003')
     print("Contingency Table:")
     print(contingency_table)
@@ -76,12 +73,11 @@ def cpr_prior():
     print(f"Chi-Square Stat for CPR being administerd prior to EMS arrival (eArrest05): {chi2:.2f}")
     print(f"p-score CPR being administerd prior to EMS arrival (eArrest05): {p:.4f}")
 
-def gender_differences():
+def gender_differences(dfchi):
     '''Differences in gender (epatient_13)
     Only using code 9906003 which is Assigned male at birth-
     can expand to include trandgender folx'''
     
-    dfchi=chidf() #will almost defo go into main
     contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['ePatient_13'] == '9906003')
     print("Contingency Table:")
     print(contingency_table)
@@ -90,3 +86,8 @@ def gender_differences():
     print(f"Chi-Square Stat Male: {chi2:.4f}")
     print(f"p-score Male: {p:.4f}")
 
+def main():
+    filepath='./data-processing/data/processed/cardiac_joins.pickle' ##Put in main when main is made
+    df=clean_dataframe(filepath)
+    dfurban, dfrural= by_urbanicity(df)
+    dfchi=chidf()
