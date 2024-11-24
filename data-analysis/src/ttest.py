@@ -15,6 +15,8 @@ def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pic
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].astype(float) #everythin is an OBJECT
     df['eMedications_03']=df['eMedications_03'].str.replace(r'\s+', '', regex=True).str.strip() #so many leading spaces
     df['eArrest_05']=df['eArrest_05'].str.replace(r'\s+', '', regex=True).str.strip()
+    df['ePatient_13']=df['ePatient_13'].str.replace(r'\s+', '', regex=True).str.strip()
+
     #TO Do-They'll probabbly all need a strip - write a loop that does it all 
     return df
 
@@ -58,7 +60,7 @@ def epinephrineusage(): #add df in here
     print(contingency_table)
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results:")
-    print(f"Chi-Square Stat for Epinephrine Usage: {chi2:.4f}")
+    print(f"Chi-Square Stat for Epinephrine Usage: {chi2:.2f}")
     print(f"p-score Epinephrine: {p:.4f}")
 
 
@@ -71,6 +73,20 @@ def cpr_prior():
     print(contingency_table)
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results:")
-    print(f"Chi-Square Stat for CPR being administerd prior to EMS arrival (eArrest05): {chi2:.4f}")
+    print(f"Chi-Square Stat for CPR being administerd prior to EMS arrival (eArrest05): {chi2:.2f}")
     print(f"p-score CPR being administerd prior to EMS arrival (eArrest05): {p:.4f}")
+
+def gender_differences():
+    '''Differences in gender (epatient_13)
+    Only using code 9906003 which is Assigned male at birth-
+    can expand to include trandgender folx'''
+    
+    dfchi=chidf() #will almost defo go into main
+    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['ePatient_13'] == '9906003')
+    print("Contingency Table:")
+    print(contingency_table)
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results:")
+    print(f"Chi-Square Stat Male: {chi2:.4f}")
+    print(f"p-score Male: {p:.4f}")
 
