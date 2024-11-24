@@ -14,6 +14,7 @@ def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pic
     df=df.drop(df[df['EMSSystemResponseTimeMin'].str.strip() == ''].index)
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].astype(float) #everythin is an OBJECT
     df['eMedications_03']=df['eMedications_03'].str.replace(r'\s+', '', regex=True).str.strip() #so many leading spaces
+    df['eArrest_05']=df['eArrest_05'].str.replace(r'\s+', '', regex=True).str.strip()
     #TO Do-They'll probabbly all need a strip - write a loop that does it all 
     return df
 
@@ -24,16 +25,18 @@ def by_urbanicity(df):
     dfurban=df[df['Urbanicity'].isin(['Urban','Suburban'])]
     dfrural= df[df['Urbanicity'] == 'Rural']
     return dfurban, dfrural 
-##NOt sure if we need this or we can just lump them all with lambda function and analyze from there 
+##NOt sure if we need this 
 
 def chidf():
+    '''Replaces suburban with urban for chi square analysis. 
+    Drops wilderness for now until we figure out what to do with it'''
     df=clean_dataframe(filepath)
 
     df['Urbanicity'] = df['Urbanicity'].apply(
         lambda place: 'Urban' if place in ['Urban', 'Suburban']
         else 'Rural' if place in ['Rural']
         else None)
-    return df
+    return dfchi
 
 def tscores():
     '''Article used 2 sample T testing for Age in Years,
@@ -58,4 +61,14 @@ def epinephrineusage(): #add df in here
     print(f"Chi-Square Stat for Epinephrine Usage: {chi2:.4f}")
     print(f"p-score Epinephrine: {p:.4f}")
 
-epinephrineusage()
+
+def cpr_prior():
+    dfchi=chidf() #will almost defo go into main
+    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eArrest_05'] == '9923003')
+    print("Contingency Table:")
+    print(contingency_table)
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results:")
+    print(f"Chi-Square Stat for CPR being administerd prior to EMS arrival (eArrest05): {chi2:.4f}")
+    print(f"p-score CPR being administerd prior to EMS arrival (eArrest05): {p:.4f}")
+
