@@ -15,6 +15,7 @@ def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pic
     df['eMedications_03']=df['eMedications_03'].str.replace(r'\s+', '', regex=True).str.strip() #so many leading spaces
     df['eArrest_05']=df['eArrest_05'].str.replace(r'\s+', '', regex=True).str.strip()
     df['ePatient_13']=df['ePatient_13'].str.replace(r'\s+', '', regex=True).str.strip()
+    df['eArrest_12']=df['eArrest_12'].str.replace(r'\s+', '', regex=True).str.strip()
 
     #TO Do-They'll probabbly all need a strip - write a loop that does it all 
     return df
@@ -40,7 +41,8 @@ def chidf(filepath):
     return dfchi
 
 def tscores(dfurban, dfrural):
-    '''Article used 2 sample T testing for Age in Years,
+    '''Article used 2 sample T testing (This is different then the other tests) 
+        for Age in Years,
       & Response time in minutes'''
     p_valueAge = stats.ttest_ind(dfurban['ageinyear'], dfrural['ageinyear'])[1] #don't need tstat 
     p_valueMinutes = stats.ttest_ind(dfurban['EMSSystemResponseTimeMin'], dfrural['EMSSystemResponseTimeMin'])[1]
@@ -50,15 +52,19 @@ def tscores(dfurban, dfrural):
     print(f'Time in min P Score {p_valueMinutes:.4f}')
 
 def epinephrineusage(dfchi): #add df in here
-    '''used chi square for epinephrane- this uses chi square test'''
+    '''used chi square for epinephrine use
+    used eMedications_03 and codes
+    317361,328316,330545,727345,727316'''
     
     contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eMedications_03'].isin(['317361','328316','330545', '727345', '727316']))
+    
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results for Epinephrine Usage:")
     print("\nContingency Table:")
     print(contingency_table)
-    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-    print("\nChi-Square Test Results:")
-    print(f"Chi-Square Stat for Epinephrine Usage: {chi2:.2f}")
-    print(f"p-score Epinephrine: {p:.4f}")
+
+    print(f"\nChi-Square Stat : {chi2:.2f}")
+    print(f"p-score: {p:.4f}")
 
 
 def cpr_prior(dfchi):
@@ -66,12 +72,14 @@ def cpr_prior(dfchi):
     this has 4 codes - do we want to work with all 4 or scrub the 2? '''
     
     contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eArrest_05'] == '9923003')
+    
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results for CPR Prior to EMS Arrival:")
     print("\nContingency Table:")
     print(contingency_table)
-    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-    print("\nChi-Square Test Results:")
-    print(f"Chi-Square Stat for CPR being administerd prior to EMS arrival (eArrest05): {chi2:.2f}")
-    print(f"p-score CPR being administerd prior to EMS arrival (eArrest05): {p:.4f}")
+
+    print(f"\nChi-Square Stat : {chi2:.2f}")
+    print(f"p-score : {p:.4f}")
 
 def gender_differences(dfchi):
     '''Differences in gender (epatient_13)
@@ -79,12 +87,26 @@ def gender_differences(dfchi):
     can expand to include trandgender folx'''
     
     contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['ePatient_13'] == '9906003')
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results for Males:")
     print("\nContingency Table:")
     print(contingency_table)
+
+    print(f"\nChi-Square Stat: {chi2:.4f}")
+    print(f"p-score : {p:.4f}")
+
+def roscchi(dfchi):
+    '''Used Chi square to determine differencein ROSC using 
+    column eArrest_12 and codes 3012003, 3012005, 3012007'''
+    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eArrest_12'].isin(['3012003','3012005','3012007']))
+   
+   
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-    print("\nChi-Square Test Results:")
-    print(f"Chi-Square Stat Male: {chi2:.4f}")
-    print(f"p-score Male: {p:.4f}")
+    print("\nChi-Square Test Results For Having Achieved ROSC:")
+    print("\nContingency Table:")
+    print(contingency_table)
+    print(f"\nChi-Square Stat : {chi2:.4f}")
+    print(f"p-score: {p:.4f}")
 
 def main():
     filepath='./data-processing/data/processed/cardiac_joins.pickle'
@@ -95,6 +117,7 @@ def main():
     epinephrineusage(dfchi)
     cpr_prior(dfchi)
     gender_differences(dfchi)
+    roscchi(dfchi)
 
 if __name__ == "__main__":
     main()
