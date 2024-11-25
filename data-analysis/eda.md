@@ -1,7 +1,7 @@
 # EDA 
 
 ## 
-This data set is unwieldy but luckily we stand on the shoulders of giants - all major awards go to Aaron Finh 
+This data set is unwieldly but luckily we stand on the shoulders of giants - all major awards go to Aaron Finh 
 
 ## Data Visualization
 We were able to work with the data and start visualizing the data 
@@ -10,9 +10,10 @@ We were able to work with the data and start visualizing the data
 
 Source code included in the src/ file 
 
-Also discovered this data remains unweildy. We can produce a pair plot but it takes a signigicant amount of time and does not show anything useable. 
+Also discovered this data remains unwieldly. We can produce a pair plot but it takes a signigicant amount of time and does not show anything useable. 
 
-This graph is relicatable by using 
+This graph is replicable by using 
+
 ```
 make eda
 ```

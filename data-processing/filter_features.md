@@ -1,6 +1,6 @@
 ## Filtering Methodology
 
-This database is built using 18 tables (targeted tables in the make file)
+This database is built using 18 tables (targeted tables in the Makefile)
 
 - Pub_PCRevents
 - ComputedElements
