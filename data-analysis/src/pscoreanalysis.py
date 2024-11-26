@@ -12,12 +12,16 @@ def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pic
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].str.replace('. ', '')
     df=df.drop(df[df['EMSSystemResponseTimeMin'].str.strip() == ''].index)
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].astype(float) #everythin is an OBJECT
-    df['eMedications_03']=df['eMedications_03'].str.replace(r'\s+', '', regex=True).str.strip() #so many leading spaces
-    df['eArrest_05']=df['eArrest_05'].str.replace(r'\s+', '', regex=True).str.strip()
-    df['ePatient_13']=df['ePatient_13'].str.replace(r'\s+', '', regex=True).str.strip()
-    df['eArrest_12']=df['eArrest_12'].str.replace(r'\s+', '', regex=True).str.strip()
+    
+    columns=['eArrest_01', 'eArrest_02', 'eArrest_05', 'eArrest_11', 'eArrest_16',
+       'eArrest_18', 'eDisposition_12', 'eDisposition_19', 'eOutcome_01',
+       'eOutcome_02', 'ePatient_13', 'eResponse_15', 'eScene_08', 'eScene_09',
+       'eSituation_02', 'eSituation_13', 'eArrest_03', 'eArrest_04',
+       'eArrest_09', 'eArrest_12', 'eMedications_03', 'eProcedures_03',
+       'eVitals_06', 'eArrest_17'] #list of columns with trailing spaces
 
-    #TO Do-They'll probabbly all need a strip - write a loop that does it all 
+    for col in columns: 
+        df[col]=df[col].str.replace(r'\s+', '', regex=True).str.strip() #strip the spaces
     return df
 
 def by_urbanicity(filepath):
