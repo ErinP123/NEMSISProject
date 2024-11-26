@@ -1,9 +1,7 @@
 ## NEMSIS 911 Project README
 
-
 ## Table Of Contents
 
-- [Contributors](#contributors)
 - [About NEMSIS Dataset](#about-nemsis-dataset)
 - [Project Purpose](#project-purpose)
 - [How to Use This Repo](#how-to-use-this-repo)
@@ -49,11 +47,11 @@ Directions for this can be found [here](/data-processing/How-To-Build-DB.md).
 
 You will have to be in the data-processing folder of this repo for these directions to work. 
 
-You can find more on our logic and what the code is doing [here](/data-processing/data-processing.md).
+You can find more on our logic and what the code is doing [here](data-processing.md).
 
 #### Make Data Frame
 
-Once you have the database, you can query it based on criteria of interest using SQLite3 syntax. If you would like to make the frame we used for this analysis, you can reproduce that pickle file using: 
+Once you have the database, you can query it based on criteria of interest using SQLite3 syntax. If you would like to make the frame we used for this analysis, go to root directory, project-ErinP123, and reproduce that pickle file using: 
 
 ```
 make frame
