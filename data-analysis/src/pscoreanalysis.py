@@ -22,6 +22,7 @@ def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pic
 
     for col in columns: 
         df[col]=df[col].str.replace(r'\s+', '', regex=True).str.strip() #strip the spaces
+    #df.to_pickle('./data-processing/data/processed/cleaned.pkl')
     return df
 
 def by_urbanicity(filepath):
@@ -40,7 +41,7 @@ def chidf(filepath):
 
     dfchi['Urbanicity'] = dfchi['Urbanicity'].apply(
         lambda place: 'Urban' if place in ['Urban', 'Suburban']
-        else 'Rural' if place in ['Rural']
+        else 'Rural' if place in ['Rural'] #Should we include wilderness
         else None)
     return dfchi
 
@@ -114,7 +115,6 @@ def roscchi(dfchi):
 
 def main():
     filepath='./data-processing/data/processed/cardiac_joins.pickle'
-    df=clean_dataframe(filepath)
     dfurban, dfrural= by_urbanicity(filepath)
     dfchi=chidf(filepath)
     tscores(dfurban, dfrural)
