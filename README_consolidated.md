@@ -51,11 +51,11 @@ Directions for this can be found [here](/data-processing/How-To-Build-DB.md).
 
 You will have to be in the data-processing folder of this repo for these directions to work. 
 
-You can find more on our logic and what the code is doing [here](/data-processing/data-processing.md).
+You can find more on our logic and what the code is doing [here](data-processing.md).
 
 #### Make Data Frame
 
-Once you have the database, you can query it based on criteria of interest using SQLite3 syntax. If you would like to make the frame we used for this analysis, you can reproduce that pickle file using: 
+Once you have the database, you can query it based on criteria of interest using SQLite3 syntax. If you would like to make the frame we used for this analysis, go to the root directory, project-ErinP123, and reproduce that pickle file using: 
 
 ```
 make frame
@@ -67,7 +67,7 @@ For more information on our filtering standards, refer to them [here](data-proce
 
 ### Analysis
 
-The data analysis component of this project replicates the methodology of the referenced 2018 study while incorporating the 2022 dataset and additional features of interest to stakeholders. This project uses a series of 2 sided t-tests and chi-square tests to test statistical differences in factors based on the urbanicity of the 911 call.
+The data analysis component of this project replicates the methodology of the referenced 2018 study while incorporating the 2022 dataset and additional features of interest to stakeholders. This project uses a series of two-sided t-tests and chi-square tests to test statistical differences in factors based on the urbanicity of the 911 call.
 
 You will have to be in the data-analysis folder of this repo for these directions to work. 
 
@@ -154,7 +154,3 @@ p-score: 0.0000
 ```
 
 We reject the null hypothesis for all these (except that there is the same amount in both Urbanities.)
-
-## Contributors
-*The Roux Institute at Northeastern University, DS5110 Fall 2024 Class:*<br>
-[Erin Pryor](https://github.com/ErinP123) | [Christine Voyer](https://github.com/ChristineTwin) | [Zachary Merriam](https://github.com/zmerriam) With direct guidance from Professor Phillip Bogden
