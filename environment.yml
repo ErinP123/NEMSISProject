@@ -1,0 +1,12 @@
+name: NEMSIS-Data
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas=2.2.0
+  - matplotlib=3.8.2
+  - numpy=1.26.4
+  - make=4.3
+  - sqlite3 =3.45.3
+  -scipy= 1.14.1
