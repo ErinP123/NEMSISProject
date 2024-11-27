@@ -1,4 +1,4 @@
-import statsmodels.api as s
+
 import pandas as pd
 import statsmodels.api as sm
 from sklearn.model_selection import train_test_split
@@ -18,7 +18,7 @@ def mlr(filepath='./data-processing/data/processed/cardiac_joins.pickle'):
     return mlr_urbanencode 
 
 def logisticReg(filepath):
-    '''runs logistic regression using '''
+    '''runs logistic regression using statsmodels'''
 
     mlr_urbanencode=mlr(filepath)
     ###https://www.datacamp.com/tutorial/understanding-logistic-regression-python
@@ -38,3 +38,10 @@ def logisticReg(filepath):
     model = sm.Logit(y_train, X_train).fit()
 
     print(model.summary())
+
+def main():
+    mlr(filepath='./data-processing/data/processed/cardiac_joins.pickle')
+    logisticReg(filepath)
+
+if __name__ == "__main__":
+    main()
