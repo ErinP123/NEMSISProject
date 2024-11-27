@@ -41,7 +41,7 @@ def chidf(filepath):
 
     dfchi['Urbanicity'] = dfchi['Urbanicity'].apply(
         lambda place: 'Urban' if place in ['Urban', 'Suburban']
-        else 'Rural' if place in ['Rural'] #Should we include wilderness
+        else 'Rural' if place in ['Rural', 'Wilderness'] 
         else None)
     return dfchi
 
@@ -60,8 +60,8 @@ def epinephrineusage(dfchi): #add df in here
     '''used chi square for epinephrine use
     used eMedications_03 and codes
     317361,328316,330545,727345,727316'''
-    
-    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eMedications_03'].isin(['317361','328316','330545', '727345', '727316']))
+    dfchi = dfchi.drop(dfchi[dfchi['eMedications_03'].isin(["7701001", "7701003"])].index) #drops no knowledge
+    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eMedications_03'].isin(['317361','328316','330545', '727345', '727316','314610']))
     
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results for Epinephrine Usage:")
