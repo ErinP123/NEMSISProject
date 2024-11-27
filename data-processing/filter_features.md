@@ -1,6 +1,6 @@
 ## Filtering Methodology
 
-This database is built using 18 tables (targeted tables in the Makefile)
+This database is built using 18 tables (targeted tables in the data processing Makefile). These tables were included because they included features that the stakeholder expressed interest in. 
 
 - Pub_PCRevents
 - ComputedElements
@@ -22,7 +22,7 @@ This database is built using 18 tables (targeted tables in the Makefile)
 - FACTPCRARRESTRHYTHMDESTINATION
 
 ## Making the Pickle File
-To make the pickle file of stakeholder interests we used the [Nemesis Data Dictionary](https://nemsis.org/media/nemsis_v3/release-3.5.1/DataDictionary/PDFHTML/EMSDEMSTATE/NEMSISDataDictionary.pdf) to filter relevant cardiac arrest cases from these tables. We invluded this list of 18 tables as they mapped on what our stakeholder (Dr Jin) had expressed interest in.
+In order to replicate the analysis conducted in the referenced study of the 2018 NEMSIS data, we made a pickle file with the necessary data features and cases. To identify the essential filtering criteria to make the pickle file we used the [Nemesis Data Dictionary](https://nemsis.org/media/nemsis_v3/release-3.5.1/DataDictionary/PDFHTML/EMSDEMSTATE/NEMSISDataDictionary.pdf). It was necessary to infer from the methods described in the paper to filter relevant cardiac arrest cases from the full dataset. See our explanation of the filtering below. 
 
 ### Pediatric Cases
 We filtered out pediatric cases 
@@ -36,7 +36,6 @@ We were only looking at a response time of less than an hour
 
 ### Injury Report
 We excluded traumatic injury 
-
 - Table: PUB_PCREVENTS
     - eArrest_02
         - exclude code 3002015
