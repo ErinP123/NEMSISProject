@@ -30,11 +30,11 @@ We seek to replicate the data analysis conducted in the [referenced study](https
 
 ## How to Use This Repo
 ### Working with the Data
-Working with this dataset has posed serious challenges, many of which we tried to mitigate using these steps. Many of these are built off Aaron Fihn's initial attempt at cleaning these zip files and built off his initial [repository](https://github.com/ds5500/project-aaronfihn). 
+Working with this dataset has posed serious challenges, many of which we tried to mitigate using these steps. Our first step is built off Aaron Fihn's initial Makefile rules for cleaning the raw NEMSIS zip file. That Makefile can be found here [repository](https://github.com/ds5500/project-aaronfihn). 
 
 #### Get Data 
 
-The 2022 NEMSIS dataset was retrieved [here](https://nemsis.org/using-ems-data/request-research-data/) from the national database.  You must request the research dataset, "ASCII 2022.zip", through the [NEMSIS Help Desk](https://nemsis.atlassian.net/servicedesk/customer/portals), but be forewarned that the dataset is huge (16.78 GB zipped, 162 GB unzipped). 
+The 2022 NEMSIS dataset was retrieved [here](https://nemsis.org/using-ems-data/request-research-data/) from the national database.  You must request the research dataset, "ASCII 2022.zip", through the [NEMSIS Help Desk](https://nemsis.atlassian.net/servicedesk/customer/portals), but be forewarned that the dataset is large (16.78 GB zipped, 162 GB unzipped). 
 
 Once this zip file is acquired, place it in  './data-processing/data/raw/'
 
@@ -109,7 +109,7 @@ Chi-Square Stat: 25.38
 p-score: 0.0000
 
 ```
-Add analysis, but we reject the null hypothesis
+Just as in the 2018 study, patients in rural settings were less likely to receive epinephrine treatment.
 
 - **Other Factors**
       
@@ -125,7 +125,12 @@ Urban       71933  74392
 
 Chi-Square Stat: 70.17
 p-score: 0.0000
+```
 
+This factor differs from the results in the 2018 study. In that study, there was no significant difference in this factor. We need to further verify that our filtering criteria align with the criteria used in the 2018 study. 
+
+
+```
 Chi-Square Test Results for Males:
 
 Contingency Table:
@@ -137,6 +142,10 @@ Urban        53507  92818
 Chi-Square Stat: 0.0944
 p-score: 0.7586
 
+```
+The lack of significance in this proportion between the settings matches the results of the 2018 study.
+
+```
 Chi-Square Test Results For Having Achieved ROSC:
 
 Contingency Table:
@@ -149,7 +158,7 @@ Chi-Square Stat: 64.9166
 p-score: 0.0000
 ```
 
-We reject the null hypothesis for all these (except that there is the same amount in both Urbanities.)
+The significance of the differences in proportion that achieved ROSC in rural versus urban settings matches the 2018 study, but the percent of patients that receive ROSC in both settings is higher that the study found. This is further evidence that we should confirm our filtering criteria to more confidently compare our results to the 2018 study results.
 
 ## Contributors
 *The Roux Institute at Northeastern University, DS5110 Fall 2024 Class:*<br>
