@@ -14,7 +14,7 @@ def mlr(filepath='./data-processing/data/processed/cardiac_joins.pickle'):
     mlr['Epi']=np.where(mlr['eMedications_03'].isin(['317361','328316','330545', '727345', '727316']),1,0)
     mlr['EncodeUrbanicity']=np.where(mlr['Urbanicity'].isin(['317361','328316','330545', '727345', '727316']),1,0)
     mlr['Achieved ROSC']=np.where(mlr['eArrest_12'].isin(['3012003', '3012005', '3012007']),1,0)
-    mlr_urbanencode = pd.get_dummies(mlr, columns=['Urbanicity'], drop_first=False)
+    mlr_urbanencode = pd.get_dummies(mlr, columns=['Urbanicity'], drop_first=False) #if true you dont get both dummies
 
     return mlr_urbanencode 
 
