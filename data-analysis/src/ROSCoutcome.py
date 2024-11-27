@@ -3,6 +3,7 @@ import pandas as pd
 import statsmodels.api as sm
 from sklearn.model_selection import train_test_split
 from pscoreanalysis import  chidf
+import numpy as np
 
 
 def mlr(filepath='./data-processing/data/processed/cardiac_joins.pickle'):  
