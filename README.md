@@ -43,13 +43,13 @@ Once the NEMSIS zip file is acquired, place it in  './data-processing/data/raw/'
 **Note:** This makes a 126GB SQLite database and takes significant time. 
 
 ### Filter Data
-Once you have the database, you can query it based on criteria of interest using SQLite3 syntax. If you would like to make the frame we used for this analysis, go to root directory, project-ErinP123, and reproduce that pickle file using: 
+Once you have the database, you can query it based on criteria of interest using SQLite3 syntax. If you would like to work with the same cases that we selected for our analysis, go to root directory, project-ErinP123, and reproduce that pickle file using: 
 
 ```
 make pickle
 ```
 
-This also takes ~1 hour but gives you a reasonably sized (58MB) file. 
+This also takes ~1 hour but gives you a reasonably sized (58MB) file. To produced the reduced set of cases, the code is querying the data based on criteria from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). The list of features being extracted is based on features needed to conduct the analysis from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). In addition, we retained any features needed to generate the end of life outcome based on [this study](https://doi.org/10.1080/10903127.2024.2389551) (used by the reference study to generate their secondary outcome for analysis). 
 
 For more information on our filtering standards, refer to them [here](data-processing/filter_features.md).
 
