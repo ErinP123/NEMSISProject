@@ -1,7 +1,7 @@
 import pandas as pd
 import scipy.stats as stats
 
-def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pickle'):
+def clean_dataframe(filepath='data-processing/data/processed/erin_test.pickle'):
     '''cleans data frame
     This is ongoing as i run into type issues and spacing'''
     df=pd.read_pickle(filepath) 
@@ -61,8 +61,9 @@ def epinephrineusage(dfchi): #add df in here
     used eMedications_03 and codes
     317361,328316,330545,727345,727316'''
     dfchi = dfchi.drop(dfchi[dfchi['eMedications_03'].isin(["7701001", "7701003"])].index) #drops no knowledge
-    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eMedications_03'].isin(['317361','328316','330545', '727345', '727316','314610']))
-    
+    contingency_table = pd.crosstab(dfchi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610']),
+    dfchi['Urbanicity'])   
+ 
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results for Epinephrine Usage:")
     print("\nContingency Table:")
@@ -75,8 +76,10 @@ def epinephrineusage(dfchi): #add df in here
 def cpr_prior(dfchi):
     '''Works with CPR Prior to ems getting there (eArrest_05)
     this has 4 codes - do we want to work with all 4 or scrub the 2? '''
+    dfchi = dfchi.drop(dfchi[dfchi['eArrest_05'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+
     
-    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eArrest_05'] == '9923003')
+    contingency_table = pd.crosstab(dfchi['eArrest_05'] == '9923003', dfchi['Urbanicity'])
     
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results for CPR Prior to EMS Arrival:")
@@ -91,7 +94,7 @@ def gender_differences(dfchi):
     Only using code 9906003 which is Assigned male at birth-
     can expand to include trandgender folx'''
     
-    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['ePatient_13'] == '9906003')
+    contingency_table = pd.crosstab(dfchi['ePatient_13'] == '9906003', dfchi['Urbanicity'])
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results for Males:")
     print("\nContingency Table:")
@@ -100,10 +103,22 @@ def gender_differences(dfchi):
     print(f"\nChi-Square Stat: {chi2:.4f}")
     print(f"p-score : {p:.4f}")
 
+# def setting(dfchi):
+#     '''is this a public setting'''
+    
+#     contingency_table = pd.crosstab(dfchi['eScene_09'] == ''#WHATCODEGOESHERE, dfchi['Urbanicity'], normalize='index')
+#     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+#     print("\nChi-Square Test Results for Males:")
+#     print("\nContingency Table:")
+#     print(contingency_table)
+
+#     print(f"\nChi-Square Stat: {chi2:.4f}")
+#     print(f"p-score : {p:.4f}")
+
 def roscchi(dfchi):
     '''Used Chi square to determine differencein ROSC using 
     column eArrest_12 and codes 3012003, 3012005, 3012007'''
-    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eArrest_12'].isin(['3012003','3012005','3012007']))
+    contingency_table = pd.crosstab(dfchi['eArrest_12'].isin(['3012003','3012005','3012007']),dfchi['Urbanicity'], normalize='index')
    
    
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)

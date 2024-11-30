@@ -41,7 +41,8 @@ def logisticReg(filepath):
     print(model.summary())
 
 def main():
-    mlr(filepath='./data-processing/data/processed/cardiac_joins.pickle')
+    filepath='./data-processing/data/processed/cardiac_joins.pickle'
+    mlr(filepath)
     logisticReg(filepath)
 
 if __name__ == "__main__":
