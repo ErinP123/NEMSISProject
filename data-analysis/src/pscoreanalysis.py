@@ -1,7 +1,7 @@
 import pandas as pd
 import scipy.stats as stats
 
-def clean_dataframe(filepath='data-processing/data/processed/erin_test.pickle'):
+def clean_dataframe(filepath='data-processing/data/processed/cardiac_joins.pickle'):
     '''cleans data frame
     This is ongoing as i run into type issues and spacing'''
     df=pd.read_pickle(filepath) 
