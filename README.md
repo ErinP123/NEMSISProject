@@ -12,7 +12,9 @@
 - [Data Analysis](#data-analysis)
     - [Reproduce Analysis](#reproduce-analysis)
 - [Findings](#findings)
+- Further Discussion
 - [Contributors](#contributors)
+- Attribution
 
 ## About NEMSIS Dataset
 [NEMSIS](https://nemsis.org/)  
@@ -65,6 +67,9 @@ make analysis
 ```
 
 ## Findings
+
+### Number of cases
+Our filtering resulted in ... cases compared to ... cases in the 2018 study. 
 
 - **Urbanicity and Response Times**
 
@@ -151,6 +156,19 @@ p-score: 0.0000
 
 The significance of the differences in proportion that achieved ROSC in rural versus urban settings matches the 2018 study, but the percent of patients that receive ROSC in both settings is higher that the study found. This is further evidence that we should confirm our filtering criteria to more confidently compare our results to the 2018 study results.
 
+## TO DO - Further Discussion 
+### Comments on Reproducibility
+It is very challenging to determine the exact query used in the study based on the way it is described in the article (for example, cases involving trauma/injury need to be filtered out and many features in the database contain codes that might indicate trauma/injury). The determination of filtering criteria has proven to be one of the most challenging aspects of this project even with correspondence with the article authors and conversations with the project stakeholders.
+
+Find some contrasting cases/share the example of the end of event outcome article and the article that was able to test that protocol because they had code to work with...
+
+### Comments on value of content expertise and need for background knowledge building
+Worth discussing the importance of having content experts and/or digging in and exploring the research base to help understand what results make sense. 
+
 ## Contributors
 *The Roux Institute at Northeastern University, DS5110 Fall 2024 Class:*<br>
 [Erin Pryor](https://github.com/ErinP123) | [Christine Voyer](https://github.com/ChristineTwin) | [Zachary Merriam](https://github.com/zmerriam) With direct guidance from Professor Phillip Bogden
+
+## Attribution
+
+TO DO
