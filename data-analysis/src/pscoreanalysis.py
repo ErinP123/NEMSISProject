@@ -1,7 +1,7 @@
 import pandas as pd
 import scipy.stats as stats
 
-def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pickle'):
+def clean_dataframe(filepath='data-processing/data/processed/cardiac_joins.pickle'):
     '''cleans data frame
     This is ongoing as i run into type issues and spacing'''
     df=pd.read_pickle(filepath) 
@@ -22,6 +22,7 @@ def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pic
 
     for col in columns: 
         df[col]=df[col].str.replace(r'\s+', '', regex=True).str.strip() #strip the spaces
+    #df.to_pickle('./data-processing/data/processed/cleaned.pkl')
     return df
 
 def by_urbanicity(filepath):
@@ -40,7 +41,7 @@ def chidf(filepath):
 
     dfchi['Urbanicity'] = dfchi['Urbanicity'].apply(
         lambda place: 'Urban' if place in ['Urban', 'Suburban']
-        else 'Rural' if place in ['Rural']
+        else 'Rural' if place in ['Rural', 'Wilderness'] 
         else None)
     return dfchi
 
@@ -59,13 +60,17 @@ def epinephrineusage(dfchi): #add df in here
     '''used chi square for epinephrine use
     used eMedications_03 and codes
     317361,328316,330545,727345,727316'''
-    
-    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eMedications_03'].isin(['317361','328316','330545', '727345', '727316']))
-    
+    dfchi = dfchi.drop(dfchi[dfchi['eMedications_03'].isin(["7701001", "7701003"])].index) #drops no knowledge
+    contingency_table = pd.crosstab(dfchi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610']),
+    dfchi['Urbanicity'])   
+    percent = pd.crosstab(dfchi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610']),
+    dfchi['Urbanicity'], normalize='columns')*100 
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results for Epinephrine Usage:")
-    print("\nContingency Table:")
+    print('\nContingency Table(raw numbers):')
     print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
 
     print(f"\nChi-Square Stat : {chi2:.2f}")
     print(f"p-score: {p:.4f}")
@@ -74,13 +79,17 @@ def epinephrineusage(dfchi): #add df in here
 def cpr_prior(dfchi):
     '''Works with CPR Prior to ems getting there (eArrest_05)
     this has 4 codes - do we want to work with all 4 or scrub the 2? '''
+    dfchi = dfchi.drop(dfchi[dfchi['eArrest_05'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+
     
-    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eArrest_05'] == '9923003')
-    
+    contingency_table = pd.crosstab(dfchi['eArrest_05'] == '9923003', dfchi['Urbanicity'])
+    percent=pd.crosstab(dfchi['eArrest_05'] == '9923003', dfchi['Urbanicity'], normalize='columns')*100
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results for CPR Prior to EMS Arrival:")
-    print("\nContingency Table:")
+    print('\nContingency Table(raw numbers):')
     print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
 
     print(f"\nChi-Square Stat : {chi2:.2f}")
     print(f"p-score : {p:.4f}")
@@ -90,31 +99,50 @@ def gender_differences(dfchi):
     Only using code 9906003 which is Assigned male at birth-
     can expand to include trandgender folx'''
     
-    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['ePatient_13'] == '9906003')
+    contingency_table = pd.crosstab(dfchi['ePatient_13'] == '9906003', dfchi['Urbanicity'])
+    percent = pd.crosstab(dfchi['ePatient_13'] == '9906003', dfchi['Urbanicity'], normalize='columns')*100
+
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-    print("\nChi-Square Test Results for Males:")
-    print("\nContingency Table:")
+    print('\nChi-Square Test Results for Males:')
+    print('\nContingency Table(raw numbers):')
     print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
 
     print(f"\nChi-Square Stat: {chi2:.4f}")
     print(f"p-score : {p:.4f}")
 
+# def setting(dfchi):
+#     '''is this a public setting'''
+    
+#     contingency_table = pd.crosstab(dfchi['eScene_09'] == ''#WHATCODEGOESHERE, dfchi['Urbanicity'], normalize='index')
+#     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+#     print("\nChi-Square Test Results for Males:")
+#     print("\nContingency Table:")
+#     print(contingency_table)
+
+#     print(f"\nChi-Square Stat: {chi2:.4f}")
+#     print(f"p-score : {p:.4f}")
+
 def roscchi(dfchi):
     '''Used Chi square to determine differencein ROSC using 
     column eArrest_12 and codes 3012003, 3012005, 3012007'''
-    contingency_table = pd.crosstab(dfchi['Urbanicity'], dfchi['eArrest_12'].isin(['3012003','3012005','3012007']))
-   
+    contingency_table = pd.crosstab(dfchi['eArrest_12'].isin(['3012003','3012005','3012007']),dfchi['Urbanicity'])
+    percent = pd.crosstab(dfchi['eArrest_12'].isin(['3012003','3012005','3012007']),dfchi['Urbanicity'], normalize='columns')*100
+
    
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results For Having Achieved ROSC:")
-    print("\nContingency Table:")
+    print('\nContingency Table(raw numbers):')
     print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
     print(f"\nChi-Square Stat : {chi2:.4f}")
     print(f"p-score: {p:.4f}")
 
 def main():
     filepath='./data-processing/data/processed/cardiac_joins.pickle'
-    df=clean_dataframe(filepath)
     dfurban, dfrural= by_urbanicity(filepath)
     dfchi=chidf(filepath)
     tscores(dfurban, dfrural)
