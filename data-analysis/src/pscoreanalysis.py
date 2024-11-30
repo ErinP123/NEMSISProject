@@ -63,11 +63,14 @@ def epinephrineusage(dfchi): #add df in here
     dfchi = dfchi.drop(dfchi[dfchi['eMedications_03'].isin(["7701001", "7701003"])].index) #drops no knowledge
     contingency_table = pd.crosstab(dfchi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610']),
     dfchi['Urbanicity'])   
- 
+    percent = pd.crosstab(dfchi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610']),
+    dfchi['Urbanicity'], normalize='columns')*100 
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results for Epinephrine Usage:")
-    print("\nContingency Table:")
+    print('\nContingency Table(raw numbers):')
     print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
 
     print(f"\nChi-Square Stat : {chi2:.2f}")
     print(f"p-score: {p:.4f}")
@@ -80,11 +83,13 @@ def cpr_prior(dfchi):
 
     
     contingency_table = pd.crosstab(dfchi['eArrest_05'] == '9923003', dfchi['Urbanicity'])
-    
+    percent=pd.crosstab(dfchi['eArrest_05'] == '9923003', dfchi['Urbanicity'], normalize='columns')*100
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results for CPR Prior to EMS Arrival:")
-    print("\nContingency Table:")
+    print('\nContingency Table(raw numbers):')
     print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
 
     print(f"\nChi-Square Stat : {chi2:.2f}")
     print(f"p-score : {p:.4f}")
@@ -95,10 +100,14 @@ def gender_differences(dfchi):
     can expand to include trandgender folx'''
     
     contingency_table = pd.crosstab(dfchi['ePatient_13'] == '9906003', dfchi['Urbanicity'])
+    percent = pd.crosstab(dfchi['ePatient_13'] == '9906003', dfchi['Urbanicity'], normalize='columns')*100
+
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-    print("\nChi-Square Test Results for Males:")
-    print("\nContingency Table:")
+    print('\nChi-Square Test Results for Males:')
+    print('\nContingency Table(raw numbers):')
     print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
 
     print(f"\nChi-Square Stat: {chi2:.4f}")
     print(f"p-score : {p:.4f}")
@@ -118,13 +127,17 @@ def gender_differences(dfchi):
 def roscchi(dfchi):
     '''Used Chi square to determine differencein ROSC using 
     column eArrest_12 and codes 3012003, 3012005, 3012007'''
-    contingency_table = pd.crosstab(dfchi['eArrest_12'].isin(['3012003','3012005','3012007']),dfchi['Urbanicity'], normalize='index')
-   
+    contingency_table = pd.crosstab(dfchi['eArrest_12'].isin(['3012003','3012005','3012007']),dfchi['Urbanicity'])
+    percent = pd.crosstab(dfchi['eArrest_12'].isin(['3012003','3012005','3012007']),dfchi['Urbanicity'], normalize='columns')*100
+
    
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results For Having Achieved ROSC:")
-    print("\nContingency Table:")
+    print('\nContingency Table(raw numbers):')
     print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
     print(f"\nChi-Square Stat : {chi2:.4f}")
     print(f"p-score: {p:.4f}")
 
