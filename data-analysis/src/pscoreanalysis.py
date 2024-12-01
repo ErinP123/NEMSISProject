@@ -18,7 +18,7 @@ def clean_dataframe(filepath='data-processing/data/processed/cardiac_joins.pickl
        'eOutcome_02', 'ePatient_13', 'eResponse_15', 'eScene_08', 'eScene_09',
        'eSituation_02', 'eSituation_13', 'eArrest_03', 'eArrest_04',
        'eArrest_09', 'eArrest_12', 'eMedications_03', 'eProcedures_03',
-       'eVitals_06', 'eArrest_17'] #list of columns with trailing spaces
+       'eVitals_06', 'eArrest_17', 'eMedications_07'] #list of columns with trailing spaces
 
     for col in columns: 
         df[col]=df[col].str.replace(r'\s+', '', regex=True).str.strip() #strip the spaces
@@ -61,9 +61,9 @@ def epinephrineusage(dfchi): #add df in here
     used eMedications_03 and codes
     317361,328316,330545,727345,727316'''
     dfchi = dfchi.drop(dfchi[dfchi['eMedications_03'].isin(["7701001", "7701003"])].index) #drops no knowledge
-    contingency_table = pd.crosstab(dfchi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610']),
+    contingency_table = pd.crosstab(dfchi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610', '1375913', '3992', '214545', '1010751', '1010759', '727386', '727347', '452470', '328314']),
     dfchi['Urbanicity'])   
-    percent = pd.crosstab(dfchi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610']),
+    percent = pd.crosstab(dfchi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610', '1375913', '3992', '214545', '1010751', '1010759', '727386', '727347', '452470', '328314']),
     dfchi['Urbanicity'], normalize='columns')*100 
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results for Epinephrine Usage:")
