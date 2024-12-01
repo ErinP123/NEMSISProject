@@ -171,4 +171,4 @@ Worth discussing the importance of having content experts and/or digging in and 
 
 ## Attribution
 
-TO DO
+See our list of many Attributions [here](docs/attributions.md)
