@@ -28,25 +28,10 @@ We attempted an alternative method to the other 911 group to see if it might be 
 We have a shell script file in project-ErinP123/data-processing/src/make_DB.sh
 This script creates a sqlite database from the converted csv's. To choose different tables, modify this code and ensure that you have the required csv's. This takes quite some time, even though our hope was that importing csv's would be quicker than a python script. We are still research ways to optimize this step.
 
-## Extension and Reproduction
-In addition, the hope is that with small adjustments to the Makefile and shell script file that this work is easily modifiable (can include more tables, fewer tables, or be run for different years of NEMSIS data).
+## Filtering the data
+In order to produce a manageable dataset for analysis that parallels the work in the referenced study, we developed a query of the database. The file data-processing/src/cardiac-joins.py does this work for us and produces data-processing/data/processed/cardiac_joins.pickle. 
 
-## To Do List
-Some of this will be done for this project and some will be ways other's can build on this work.
-- [x]  TO DO - redo txt to csv with pipe delimiter 
-I think that using comma separators is an issue in the medication table (as Tristan suggested it might). When building the db I am getting additional unexpected columns. My guess is that multiple medications are included in a single field and separated by comma's. Need to re-run all of this and instead of comma convert from '~|~' to '|' (pipe separated).
-(redoing this now 11/17 3:37 so will also hopefully address the issue of missing table)
-- [ ]  TO DO - I could not get this to make the database in a different directory than where the csv's were. it's probably something dumb.
-- [ ]  TO DO - Shell script Not working from Makefile
-I had to run this from terminal and could not get a makefile command to work. It does seem to work when you run it from the terminal. follow directions in how-to-build 
-- [x] TO DO - add .schema 'tablename' after each import in the shell script
-- [x]  TO DO - Fix FACTPCRALCOHOLDRUGUSEINDICATOR.csv
-- [x]  TO DO - Add FACTPCRARRESTRHYTHMDESTINATION.csv and .import to DB for missing eArrest_17
-Had the wrong filepath in the script so didn't load as a table.
-- [ ]  TO DO - make script to easily add tables to a built database
-- [ ]  TO DO - clean up table names to take out " ' " - this requires changing the query scripts as well
-- [ ] TO DO - trim spaces from attributes to ensure that there are no spaces and that Queries don't need to include wildcard indicators
-- [ ]  TO DO - Attribution
-I think I have read the entire internet. Find the critical elements that guided me beyond conversations with other group and the... make attribution md file with the helpful resources used? 
-- [ ]  TO DO - Optimization
-Research ways to optimize the slow steps - making csv's and building the db... found some things about doing this faster but didn't understand them so didn't use them yet. Seems like PRAGMA statements? https://sqlite.org/forum/info/a48a944442d5ed5a. https://avi.im/blag/2021/fast-sqlite-inserts/
+It is very challenging to determine the exact query used in the study based on the way it is described in the article (for example, cases involving trauma/injury need to be filtered out and many features in the database contain codes that might indicate trauma/injury). The determination of filtering criteria has proven to be one of the most challenging aspects of this project even with correspondence with the article authors and conversations with the project stakeholders.
+
+## Extension and Reproduction
+In addition, the hope is that with small adjustments to the Makefile and shell script file that this work is easily modifiable (can include more tables, fewer tables, or be run for different years of NEMSIS data). Keep in mind that NEMSIS data does have version updates. These updates may mean that table names are changed and could result in changes to feature names and feature codes. This repository does not replace the need for extensive consideration of the NEMSIS Manual and Data dictionary which are both available [here](https://nemsis.org/using-ems-data/request-research-data/research-data-resources/).

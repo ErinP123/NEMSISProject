@@ -5,14 +5,16 @@
 - [About NEMSIS Dataset](#about-nemsis-dataset)
 - [Project Purpose](#project-purpose)
 - [How to Use This Repo](#how-to-use-this-repo)
-  - [Working with the Data](#working-with-the-data)
+- [Data Processing](#data-processing)
     - [Get Data](#get-data)
     - [Make Database](#make-database)
-    - [Make Data Frame](#make-data-frame)
-  - [Analysis](#analysis)
-    - [Reproduce Analysis](#reproduce-analyis)
-- [Final Analysis](#final-analysis)
+    - [Filter Data](#filter-data)
+- [Data Analysis](#data-analysis)
+    - [Reproduce Analysis](#reproduce-analysis)
+- [Findings](#findings)
+- Further Discussion
 - [Contributors](#contributors)
+- Attribution
 
 ## About NEMSIS Dataset
 [NEMSIS](https://nemsis.org/)  
@@ -29,51 +31,45 @@ We seek to replicate the data analysis conducted in the [referenced study](https
 - Longer-Term End-of-Event Outcome (Presumptively Alive or Dead)
 
 ## How to Use This Repo
-### Working with the Data
-Working with this dataset has posed serious challenges, many of which we tried to mitigate using these steps. Our first step is built off Aaron Fihn's initial Makefile rules for cleaning the raw NEMSIS zip file. That Makefile can be found here [repository](https://github.com/ds5500/project-aaronfihn). 
+Working with this dataset has posed serious challenges, many of which we tried to mitigate using these steps. Because of the complexity of the work, this repository is divided into two main directories. There is a data-processing directory and a data-analysis directory. In addition, the docs directory includes some background research resources.  
 
-#### Get Data 
+## Data Processing
+If you are interested in working with NEMSIS data for a different research question, once you have the data, you can use the guidelines included in this repo to produced a tailored NEMSIS database. You can find more on our data-processing logic and what the code is doing [here](data-processing.md). It all starts with getting the data.
 
+### Get Data 
 The 2022 NEMSIS dataset was retrieved [here](https://nemsis.org/using-ems-data/request-research-data/) from the national database.  You must request the research dataset, "ASCII 2022.zip", through the [NEMSIS Help Desk](https://nemsis.atlassian.net/servicedesk/customer/portals), but be forewarned that the dataset is large (16.78 GB zipped, 162 GB unzipped). 
 
-Once this zip file is acquired, place it in  './data-processing/data/raw/'
-
-#### Make Database
-
-Once you have the zip in the correct folder, make the database. 
-Directions for this can be found [here](/data-processing/How-To-Build-DB.md).
+### Make Database
+Once the NEMSIS zip file is acquired, place it in  './data-processing/data/raw/'. Once you have the zip in the correct folder, make the database. Directions for this can be found [here](/data-processing/How-To-Build-DB.md).You will have to be in the data-processing folder of this repo for these directions to work. 
 
 **Note:** This makes a 126GB SQLite database and takes significant time. 
 
-You will have to be in the data-processing folder of this repo for these directions to work. 
-
-You can find more on our logic and what the code is doing [here](data-processing.md).
-
-#### Make Data Frame
-
-Once you have the database, you can query it based on criteria of interest using SQLite3 syntax. If you would like to make the frame we used for this analysis, go to root directory, project-ErinP123, and reproduce that pickle file using: 
+### Filter Data
+Once you have the database, you can query it based on criteria of interest using SQLite3 syntax. If you would like to work with the same cases that we selected for our analysis, go to root directory, project-ErinP123, and reproduce that pickle file using: 
 
 ```
-make frame
+make pickle
 ```
 
-This also takes ~1 hour but gives you a reasonably sized (58MB) file. 
+This also takes ~1 hour but gives you a reasonably sized (58MB) file. To produced the reduced set of cases, the code is querying the data based on criteria from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). The list of features being extracted is based on features needed to conduct the analysis from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). In addition, we retained any features needed to generate the end of life outcome based on [this study](https://doi.org/10.1080/10903127.2024.2389551) (used by the reference study to generate their secondary outcome for analysis). 
 
 For more information on our filtering standards, refer to them [here](data-processing/filter_features.md).
 
-### Analysis
-
+## Data Analysis
 The data analysis component of this project replicates the methodology of the referenced 2018 study while incorporating the 2022 dataset and additional features of interest to stakeholders. This project uses a series of 2 sided t-tests and chi-square tests to test statistical differences in factors based on the urbanicity of the 911 call.
 
 You will have to be in the data-analysis folder of this repo for these directions to work. 
 
-#### Reproduce Analysis 
+### Reproduce Analysis 
 You can reproduce the tests run by using: 
 ```
 make analysis
 ```
 
-## Final Analysis 
+## Findings
+
+### Number of cases
+Our filtering resulted in ... cases compared to ... cases in the 2018 study. 
 
 - **Urbanicity and Response Times**
 
@@ -160,6 +156,19 @@ p-score: 0.0000
 
 The significance of the differences in proportion that achieved ROSC in rural versus urban settings matches the 2018 study, but the percent of patients that receive ROSC in both settings is higher that the study found. This is further evidence that we should confirm our filtering criteria to more confidently compare our results to the 2018 study results.
 
+## TO DO - Further Discussion 
+### Comments on Reproducibility
+It is very challenging to determine the exact query used in the study based on the way it is described in the article (for example, cases involving trauma/injury need to be filtered out and many features in the database contain codes that might indicate trauma/injury). The determination of filtering criteria has proven to be one of the most challenging aspects of this project even with correspondence with the article authors and conversations with the project stakeholders.
+
+Find some contrasting cases/share the example of the end of event outcome article and the article that was able to test that protocol because they had code to work with...
+
+### Comments on value of content expertise and need for background knowledge building
+Worth discussing the importance of having content experts and/or digging in and exploring the research base to help understand what results make sense. 
+
 ## Contributors
 *The Roux Institute at Northeastern University, DS5110 Fall 2024 Class:*<br>
 [Erin Pryor](https://github.com/ErinP123) | [Christine Voyer](https://github.com/ChristineTwin) | [Zachary Merriam](https://github.com/zmerriam) With direct guidance from Professor Phillip Bogden
+
+## Attribution
+
+See our list of many Attributions [here](docs/attributions.md)
