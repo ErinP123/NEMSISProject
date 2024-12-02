@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_curve, roc_auc_score, confusion_matrix, classification_report
+from sklearn.metrics import cohen_kappa_score  # Import for Kappa Agreement
 
 # Import the clean_dataframe and outcome_predictor functions
 from outcome_predictor import clean_dataframe, outcome_predictor
@@ -17,7 +18,7 @@ def logistic_regression_analysis(df, target_col='binary_outcome', feature_cols=N
     """
     if feature_cols is None:
         feature_cols = ['EMSSystemResponseTimeMin', 'eArrest_05', 'eDisposition_12', 'ePatient_13'] 
-    X = df[feature_cols]
+    X = pd.get_dummies(df[feature_cols], drop_first=True)  # Handle categorical variables
     y = df[target_col]
     
     # Split the data into train and test sets
@@ -50,10 +51,10 @@ def plot_roc_curve(y_test, y_pred_prob):
     plt.grid()
     plt.show()
 
-# Confusion Matrix and TPR/TNR Function
+# Confusion Matrix, TPR/TNR, and Kappa Agreement
 def evaluate_model_performance(y_test, y_pred, threshold=0.5):
     """
-    Evaluate model performance using confusion matrix, TPR, and TNR.
+    Evaluate model performance using confusion matrix, TPR, TNR, and Kappa Agreement.
     """
     y_pred_class = (y_pred >= threshold).astype(int)
     cm = confusion_matrix(y_test, y_pred_class)
@@ -63,12 +64,16 @@ def evaluate_model_performance(y_test, y_pred, threshold=0.5):
     tpr = tp / (tp + fn)  # Sensitivity
     tnr = tn / (tn + fp)  # Specificity
     
+    # Calculate Kappa Agreement
+    kappa = cohen_kappa_score(y_test, y_pred_class)
+    
     print("Confusion Matrix:")
     print(cm)
     print("\nClassification Report:")
     print(classification_report(y_test, y_pred_class))
     print(f"\nTrue Positive Rate (TPR): {tpr:.2f}")
     print(f"True Negative Rate (TNR): {tnr:.2f}")
+    print(f"Kappa Agreement: {kappa:.2f}")
 
 # Sensitivity Analysis Function
 def sensitivity_analysis(df):
@@ -93,7 +98,7 @@ def main():
     
     # Perform Logistic Regression
     model, X_test, y_test, y_pred_prob = logistic_regression_analysis(df, target_col='binary_outcome',
-                                                                      feature_cols=['Urbanicity', 'response_time'])
+                                                                      feature_cols=['Urbanicity', 'EMSSystemResponseTimeMin'])
     
     # Add test results to the DataFrame for further analysis
     df['y_test'] = y_test
@@ -102,7 +107,7 @@ def main():
     # Plot ROC Curve
     plot_roc_curve(y_test, y_pred_prob)
     
-    # Evaluate Confusion Matrix and TPR/TNR
+    # Evaluate Confusion Matrix, TPR/TNR, and Kappa Agreement
     evaluate_model_performance(y_test, y_pred_prob)
     
     # Perform Sensitivity Analysis
@@ -110,5 +115,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
