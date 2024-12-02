@@ -16,7 +16,7 @@ def logistic_regression_analysis(df, target_col='binary_outcome', feature_cols=N
     Returns the fitted model and predicted probabilities.
     """
     if feature_cols is None:
-        feature_cols = ['EMSSystemResponseTimeMin', 'eArrest_03', 'eDisposition_12', 'ePatient_13'] 
+        feature_cols = ['EMSSystemResponseTimeMin', 'eArrest_05', 'eDisposition_12', 'ePatient_13'] 
     X = df[feature_cols]
     y = df[target_col]
     
@@ -110,4 +110,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
