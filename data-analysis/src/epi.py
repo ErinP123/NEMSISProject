@@ -73,11 +73,14 @@ def EpiDose(filepath):
 
     dfurban=dfepi[dfepi['Urbanicity'].isin(['Urban'])]
     dfrural= dfepi[dfepi['Urbanicity'].isin(['Rural'])]
+
+    dfurban['z_scores'] = stats.zscore(dfurban['eMedications_05_standarized']) #fat outlier - refrenced Flights code
+    dfurban = dfurban[np.abs(dfurban['z_scores']) < 3]
  
     p_valueEpiDose = stats.ttest_ind(dfurban['eMedications_05_standarized'], dfrural['eMedications_05_standarized'])[1]
 
-    print(f"Average EpiDose for Urban Areas: {dfurban['eMedications_05_standarized'].mean():.2f}")
-    print(f"Average EpiDose for Rural Areas: {dfrural['eMedications_05_standarized'].mean():.2f}")
+    print(f"Average EpiDose for Urban Areas (mg): {dfurban['eMedications_05_standarized'].mean():.2f}")
+    print(f"Average EpiDose for Rural Areas(mg): {dfrural['eMedications_05_standarized'].mean():.2f}")
     print(f"p-value for Dose Difference: {p_valueEpiDose:.4f}")
 
     return dfepi
@@ -108,4 +111,4 @@ def roscandepi(filepath):
 
 
 
-roscandepi(filepath)
+EpiDose(filepath)
