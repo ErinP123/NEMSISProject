@@ -10,7 +10,7 @@ def makedfepi(filepath):
     df=chidf(filepath)
     df = df.drop(df[df['eMedications_03'].isin(["7701001", "7701003"])].index) #drops no knowledge
     df['Epi']=np.where(df['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610', '1375913', '3992', '214545', '1010751', '1010759', '727386', '727347', '452470', '328314']),1,0)
-    df['eMedications_05']=df['eMedications_05'].astype(float)
+    df['eMedications_05']=df['eMedications_05'].astype(float) #need float for calculations
     return df
 
 
@@ -20,7 +20,6 @@ Just analyzes epinephrine
     """
     df=makedfepi(filepath)
  
-    # Group by Urbanicity and calculate rates
     group_counts = df.groupby('Urbanicity')['Epi'].agg(['sum', 'count'])
     group_counts['Percent'] = group_counts['sum'] / group_counts['count'] * 100
 
@@ -37,7 +36,6 @@ Just analyzes epinephrine
     rural_total = contingency_table.sum(axis=0)['Rural']
     stat, p_ztest = proportion.proportions_ztest([urban_count, rural_count], [urban_total, rural_total])
 
-    # Print 
     print("\nEpinephrine Use Rates by Urbanicity:")
     print(group_counts)
     print("\nChi-Square Test Results:")
