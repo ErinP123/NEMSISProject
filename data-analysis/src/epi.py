@@ -26,7 +26,7 @@ Just analyzes epinephrine
     # Create a contingency table
     contingency_table = pd.crosstab(df['Epi'], df['Urbanicity'])
 
-    # Perform chi-square test
+    # Perform chi-square test Do we need to do this on the first page? Same code
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
 
     # Two-sample proportion z-test (Urban vs Rural)
