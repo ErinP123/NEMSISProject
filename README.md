@@ -156,6 +156,12 @@ p-score: 0.0000
 
 The significance of the differences in proportion that achieved ROSC in rural versus urban settings matches the 2018 study, but the percent of patients that receive ROSC in both settings is higher that the study found. This is further evidence that we should confirm our filtering criteria to more confidently compare our results to the 2018 study results.
 
+
+### Data Issues 
+
+- Ep dropped about 2.5% (2.46) of all epiniphrine users as their dosage wasn't convertable
+- after conversions the data is 
+
 ## TO DO - Further Discussion 
 ### Comments on Reproducibility
 It is very challenging to determine the exact query used in the study based on the way it is described in the article (for example, cases involving trauma/injury need to be filtered out and many features in the database contain codes that might indicate trauma/injury). The determination of filtering criteria has proven to be one of the most challenging aspects of this project even with correspondence with the article authors and conversations with the project stakeholders.
