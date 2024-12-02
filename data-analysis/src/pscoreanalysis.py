@@ -17,11 +17,14 @@ def clean_dataframe(filepath='data-processing/data/processed/cardiac_joins.pickl
        'eArrest_18', 'eDisposition_12', 'eDisposition_19', 'eOutcome_01',
        'eOutcome_02', 'ePatient_13', 'eResponse_15', 'eScene_08', 'eScene_09',
        'eSituation_02', 'eSituation_13', 'eArrest_03', 'eArrest_04',
-       'eArrest_09', 'eArrest_12', 'eMedications_03', 'eProcedures_03',
+       'eArrest_09', 'eArrest_12', 'eMedications_03', 'eMedications_05', 'eMedications_06', 'eProcedures_03',
        'eVitals_06', 'eArrest_17', 'eMedications_07'] #list of columns with trailing spaces
 
     for col in columns: 
         df[col]=df[col].str.replace(r'\s+', '', regex=True).str.strip() #strip the spaces
+    
+    df['eMedications_05']=df['eMedications_05'].astype(float) #makes float for use in later analysis
+
     #df.to_pickle('./data-processing/data/processed/cleaned.pkl')
     return df
 
@@ -30,7 +33,7 @@ def by_urbanicity(filepath):
     probably not necessary but EP playing with data will fix in future'''
     df=clean_dataframe(filepath)
     dfurban=df[df['Urbanicity'].isin(['Urban','Suburban'])]
-    dfrural= df[df['Urbanicity'] == 'Rural']
+    dfrural= df[df['Urbanicity'].isin(['Rural','Wilderness'])]
     return dfurban, dfrural 
 ##NOt sure if we need this - Revisit 2 sided 
 
