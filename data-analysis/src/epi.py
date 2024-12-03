@@ -1,27 +1,27 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import scipy.stats as stats
-from pscoreanalysis import chidf
+from pscoreanalysis import clean_dataframe
 import statsmodels.stats.proportion as proportion
 import numpy as np
 
 filepath='data-processing/data/processed/erin_trial2.pickle'
 def makedfepi(filepath):
-    df=chidf(filepath)
+    df=clean_dataframe(filepath)
     df = df.drop(df[df['eMedications_03'].isin(["7701001", "7701003"])].index) #drops no knowledge
     df['Epi']=np.where(df['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610', '1375913', '3992', '214545', '1010751', '1010759', '727386', '727347', '452470', '328314']),1,0)
     df['eMedications_05']=df['eMedications_05'].astype(float) #need float for calculations
     return df
 
 
-def compare_epi(df ,filepath):
+def compare_epi(filepath):
     """
 Just analyzes epinephrine
     """
     df=makedfepi(filepath)
  
     group_counts = df.groupby('Urbanicity')['Epi'].agg(['sum', 'count'])
-    group_counts['Percent'] = group_counts['sum'] / group_counts['count'] * 100
+    group_counts['Percent'] = group_counts['sum'] / group_counts['count'] * 100  #gets percent
 
     # Create a contingency table
     contingency_table = pd.crosstab(df['Epi'], df['Urbanicity'])
@@ -65,25 +65,27 @@ def convert_dose(dose, unit):
 
 def EpiDose(filepath):
     '''Get Dose'''
+    #make usable data frames including standarizing dosages
     df=makedfepi(filepath)
     dfepi=df[['Urbanicity','eMedications_03', 'eMedications_05', 'eMedications_06', 'eArrest_12', 'Epi']]
     dfepi = dfepi[dfepi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610', '1375913', '3992', '214545', '1010751', '1010759', '727386', '727347', '452470', '328314'])]
     dfepi['eMedications_05_standarized'] = dfepi.apply(lambda row: convert_dose(row['eMedications_05'], row['eMedications_06']), axis=1)
     dfepi = dfepi.dropna(subset=['eMedications_05_standarized'])
-
+    #separate base on urbanicity for tscore
     dfurban=dfepi[dfepi['Urbanicity'].isin(['Urban'])]
     dfrural= dfepi[dfepi['Urbanicity'].isin(['Rural'])]
-
+    #Remove outlier
     dfurban['z_scores'] = stats.zscore(dfurban['eMedications_05_standarized']) #fat outlier - refrenced Flights code
-    dfurban = dfurban[np.abs(dfurban['z_scores']) < 3]
- 
+    dfurban = dfurban[np.abs(dfurban['z_scores']) <= 3]
+    #Just to be consistant
+    dfrural['z_scores'] = stats.zscore(dfrural['eMedications_05_standarized']) #fat outlier - refrenced Flights code
+    dfrural = dfrural[np.abs(dfrural['z_scores']) <= 3]
     p_valueEpiDose = stats.ttest_ind(dfurban['eMedications_05_standarized'], dfrural['eMedications_05_standarized'])[1]
-
+    #print 
     print(f"Average EpiDose for Urban Areas (mg): {dfurban['eMedications_05_standarized'].mean():.2f}")
     print(f"Average EpiDose for Rural Areas(mg): {dfrural['eMedications_05_standarized'].mean():.2f}")
     print(f"p-value for Dose Difference: {p_valueEpiDose:.4f}")
 
-    return dfepi
     
 
 def roscandepi(filepath):
@@ -110,5 +112,11 @@ def roscandepi(filepath):
 
 
 
+def main():
+    filepath='data-processing/data/processed/erin_trial2.pickle'
+    compare_epi(filepath)
+    EpiDose(filepath)
+    roscandepi(filepath)
 
-EpiDose(filepath)
+if __name__ == "__main__":
+    main()  
