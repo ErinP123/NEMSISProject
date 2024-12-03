@@ -17,4 +17,5 @@
 - [StatsModels](https://www.statsmodels.org/dev/discretemod.html) Some of this was prior knowledge from Dr Wes
 - [ChiSquare Tutuorial](https://www.kaggle.com/code/zahrazolghadr/the-chi-square-test-for-independence)
 - [Regex Codes for cleaning data](https://docs.python.org/3/library/re.html)
+- [Proportional z tests for more stats fun](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportions_ztest.html)
 
