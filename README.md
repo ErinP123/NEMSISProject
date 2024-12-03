@@ -86,6 +86,15 @@ Time in min P Score 0.0000
 
 Rural settings were associated with significantly longer EMS response times than urban/suburban settings, replicating a key finding from the 2018 study.
 
+- **Urbanicity and Mean Age**
+When examining average age of these calls there does not appear to be a statisticically significant difference with a relatively high pscore 
+
+```
+Average Age for Urban Areas 65.75
+Average Age for Rural Areas 66.01
+Age In Year P Score 0.1040
+```
+
 
 - **Epinephrine Administration**
       
@@ -133,9 +142,37 @@ Urbanicity_Urban     0.2983      0.026     11.543      0.000       0.248       0
 This shows that Urbanicity paired with epi usage (this is a binary Y/N recieved Epinephrine) was significantly important in whether a Patient achieved ROSC. 
 
 - **Other Factors**
-      
+  While we focused the majority of our analysis on the use of epinephrine we were able to compare other factors that could differ based on urbanicity.
+- ***Shockable Rhythm***
+
+Similar to the 2018 paper we found there was not a statistical difference in whether a patient had a shockable rhythm or not.  Both Urban and Rural patients had about a 25% chance of having a shockable rhythm, which is slightly higher than the percentages of the paper
 
 ```
+Chi-Square Test Results For Having Shockable Rhythm:
+
+Contingency Table(raw numbers):
+Urbanicity  Rural   Urban     All
+eArrest_11                       
+False        7864   76355   84219
+True         2712   26430   29142
+All         10576  102785  113361
+
+Contingency Table(Percents):
+Urbanicity  Rural  Urban    All
+eArrest_11                     
+False       74.36  74.29  74.29
+True        25.64  25.71  25.71
+
+Chi-Square Stat : 0.0252
+p-score: 0.9999
+```
+- ***CPR Administerd Prior to EMS arrival***
+
+This factor differs from the results in the 2018 study. In that study, there was no significant difference in this factor. We need to further verify that our filtering criteria align with the criteria used in the 2018 study. 
+
+```
+Chi-Square Test Results for CPR Prior to EMS Arrival:
+
 Chi-Square Test Results for CPR Prior to EMS Arrival:
 
 Contingency Table(raw numbers):
@@ -145,65 +182,116 @@ False        4003  40415
 True         6121  55196
 
 Contingency Table(Percents):
-Urbanicity  Rural  Urban
-eArrest_05              
-False       39.54  42.27
-True        60.46  57.73
+Urbanicity  Rural  Urban    All
+eArrest_05                     
+False       39.54  42.27  42.01
+True        60.46  57.73  57.99
 
 Chi-Square Stat : 27.91
 p-score : 0.0000
 ```
 
-This factor differs from the results in the 2018 study. In that study, there was no significant difference in this factor. We need to further verify that our filtering criteria align with the criteria used in the 2018 study. 
 
+- ***Male Population***
+  
+This is consistant with the 2018 paper in both significance and percentages. There is not statistical significance in differences between percentage of male patients in Rural and urban areas. 
 
 ```
 Chi-Square Test Results for Males:
 
 Contingency Table(raw numbers):
-Urbanicity   Rural  Urban
-ePatient_13              
-False         3719  37352
-True          6857  65433
+Urbanicity   Rural   Urban     All
+ePatient_13                       
+False         3686   37163   40849
+True          6857   65433   72290
+All          10543  102596  113139
 
 Contingency Table(Percents):
-Urbanicity   Rural  Urban
-ePatient_13              
-False        35.16  36.34
-True         64.84  63.66
+Urbanicity   Rural  Urban    All
+ePatient_13                     
+False        34.96  36.22  36.11
+True         65.04  63.78  63.89
 
-Chi-Square Stat: 5.6835
-p-score : 0.0171
+Chi-Square Stat: 6.5907
+p-score : 0.1592
 ```
-This factor differs from the results in the 2018 study. In that study, there was no significant difference in this factor.  
-This is interesting and showcases inconsistencies as the proportions are very close and when you run a ChiSquare on the percentages and not raw numbers you do not get a siginifican difference. 
+- ***Having Achieved ROSC***
+
+The significance of the differences in proportion that achieved ROSC in rural versus urban settings matches the 2018 study, but the percent of patients that receive ROSC in both settings is higher that the study found. This is further evidence that we should confirm our filtering criteria to more confidently compare our results to the 2018 study results.
 
 ```
 Chi-Square Test Results For Having Achieved ROSC:
 
 Contingency Table(raw numbers):
-Urbanicity  Rural  Urban
-eArrest_12              
-False        6584  55230
-True         3992  47555
+Urbanicity  Rural  Urban     All
+eArrest_12                      
+False        6267  51753   58020
+True         3992  47555   51547
+All         10259  99308  109567
 
 Contingency Table(Percents):
-Urbanicity  Rural  Urban
-eArrest_12              
-False       62.25  53.73
-True        37.75  46.27
+Urbanicity  Rural  Urban    All
+eArrest_12                     
+False       61.09  52.11  52.95
+True        38.91  47.89  47.05
 
-Chi-Square Stat : 280.4382
+Chi-Square Stat : 300.5933
+p-score: 0.0000
+
+```
+
+- ***Mechanical CPR Use***
+
+Similar to the paper we saw a statisticaly significant difference in Rural and Urban use of Mechanical CPR - with Rural being higher, although the percentage is consistant with the paper it does seem much lower.
+
+```
+Chi-Square Test Results For Having Mechanical CPR:
+
+Contingency Table(raw numbers):
+Urbanicity  Rural  Urban     All
+eArrest_09                      
+False        7661  76976   84637
+True         1926  15869   17795
+All          9587  92845  102432
+
+Contingency Table(Percents):
+Urbanicity  Rural  Urban    All
+eArrest_09                     
+False       79.91  82.91  82.63
+True        20.09  17.09  17.37
+
+Chi-Square Stat : 54.4023
 p-score: 0.0000
 ```
 
-The significance of the differences in proportion that achieved ROSC in rural versus urban settings matches the 2018 study, but the percent of patients that receive ROSC in both settings is higher that the study found. This is further evidence that we should confirm our filtering criteria to more confidently compare our results to the 2018 study results.
+- ***Witnessed by Medical Provider***
+These numbers are not significant and there is not statistical difference between Urbanicity and whether the event was witnessed by EMS with ~21% of cases in both Urban and Rural settings being seen. 
 
+```
+Chi-Square Test Results For Having been witnessed by a medical provider:
+
+Contingency Table(raw numbers):
+Urbanicity  Rural   Urban     All
+eArrest_04                       
+False        8166   78455   86621
+True         2206   21792   23998
+All         10372  100247  110619
+
+Contingency Table(Percents):
+Urbanicity  Rural  Urban    All
+eArrest_04                     
+False       78.73  78.26  78.31
+True        21.27  21.74  21.69
+
+Chi-Square Stat : 1.2197
+p-score: 0.8748
+```
 
 ### Data Issues 
 
 - Ep dropped about 2.5% (2.46) of all epiniphrine users as their dosage wasn't convertable
 - After seeing dosages noticed there was one extreme outlier (this could have been a clerical error as I dont think anybody got 10000 mg of epinephrine)
+- I do not have a count of how much data overall was dropped but I did tend to drop rows that didn't have a value (codes "7701001", "7701003") from analysis, although did not blanket call this statement as when you dropped rows with ANY value you lots nearly all of your data set. The inconsistencies in this data were a major hurdle
 
 ## TO DO - Further Discussion 
 ### Comments on Reproducibility
