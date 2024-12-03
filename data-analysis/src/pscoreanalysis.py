@@ -39,7 +39,7 @@ def by_urbanicity(filepath):
     dfurban=df[df['Urbanicity'].isin(['Urban','Suburban'])]
     dfrural= df[df['Urbanicity'].isin(['Rural','Wilderness'])]
     return dfurban, dfrural 
-##NOt sure if we need this - Revisit 2 sided 
+\
 
 def tscores(dfurban, dfrural):
     '''Article used 2 sample T testing (This is different then the other tests) 
@@ -58,8 +58,8 @@ def cpr_prior(df):
     df = df.drop(df[df['eArrest_05'].isin(["7701001", "7701003"])].index) #drops no knowledge 
 
     
-    contingency_table = pd.crosstab(df['eArrest_05'] == '9923003', df['Urbanicity'])
-    percent=pd.crosstab(df['eArrest_05'] == '9923003', df['Urbanicity'], normalize='columns')*100
+    contingency_table = pd.crosstab(df['eArrest_05'] == '9923003', df['Urbanicity'],margins=True)
+    percent=pd.crosstab(df['eArrest_05'] == '9923003', df['Urbanicity'], normalize='columns',margins=True)*100
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results for CPR Prior to EMS Arrival:")
     print('\nContingency Table(raw numbers):')
@@ -74,9 +74,10 @@ def gender_differences(df):
     '''Differences in gender (epatient_13)
     Only using code 9906003 which is Assigned male at birth-
     can expand to include trandgender folx'''
-    
-    contingency_table = pd.crosstab(df['ePatient_13'] == '9906003', df['Urbanicity'])
-    percent = pd.crosstab(df['ePatient_13'] == '9906003', df['Urbanicity'], normalize='columns')*100
+    df = df.drop(df[df['ePatient_13'].isin(["7701001", "7701003", '9906005'])].index) #drops no knowledge 
+
+    contingency_table = pd.crosstab(df['ePatient_13'] == '9906003', df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['ePatient_13'] == '9906003', df['Urbanicity'], normalize='columns',margins=True)*100
 
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print('\nChi-Square Test Results for Males:')
@@ -104,8 +105,11 @@ def gender_differences(df):
 def roscchi(df):
     '''Used Chi square to determine differencein ROSC using 
     column eArrest_12 and codes 3012003, 3012005, 3012007'''
-    contingency_table = pd.crosstab(df['eArrest_12'].isin(['3012003','3012005','3012007']),df['Urbanicity'])
-    percent = pd.crosstab(df['eArrest_12'].isin(['3012003','3012005','3012007']),df['Urbanicity'], normalize='columns')*100
+
+    df = df.drop(df[df['eArrest_12'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+
+    contingency_table = pd.crosstab(df['eArrest_12'].isin(['3012003','3012005','3012007']),df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['eArrest_12'].isin(['3012003','3012005','3012007']),df['Urbanicity'], normalize='columns', margins=True)*100
 
    
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
@@ -118,15 +122,73 @@ def roscchi(df):
     print(f"\nChi-Square Stat : {chi2:.4f}")
     print(f"p-score: {p:.4f}")
 
+def shockable_rhythm(df):
+
+    ''''Did the patient have shockable rhythm? eArrest_11'''
+
+    contingency_table = pd.crosstab(df['eArrest_11'].isin(['3011009','3011011','3011013']),df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['eArrest_11'].isin(['3011009','3011011','3011013']),df['Urbanicity'], normalize='columns',margins=True)*100
+
+   
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results For Having Shockable Rhythm:")
+    print('\nContingency Table(raw numbers):')
+    print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
+    print(f"\nChi-Square Stat : {chi2:.4f}")
+    print(f"p-score: {p:.4f}")
+
+def mechanicalCPR(df):
+    ''''Did the patient have mechanicalCPR? eArrest_09'''
+    df = df.drop(df[df['eArrest_09'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+
+    contingency_table = pd.crosstab(df['eArrest_09'].isin(['3009003','3009005','3009007','3009015']),df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['eArrest_09'].isin(['3009003','3009005','3009007','3009015']),df['Urbanicity'], normalize='columns',margins=True)*100
+
+   
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results For Having Mechanical CPR:")
+    print('\nContingency Table(raw numbers):')
+    print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
+    print(f"\nChi-Square Stat : {chi2:.4f}")
+    print(f"p-score: {p:.4f}")
+
+def ArrestWitnessed(df):
+    ''''Did EMS see the Arrest (eArrest_04)'''
+    df = df.drop(df[df['eArrest_04'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+
+    contingency_table = pd.crosstab(df['eArrest_04'].isin(['3004005']),df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['eArrest_04'].isin(['3004005']),df['Urbanicity'], normalize='columns',margins=True)*100
+
+   
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results For Having been witnessed by a medical provider:")
+    print('\nContingency Table(raw numbers):')
+    print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
+    print(f"\nChi-Square Stat : {chi2:.4f}")
+    print(f"p-score: {p:.4f}")
+
+
+
 def main():
     filepath='data-processing/data/processed/erin_trial2.pickle'
     dfurban, dfrural= by_urbanicity(filepath)
     df=clean_dataframe(filepath)
     tscores(dfurban, dfrural)
-    #epinephrineusage(df)
     cpr_prior(df)
     gender_differences(df)
     roscchi(df)
+    shockable_rhythm(df)
+    mechanicalCPR(df)
+    ArrestWitnessed(df)
 
 if __name__ == "__main__":
     main()
