@@ -6,12 +6,12 @@ This is an explanation of our efforts, challenges, and progress. Instructions fo
 We started working from Afihn's repo which enabled us to uncorrupt and unzip the provided zip file. His repo further processed two of the txt files (ComputedElements.txt, Pub_PCRevents.txt) into csvs using sed to replace the '~|~' with ',' to generatre csvs. His src code further processes those csvs to extract a subset of the data (both in terms of cases and features). This subset is joined and output as a pickle file. He further renames the features in that file and stores as pickle_renamed.
 
 ## Initial EDA
-We initially thought that these pickle files provided adeqate data for our analysis. We did some visualizing to show that we now had data access.
+We initially thought that these pickle files provided adequate data for our analysis. We did some visualizing to show that we now had data access.
 
 ## More Data Needed
 After both 911 groups met with the stakeholder to discuss the project, it was determined that more data was needed than what was in the pickle files. One outcome of this conversation was a table with the features that the stakeholder was interested in considering in analysis. This meeting further illuminated that not all of the features analyzed in the model article (see docs) were available in the pickle file. Through conversation with another 911 group, the idea of producing a sqlite database was floated.
 
-After revisiting the article, additional fields were determined to be needed. The article also builds on othe rpast work imputing presumed dead/alive (see docs folder for this additional article). Imputing dead/alive requires including more features/tables in the database. 
+After revisiting the article, additional fields were determined to be needed. The article also builds on other past work imputing presumed dead/alive (see docs folder for this additional article). Imputing dead/alive requires including more features/tables in the database. 
 
 As a result of these considerations, we developed a more comprehensive list of tables and features that we wanted to have access to in our database.  This group is attempting to generate the tools to make a reproducible sqlite database that includes all tables listed [here](https://docs.google.com/spreadsheets/d/1nzahS3RF3PdqajAS3t5vdm4B6fu-Wwh63DNeOy2JBUg/edit?usp=sharing).
 
@@ -22,11 +22,11 @@ In addition, the article filters the cases to only include cases where just 1 am
 
 ## Building SQLite DB
 ### Converting .txt to .csv
-We attempted an alternative method to the other 911 group to see if it might be faster and enable building a DB with a larger number of tables and fields included. In attempting to do this, we decided to use a shell script that imports csv's. Because the unzipped files were text files with a multi-character delimiter, we built on the code from Afihn's Makefile which converted .txt files to csv's in order to convert target tables to csv's with a | delimiter. The sqlite .import doesn't handle multi-text delimiters. Using a ',' delimiter created other issues since some fiels contain ,'s in the field.
+We attempted an alternative method to the other 911 group to see if it might be faster and enable building a DB with a larger number of tables and fields included. In attempting to do this, we decided to use a shell script that imports csv's. Because the unzipped files were text files with a multi-character delimiter, we built on the code from Afihn's Makefile which converted .txt files to csv's in order to convert target tables to csv's with a | delimiter. The sqlite .import doesn't handle multi-text delimiters. Using a ',' delimiter created other issues since some fields contain ,'s in the field.
 
 ### Making and running shell script to import csv to table
 We have a shell script file in project-ErinP123/data-processing/src/make_DB.sh
-This script creates a sqlite database from the converted csv's. To choose different tables, modify this code and ensure that you have the required csv's. This takes quite some time, even though our hope was that importing csv's would be quicker than a python script. We are still research ways to optimize this step.
+This script creates a sqlite database from the converted csv's. To choose different tables, modify this code and ensure that you have the required csv's. This takes quite some time, even though our hope was that importing csv's would be quicker than a python script. We are still researching ways to optimize this step.
 
 ## Filtering the data
 In order to produce a manageable dataset for analysis that parallels the work in the referenced study, we developed a query of the database. The file data-processing/src/cardiac-joins.py does this work for us and produces data-processing/data/processed/cardiac_joins.pickle. 
