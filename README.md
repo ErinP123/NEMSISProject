@@ -13,8 +13,9 @@
     - [Reproduce Analysis](#reproduce-analysis)
 - [Findings](#findings)
 - Further Discussion
-- [Contributors](#contributors)
 - [Attribution](#Attribution)
+- [Contributors](#contributors)
+
 
 ## About NEMSIS Dataset
 [NEMSIS](https://nemsis.org/)  
@@ -117,6 +118,20 @@ Average EpiDose for Rural Areas(mg): 1.04
 p-value for Dose Difference: 0.0524
 ```
 
+Trying to decipher the paper we also ran a multivariable logisitc regression on whether ROSC was achieved. Since we were most interested in Epinephrine usage we ran it based on Urbanicity and found significant results
+
+```
+====================================================================================
+                       coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------
+const               -0.3369      0.025    -13.329      0.000      -0.386      -0.287
+Epi                 -0.2516      0.015    -17.127      0.000      -0.280      -0.223
+Urbanicity_Urban     0.2983      0.026     11.543      0.000       0.248       0.349
+====================================================================================
+```
+
+This shows that Urbanicity paired with epi usage (this is a binary Y/N recieved Epinephrine) was significantly important in whether a Patient achieved ROSC. 
+
 - **Other Factors**
       
 
@@ -199,10 +214,12 @@ Find some contrasting cases/share the example of the end of event outcome articl
 ### Comments on value of content expertise and need for background knowledge building
 Worth discussing the importance of having content experts and/or digging in and exploring the research base to help understand what results make sense. 
 
+## Attribution
+
+See our list of many Attributions [here](docs/attributions.md)
+
 ## Contributors
 *The Roux Institute at Northeastern University, DS5110 Fall 2024 Class:*<br>
 [Erin Pryor](https://github.com/ErinP123) | [Christine Voyer](https://github.com/ChristineTwin) | [Zachary Merriam](https://github.com/zmerriam) With direct guidance from Professor Phillip Bogden
 
-## Attribution
 
-See our list of many Attributions [here](docs/attributions.md)
