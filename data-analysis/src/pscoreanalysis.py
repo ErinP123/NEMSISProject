@@ -51,26 +51,6 @@ def tscores(dfurban, dfrural):
     print(f'Age In Year P Score {p_valueAge:.4f}\n')
     print(f'\nAverage Time of response for Urban Areas {dfurban['EMSSystemResponseTimeMin'].mean():.2f} minutes\nAverage Age for Rural Areas {dfrural['EMSSystemResponseTimeMin'].mean():.2f} minutes')
     print(f'Time in min P Score {p_valueMinutes:.4f}')
-#DOES THIS LIVE IN SPECIAL EPI ANALYSIS NOW? 
-# def epinephrineusage(df): #add df in here
-#     '''used chi square for epinephrine use
-#     used eMedications_03 and codes
-#     317361,328316,330545,727345,727316'''
-#     df = df.drop(df[df['eMedications_03'].isin(["7701001", "7701003"])].index) #drops no knowledge
-#     contingency_table = pd.crosstab(df['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610', '1375913', '3992', '214545', '1010751', '1010759', '727386', '727347', '452470', '328314']),
-#     df['Urbanicity'])   
-#     percent = pd.crosstab(df['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610', '1375913', '3992', '214545', '1010751', '1010759', '727386', '727347', '452470', '328314']),
-#     df['Urbanicity'], normalize='columns')*100 
-#     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-#     print("\nChi-Square Test Results for Epinephrine Usage:")
-#     print('\nContingency Table(raw numbers):')
-#     print(contingency_table)
-#     print('\nContingency Table(Percents):')
-#     print(percent.round(2))
-
-#     print(f"\nChi-Square Stat : {chi2:.2f}")
-#     print(f"p-score: {p:.4f}")
-
 
 def cpr_prior(df):
     '''Works with CPR Prior to ems getting there (eArrest_05)
