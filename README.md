@@ -13,9 +13,9 @@
     - [Reproduce Analysis](#reproduce-analysis)
 - [Findings](#findings)
 - Further Discussion
-- [Challenges/Future_Work]
+- [Attribution](#Attribution)
 - [Contributors](#contributors)
-- Attribution
+
 
 ## About NEMSIS Dataset
 [NEMSIS](https://nemsis.org/)  
@@ -35,7 +35,7 @@ We seek to replicate the data analysis conducted in the [referenced study](https
 Working with this dataset has posed serious challenges, many of which we tried to mitigate using these steps. Because of the complexity of the work, this repository is divided into two main directories. There is a data-processing directory and a data-analysis directory. In addition, the docs directory includes some background research resources.  
 
 ## Data Processing
-If you are interested in working with NEMSIS data for a different research question, once you have the data, you can use the guidelines included in this repo to produced a tailored NEMSIS database. You can find more on our data-processing logic and what the code is doing [here](data-processing.md). It all starts with getting the data.
+If you are interested in working with NEMSIS data for a different research question, once you have the data, you can use the guidelines included in this repo to produced a tailored NEMSIS database. You can find more on our data-processing logic and what the code is doing [here](data-processing.md). 
 
 ### Get Data 
 The 2022 NEMSIS dataset was retrieved [here](https://nemsis.org/using-ems-data/request-research-data/) from the national database.  You must request the research dataset, "ASCII 2022.zip", through the [NEMSIS Help Desk](https://nemsis.atlassian.net/servicedesk/customer/portals), but be forewarned that the dataset is large (16.78 GB zipped, 162 GB unzipped). 
@@ -52,7 +52,7 @@ Once you have the database, you can query it based on criteria of interest using
 make pickle
 ```
 
-This also takes ~1 hour but gives you a reasonably sized (58MB) file. To produce the reduced set of cases, the code is querying the data based on criteria from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). The list of features being extracted is based on features needed to conduct the analysis from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). In addition, we retained any features needed to generate the end of life outcome based on [this study](https://doi.org/10.1080/10903127.2024.2389551) (used by the reference study to generate their secondary outcome for analysis). 
+This also takes ~1 hour but gives you a reasonably sized (58MB) file. To produced the reduced set of cases, the code is querying the data based on criteria from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). The list of features being extracted is based on features needed to conduct the analysis from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). In addition, we retained any features needed to generate the end of life outcome based on [this study](https://doi.org/10.1080/10903127.2024.2389551) (used by the reference study to generate their secondary outcome for analysis). 
 
 For more information on our filtering standards, refer to them [here](data-processing/filter_features.md).
 
@@ -70,7 +70,7 @@ make analysis
 ## Findings
 
 ### Number of cases
-Our filtering resulted in ... cases compared to ... cases in the 2018 study. 
+Our filtering resulted in ... cases compared to ... cases in the 2018 study, however the 2018 study had about half as many results as the 2023 study (22.5 million in 2018 to 2023's 54 million)
 
 - **Urbanicity and Response Times**
 
@@ -79,83 +79,241 @@ Our filtering resulted in ... cases compared to ... cases in the 2018 study.
     Using a two-sided t-test sourced from pre-authored Python libraries, we compared the mean age and EMS response times between rural and urban/suburban settings.
 
 ```
-Average Time of response for Urban Areas: 7.40 minutes
-Average Age for Rural Areas: 10.61 minutes
-Time in min P Score: 0.0000
+Average Time of response for Urban Areas 7.18 minutes
+Average Age for Rural Areas 9.62 minutes
+Time in min P Score 0.0000
 ```
 
 Rural settings were associated with significantly longer EMS response times than urban/suburban settings, replicating a key finding from the 2018 study.
+
+- **Urbanicity and Mean Age**
+When examining average age of these calls there does not appear to be a statisticically significant difference with a relatively high pscore 
+
+```
+Average Age for Urban Areas 65.75
+Average Age for Rural Areas 66.01
+Age In Year P Score 0.1040
+```
 
 
 - **Epinephrine Administration**
       
     **Method:**
-    A chi-square test was conducted to assess the relationship between urbanicity and epinephrine administration.
+    The paper used a chi-square test to assess the relationship between urbanicity and epinephrine administration. We also used a proportional Z-test to see if there was a difference in the results. 
 
 
 ```
-Chi-Square Test Results for Epinephrine Usage:
+Epinephrine Use Rates by Urbanicity:
+              sum  count    Percent
+Urbanicity                         
+Rural        3445   9213  37.392815
+Urban       38781  95179  40.745332
 
-Contingency Table:
-eMedications_03   False  True 
-Urbanicity                    
-Rural              9225   3486
-Urban            103084  43241
+Chi-Square Test Results:
+Chi-Square Statistic: 39.05, p-value: 0.0000
 
-Chi-Square Stat: 25.38
-p-score: 0.0000
+Two-Sample Proportion Z-Test Results:
+Z-Statistic: 6.26, p-value: 0.0000
 
 ```
-Just as in the 2018 study, patients in rural settings were less likely to receive epinephrine treatment.
+Just as in the 2018 study, there is a statistically significant difference in whether or not Epinephrine was used on a patient, with rural patients getting it less. 
+ 
+
+When Analyzing the dose amount we had to take a few liberties with the data consisting of excluding doses that were not standardizable and excluding outliers. This showed there was a slight difference in dosage levels although more testing would have to be done to prove that it was statistically significant. 
+
+```
+Average EpiDose for Urban Areas (mg): 2.21
+Average EpiDose for Rural Areas(mg): 1.04
+p-value for Dose Difference: 0.0524
+```
+
+Trying to decipher the paper we also ran a multivariable logisitc regression on whether ROSC was achieved. Since we were most interested in Epinephrine usage we ran it based on Urbanicity and found significant results
+
+```
+====================================================================================
+                       coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------
+const               -0.3369      0.025    -13.329      0.000      -0.386      -0.287
+Epi                 -0.2516      0.015    -17.127      0.000      -0.280      -0.223
+Urbanicity_Urban     0.2983      0.026     11.543      0.000       0.248       0.349
+====================================================================================
+```
+
+This shows that Urbanicity paired with epi usage (this is a binary Y/N recieved Epinephrine) was significantly important in whether a Patient achieved ROSC. 
 
 - **Other Factors**
-      
+  While we focused the majority of our analysis on the use of epinephrine we were able to compare other factors that could differ based on urbanicity.
+- ***Shockable Rhythm***
+
+Similar to the 2018 paper we found there was not a statistical difference in whether a patient had a shockable rhythm or not.  Both Urban and Rural patients had about a 25% chance of having a shockable rhythm, which is slightly higher than the percentages of the paper
+
+```
+Chi-Square Test Results For Having Shockable Rhythm:
+
+Contingency Table(raw numbers):
+Urbanicity  Rural   Urban     All
+eArrest_11                       
+False        7864   76355   84219
+True         2712   26430   29142
+All         10576  102785  113361
+
+Contingency Table(Percents):
+Urbanicity  Rural  Urban    All
+eArrest_11                     
+False       74.36  74.29  74.29
+True        25.64  25.71  25.71
+
+Chi-Square Stat : 0.0252
+p-score: 0.9999
+```
+- ***CPR Administerd Prior to EMS arrival***
+
+This factor differs from the results in the 2018 study. In that study, there was no significant difference in this factor. We need to further verify that our filtering criteria align with the criteria used in the 2018 study. 
 
 ```
 Chi-Square Test Results for CPR Prior to EMS Arrival:
 
-Contingency Table:
-eArrest_05  False  True 
-Urbanicity              
-Rural        5756   6955
-Urban       71933  74392
+Chi-Square Test Results for CPR Prior to EMS Arrival:
 
-Chi-Square Stat: 70.17
-p-score: 0.0000
+Contingency Table(raw numbers):
+Urbanicity  Rural  Urban
+eArrest_05              
+False        4003  40415
+True         6121  55196
+
+Contingency Table(Percents):
+Urbanicity  Rural  Urban    All
+eArrest_05                     
+False       39.54  42.27  42.01
+True        60.46  57.73  57.99
+
+Chi-Square Stat : 27.91
+p-score : 0.0000
 ```
 
-This factor differs from the results in the 2018 study. In that study, there was no significant difference in this factor. We need to further verify that our filtering criteria align with the criteria used in the 2018 study. 
 
+- ***Male Population***
+  
+This is consistant with the 2018 paper in both significance and percentages. There is not statistical significance in differences between percentage of male patients in Rural and urban areas. 
 
 ```
 Chi-Square Test Results for Males:
 
-Contingency Table:
-ePatient_13  False  True 
-Urbanicity               
-Rural         4666   8045
-Urban        53507  92818
+Contingency Table(raw numbers):
+Urbanicity   Rural   Urban     All
+ePatient_13                       
+False         3686   37163   40849
+True          6857   65433   72290
+All          10543  102596  113139
 
-Chi-Square Stat: 0.0944
-p-score: 0.7586
+Contingency Table(Percents):
+Urbanicity   Rural  Urban    All
+ePatient_13                     
+False        34.96  36.22  36.11
+True         65.04  63.78  63.89
 
+Chi-Square Stat: 6.5907
+p-score : 0.1592
 ```
-The lack of significance in this proportion between the settings matches the results of the 2018 study.
+- ***Having Achieved ROSC***
+
+The significance of the differences in proportion that achieved ROSC in rural versus urban settings matches the 2018 study, but the percent of patients that receive ROSC in both settings is higher that the study found. This is further evidence that we should confirm our filtering criteria to more confidently compare our results to the 2018 study results.
 
 ```
 Chi-Square Test Results For Having Achieved ROSC:
 
-Contingency Table:
-eArrest_12  False  True 
-Urbanicity              
-Rural        7148   5563
-Urban       76837  69488
+Contingency Table(raw numbers):
+Urbanicity  Rural  Urban     All
+eArrest_12                      
+False        6267  51753   58020
+True         3992  47555   51547
+All         10259  99308  109567
 
-Chi-Square Stat: 64.9166
+Contingency Table(Percents):
+Urbanicity  Rural  Urban    All
+eArrest_12                     
+False       61.09  52.11  52.95
+True        38.91  47.89  47.05
+
+Chi-Square Stat : 300.5933
+p-score: 0.0000
+
+```
+
+- ***Mechanical CPR Use***
+
+Similar to the paper we saw a statisticaly significant difference in Rural and Urban use of Mechanical CPR - with Rural being higher, although the percentage is consistant with the paper it does seem much lower.
+
+```
+Chi-Square Test Results For Having Mechanical CPR:
+
+Contingency Table(raw numbers):
+Urbanicity  Rural  Urban     All
+eArrest_09                      
+False        7661  76976   84637
+True         1926  15869   17795
+All          9587  92845  102432
+
+Contingency Table(Percents):
+Urbanicity  Rural  Urban    All
+eArrest_09                     
+False       79.91  82.91  82.63
+True        20.09  17.09  17.37
+
+Chi-Square Stat : 54.4023
 p-score: 0.0000
 ```
 
-The significance of the differences in proportion that achieved ROSC in rural versus urban settings matches the 2018 study, but the percent of patients that receive ROSC in both settings is higher that the study found. This is further evidence that we should confirm our filtering criteria to more confidently compare our results to the 2018 study results.
+- ***Witnessed by Medical Provider***
+These numbers are not significant and there is not statistical difference between Urbanicity and whether the event was witnessed by EMS with ~21% of cases in both Urban and Rural settings being seen. 
+
+```
+Chi-Square Test Results For Having been witnessed by a medical provider:
+
+Contingency Table(raw numbers):
+Urbanicity  Rural   Urban     All
+eArrest_04                       
+False        8166   78455   86621
+True         2206   21792   23998
+All         10372  100247  110619
+
+Contingency Table(Percents):
+Urbanicity  Rural  Urban    All
+eArrest_04                     
+False       78.73  78.26  78.31
+True        21.27  21.74  21.69
+
+Chi-Square Stat : 1.2197
+p-score: 0.8748
+```
+- ***Revieved Adavanced Life Support***
+These results are consistant with the 2018 paper, there is a significant difference in recieving Advanced life support, with the Urban settings getting it slightly more of the time
+```
+Chi-Square Test Results For Advanced Life Support:
+
+Contingency Table(raw numbers):
+Urbanicity    Rural   Urban     All
+eResponse_15                       
+False          1512    9858   11370
+True           9064   92927  101991
+All           10576  102785  113361
+
+Contingency Table(Percents):
+Urbanicity    Rural  Urban    All
+eResponse_15                     
+False          14.3   9.59  10.03
+True           85.7  90.41  89.97
+
+Chi-Square Stat : 235.3030
+p-score: 0.0000
+```
+
+### Data Issues 
+
+- To make the amount of epinephrine administered standarized I dropped a few odd cases such as "Other" "Keep Vein Open" and "Milliequivalents" as well as cases that measured per hour. These made up a handful of cases (<20 cases per measurement) accounted for approximatly 2.46% of the overall analyzed data. 
+- After seeing dosages noticed there was one extreme outlier (this could have been a clerical error as I dont think anybody got 10000 mg of epinephrine).  We only kept the data that was within 3 standard deviations of the mean for both rural and urban data sets. This changed the overall amount of urban dosages substantially (from 12.3mg to 2.21mg)
+- Analyis was only run on chi square tests with codes and all NV codes were excluded(codes "7701001", "7701003") although did not blanket call this statement as when you dropped rows with ANY value you lots nearly all of your data set. This accounts for the different totals in the chi square tests.  
+- Since this is healthcare data I did not think it was smart and could have been potentially dangerous to impute data, which is why dropping values that we did not know the answer to was used. 
 
 ## TO DO - Further Discussion 
 ### Comments on Reproducibility
@@ -166,10 +324,12 @@ Find some contrasting cases/share the example of the end of event outcome articl
 ### Comments on value of content expertise and need for background knowledge building
 Worth discussing the importance of having content experts and/or digging in and exploring the research base to help understand what results make sense. 
 
+## Attribution
+
+See our list of many Attributions [here](docs/attributions.md)
+
 ## Contributors
 *The Roux Institute at Northeastern University, DS5110 Fall 2024 Class:*<br>
 [Erin Pryor](https://github.com/ErinP123) | [Christine Voyer](https://github.com/ChristineTwin) | [Zachary Merriam](https://github.com/zmerriam) With direct guidance from Professor Phillip Bogden
 
-## Attribution
 
-See our list of many Attributions [here](docs/attributions.md)

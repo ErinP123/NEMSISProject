@@ -32,6 +32,8 @@ SELECT
     FACTPCRARRESTCPRPROVIDED.`'eArrest_09'`, 
     FACTPCRARRESTROSC.`'eArrest_12'`, 
     FACTPCRMEDICATION.`'eMedications_03'`, 
+    FACTPCRMEDICATION.`'eMedications_05'`,
+    FACTPCRMEDICATION.`'eMedications_06'`,
     FACTPCRPROCEDURE.`'eProcedures_03'`, 
     FACTPCRVITAL.`'eVitals_06'`,
     FACTPCRARRESTRHYTHMDESTINATION.`'eArrest_17'`

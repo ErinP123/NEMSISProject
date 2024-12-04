@@ -1,7 +1,7 @@
 import pandas as pd
 import scipy.stats as stats
 
-def clean_dataframe(filepath='data-processing/data/processed/cardiac_joins.pickle'):
+def clean_dataframe(filepath='data-processing/data/processed/erin_trial2.pickle'):
     '''cleans data frame
     This is ongoing as i run into type issues and spacing'''
     df=pd.read_pickle(filepath) 
@@ -17,11 +17,18 @@ def clean_dataframe(filepath='data-processing/data/processed/cardiac_joins.pickl
        'eArrest_18', 'eDisposition_12', 'eDisposition_19', 'eOutcome_01',
        'eOutcome_02', 'ePatient_13', 'eResponse_15', 'eScene_08', 'eScene_09',
        'eSituation_02', 'eSituation_13', 'eArrest_03', 'eArrest_04',
-       'eArrest_09', 'eArrest_12', 'eMedications_03', 'eProcedures_03',
+       'eArrest_09', 'eArrest_12', 'eMedications_03', 'eMedications_05', 'eMedications_06', 'eProcedures_03',
        'eVitals_06', 'eArrest_17', 'eMedications_07'] #list of columns with trailing spaces
 
     for col in columns: 
         df[col]=df[col].str.replace(r'\s+', '', regex=True).str.strip() #strip the spaces
+    
+    df['eMedications_05']=df['eMedications_05'].astype(float) #makes float for use in later analysis
+    
+    df['Urbanicity'] = df['Urbanicity'].apply(
+        lambda place: 'Urban' if place in ['Urban', 'Suburban']
+        else 'Rural' if place in ['Rural', 'Wilderness'] 
+        else None)
     #df.to_pickle('./data-processing/data/processed/cleaned.pkl')
     return df
 
@@ -30,20 +37,9 @@ def by_urbanicity(filepath):
     probably not necessary but EP playing with data will fix in future'''
     df=clean_dataframe(filepath)
     dfurban=df[df['Urbanicity'].isin(['Urban','Suburban'])]
-    dfrural= df[df['Urbanicity'] == 'Rural']
+    dfrural= df[df['Urbanicity'].isin(['Rural','Wilderness'])]
     return dfurban, dfrural 
-##NOt sure if we need this - Revisit 2 sided 
-
-def chidf(filepath):
-    '''Replaces suburban with urban for chi square analysis. 
-    Drops wilderness for now until we figure out what to do with it'''
-    dfchi=clean_dataframe(filepath)
-
-    dfchi['Urbanicity'] = dfchi['Urbanicity'].apply(
-        lambda place: 'Urban' if place in ['Urban', 'Suburban']
-        else 'Rural' if place in ['Rural', 'Wilderness'] 
-        else None)
-    return dfchi
+\
 
 def tscores(dfurban, dfrural):
     '''Article used 2 sample T testing (This is different then the other tests) 
@@ -56,34 +52,14 @@ def tscores(dfurban, dfrural):
     print(f'\nAverage Time of response for Urban Areas {dfurban['EMSSystemResponseTimeMin'].mean():.2f} minutes\nAverage Age for Rural Areas {dfrural['EMSSystemResponseTimeMin'].mean():.2f} minutes')
     print(f'Time in min P Score {p_valueMinutes:.4f}')
 
-def epinephrineusage(dfchi): #add df in here
-    '''used chi square for epinephrine use
-    used eMedications_03 and codes
-    317361,328316,330545,727345,727316'''
-    dfchi = dfchi.drop(dfchi[dfchi['eMedications_03'].isin(["7701001", "7701003"])].index) #drops no knowledge
-    contingency_table = pd.crosstab(dfchi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610', '1375913', '3992', '214545', '1010751', '1010759', '727386', '727347', '452470', '328314']),
-    dfchi['Urbanicity'])   
-    percent = pd.crosstab(dfchi['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610', '1375913', '3992', '214545', '1010751', '1010759', '727386', '727347', '452470', '328314']),
-    dfchi['Urbanicity'], normalize='columns')*100 
-    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-    print("\nChi-Square Test Results for Epinephrine Usage:")
-    print('\nContingency Table(raw numbers):')
-    print(contingency_table)
-    print('\nContingency Table(Percents):')
-    print(percent.round(2))
-
-    print(f"\nChi-Square Stat : {chi2:.2f}")
-    print(f"p-score: {p:.4f}")
-
-
-def cpr_prior(dfchi):
+def cpr_prior(df):
     '''Works with CPR Prior to ems getting there (eArrest_05)
     this has 4 codes - do we want to work with all 4 or scrub the 2? '''
-    dfchi = dfchi.drop(dfchi[dfchi['eArrest_05'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+    df = df.drop(df[df['eArrest_05'].isin(["7701001", "7701003"])].index) #drops no knowledge 
 
     
-    contingency_table = pd.crosstab(dfchi['eArrest_05'] == '9923003', dfchi['Urbanicity'])
-    percent=pd.crosstab(dfchi['eArrest_05'] == '9923003', dfchi['Urbanicity'], normalize='columns')*100
+    contingency_table = pd.crosstab(df['eArrest_05'] == '9923003', df['Urbanicity'],margins=True)
+    percent=pd.crosstab(df['eArrest_05'] == '9923003', df['Urbanicity'], normalize='columns',margins=True)*100
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results for CPR Prior to EMS Arrival:")
     print('\nContingency Table(raw numbers):')
@@ -94,13 +70,14 @@ def cpr_prior(dfchi):
     print(f"\nChi-Square Stat : {chi2:.2f}")
     print(f"p-score : {p:.4f}")
 
-def gender_differences(dfchi):
+def gender_differences(df):
     '''Differences in gender (epatient_13)
     Only using code 9906003 which is Assigned male at birth-
     can expand to include trandgender folx'''
-    
-    contingency_table = pd.crosstab(dfchi['ePatient_13'] == '9906003', dfchi['Urbanicity'])
-    percent = pd.crosstab(dfchi['ePatient_13'] == '9906003', dfchi['Urbanicity'], normalize='columns')*100
+    df = df.drop(df[df['ePatient_13'].isin(["7701001", "7701003", '9906005'])].index) #drops no knowledge 
+
+    contingency_table = pd.crosstab(df['ePatient_13'] == '9906003', df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['ePatient_13'] == '9906003', df['Urbanicity'], normalize='columns',margins=True)*100
 
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print('\nChi-Square Test Results for Males:')
@@ -111,11 +88,12 @@ def gender_differences(dfchi):
 
     print(f"\nChi-Square Stat: {chi2:.4f}")
     print(f"p-score : {p:.4f}")
+    
 
-# def setting(dfchi):
+# def setting(df):
 #     '''is this a public setting'''
     
-#     contingency_table = pd.crosstab(dfchi['eScene_09'] == ''#WHATCODEGOESHERE, dfchi['Urbanicity'], normalize='index')
+#     contingency_table = pd.crosstab(df['eScene_09'] == ''#WHATCODEGOESHERE, df['Urbanicity'], normalize='index')
 #     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
 #     print("\nChi-Square Test Results for Males:")
 #     print("\nContingency Table:")
@@ -124,11 +102,14 @@ def gender_differences(dfchi):
 #     print(f"\nChi-Square Stat: {chi2:.4f}")
 #     print(f"p-score : {p:.4f}")
 
-def roscchi(dfchi):
+def roscchi(df):
     '''Used Chi square to determine differencein ROSC using 
     column eArrest_12 and codes 3012003, 3012005, 3012007'''
-    contingency_table = pd.crosstab(dfchi['eArrest_12'].isin(['3012003','3012005','3012007']),dfchi['Urbanicity'])
-    percent = pd.crosstab(dfchi['eArrest_12'].isin(['3012003','3012005','3012007']),dfchi['Urbanicity'], normalize='columns')*100
+
+    df = df.drop(df[df['eArrest_12'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+
+    contingency_table = pd.crosstab(df['eArrest_12'].isin(['3012003','3012005','3012007']),df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['eArrest_12'].isin(['3012003','3012005','3012007']),df['Urbanicity'], normalize='columns', margins=True)*100
 
    
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
@@ -141,15 +122,116 @@ def roscchi(dfchi):
     print(f"\nChi-Square Stat : {chi2:.4f}")
     print(f"p-score: {p:.4f}")
 
+def shockable_rhythm(df):
+
+    ''''Did the patient have shockable rhythm? eArrest_11'''
+
+    contingency_table = pd.crosstab(df['eArrest_11'].isin(['3011009','3011011','3011013']),df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['eArrest_11'].isin(['3011009','3011011','3011013']),df['Urbanicity'], normalize='columns',margins=True)*100
+
+   
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results For Having Shockable Rhythm:")
+    print('\nContingency Table(raw numbers):')
+    print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
+    print(f"\nChi-Square Stat : {chi2:.4f}")
+    print(f"p-score: {p:.4f}")
+
+def mechanicalCPR(df):
+    ''''Did the patient have mechanicalCPR? eArrest_09'''
+    df = df.drop(df[df['eArrest_09'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+
+    contingency_table = pd.crosstab(df['eArrest_09'].isin(['3009003','3009005','3009007','3009015']),df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['eArrest_09'].isin(['3009003','3009005','3009007','3009015']),df['Urbanicity'], normalize='columns',margins=True)*100
+
+   
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results For Having Mechanical CPR:")
+    print('\nContingency Table(raw numbers):')
+    print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
+    print(f"\nChi-Square Stat : {chi2:.4f}")
+    print(f"p-score: {p:.4f}")
+
+def ArrestWitnessed(df):
+    ''''Did EMS see the Arrest (eArrest_04)'''
+    df = df.drop(df[df['eArrest_04'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+
+    contingency_table = pd.crosstab(df['eArrest_04'].isin(['3004005']),df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['eArrest_04'].isin(['3004005']),df['Urbanicity'], normalize='columns',margins=True)*100
+
+   
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results For Having been witnessed by a medical provider:")
+    print('\nContingency Table(raw numbers):')
+    print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
+    print(f"\nChi-Square Stat : {chi2:.4f}")
+    print(f"p-score: {p:.4f}")
+
+def ALS_care(df):
+    ''''Did patient get ALS(eResponse_15)'''
+    df = df.drop(df[df['eResponse_15'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+
+    contingency_table = pd.crosstab(df['eResponse_15'].isin(['2215009','2215011','2215013','2215015','2215017','2215019']),df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['eResponse_15'].isin(['2215009','2215011','2215013','2215015','2215017','2215019']),df['Urbanicity'], normalize='columns',margins=True)*100
+
+   
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results For Advanced Life Support:")
+    print('\nContingency Table(raw numbers):')
+    print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
+    print(f"\nChi-Square Stat : {chi2:.4f}")
+    print(f"p-score: {p:.4f}")
+
+#This needs to be rethought
+def patient_transport(df):
+    ''''Did Patient get Transported? (eDisposition_12)
+    From paper author - Only activations where patient was treated and 
+    transported by this EMS unit or dead at scene with resuscitation attempted were included.'''
+    df = df.drop(df[df['eDisposition_12'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+
+    contingency_table = pd.crosstab(df['eDisposition_12'].isin(['4212017','4212033']),df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['eDisposition_12'].isin(['4212017','4212033']),df['Urbanicity'], normalize='columns',margins=True)*100
+
+   
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results For Patient Transported:")
+    print('\nContingency Table(raw numbers):')
+    print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
+    print(f"\nChi-Square Stat : {chi2:.4f}")
+    print(f"p-score: {p:.4f}")
+
+
+
+
+
 def main():
-    filepath='./data-processing/data/processed/cardiac_joins.pickle'
+    filepath='data-processing/data/processed/erin_trial2.pickle'
     dfurban, dfrural= by_urbanicity(filepath)
-    dfchi=chidf(filepath)
+    df=clean_dataframe(filepath)
     tscores(dfurban, dfrural)
-    epinephrineusage(dfchi)
-    cpr_prior(dfchi)
-    gender_differences(dfchi)
-    roscchi(dfchi)
+    cpr_prior(df)
+    gender_differences(df)
+    roscchi(df)
+    shockable_rhythm(df)
+    mechanicalCPR(df)
+    ArrestWitnessed(df)
+    ALS_care(df)
+    #patient_transport(df)
 
 if __name__ == "__main__":
     main()
