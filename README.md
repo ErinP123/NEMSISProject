@@ -310,9 +310,10 @@ p-score: 0.0000
 
 ### Data Issues 
 
-- Ep dropped about 2.5% (2.46) of all epiniphrine users as their dosage wasn't convertable
-- After seeing dosages noticed there was one extreme outlier (this could have been a clerical error as I dont think anybody got 10000 mg of epinephrine)
-- I do not have a count of how much data overall was dropped but I did tend to drop rows that didn't have a value (codes "7701001", "7701003") from analysis, although did not blanket call this statement as when you dropped rows with ANY value you lots nearly all of your data set. The inconsistencies in this data were a major hurdle
+- To make the amount of epinephrine administered standarized I dropped a few odd cases such as "Other" "Keep Vein Open" and "Milliequivalents" as well as cases that measured per hour. These made up a handful of cases (<20 cases per measurement) accounted for approximatly 2.46% of the overall analyzed data. 
+- After seeing dosages noticed there was one extreme outlier (this could have been a clerical error as I dont think anybody got 10000 mg of epinephrine).  We only kept the data that was within 3 standard deviations of the mean for both rural and urban data sets. This changed the overall amount of urban dosages substantially (from 12.3mg to 2.21mg)
+- Analyis was only run on chi square tests with codes and all NV codes were excluded(codes "7701001", "7701003") although did not blanket call this statement as when you dropped rows with ANY value you lots nearly all of your data set. This accounts for the different totals in the chi square tests.  
+- Since this is healthcare data I did not think it was smart and could have been potentially dangerous to impute data, which is why dropping values that we did not know the answer to was used. 
 
 ## TO DO - Further Discussion 
 ### Comments on Reproducibility
