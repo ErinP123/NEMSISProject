@@ -8,7 +8,6 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 
 
-filepath='data-processing/data/processed/erin_trial2.pickle'
 def makedfepi(filepath):
     '''makes workable data frame for sake of analysis'''
     df=clean_dataframe(filepath)
@@ -118,7 +117,7 @@ def logisticReg(filepath):
 
     
 def main():
-    filepath='data-processing/data/processed/erin_trial2.pickle'
+    filepath='data-processing/data/processed/erin_trial3.pickle'
     compare_epi(filepath)
     EpiDose(filepath)
     logisticReg(filepath)

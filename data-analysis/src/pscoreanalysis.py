@@ -1,24 +1,24 @@
 import pandas as pd
 import scipy.stats as stats
 
-def clean_dataframe(filepath='data-processing/data/processed/erin_trial2.pickle'):
+def clean_dataframe(filepath='data-processing/data/processed/erin_trial3.pickle'):
     '''cleans data frame
     This is ongoing as i run into type issues and spacing'''
     df=pd.read_pickle(filepath) 
     df.columns = df.columns.str.replace(r'["\']', '', regex=True) #columns had lots of characters 
     df=df.drop(df[df['Urbanicity'].str.strip() == ''].index) #doesn't come up as NA just as a bunch of spaces
     df['Urbanicity']=df['Urbanicity'].str.strip()
-    df['ageinyear']=df['ageinyear'].astype(int)
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].str.replace('. ', '')
     df=df.drop(df[df['EMSSystemResponseTimeMin'].str.strip() == ''].index)
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].astype(float) #everythin is an OBJECT
-    
+    df['ageinyear']=df['ageinyear'].astype(float)
+
     columns=['eArrest_01', 'eArrest_02', 'eArrest_05', 'eArrest_11', 'eArrest_16',
        'eArrest_18', 'eDisposition_12', 'eDisposition_19', 'eOutcome_01',
        'eOutcome_02', 'ePatient_13', 'eResponse_15', 'eScene_08', 'eScene_09',
        'eSituation_02', 'eSituation_13', 'eArrest_03', 'eArrest_04',
        'eArrest_09', 'eArrest_12', 'eMedications_03', 'eMedications_05', 'eMedications_06', 'eProcedures_03',
-       'eVitals_06', 'eArrest_17', 'eMedications_07'] #list of columns with trailing spaces
+       'eVitals_06', 'eArrest_17'] #list of columns with trailing spaces
 
     for col in columns: 
         df[col]=df[col].str.replace(r'\s+', '', regex=True).str.strip() #strip the spaces
@@ -29,7 +29,6 @@ def clean_dataframe(filepath='data-processing/data/processed/erin_trial2.pickle'
         lambda place: 'Urban' if place in ['Urban', 'Suburban']
         else 'Rural' if place in ['Rural', 'Wilderness'] 
         else None)
-    #df.to_pickle('./data-processing/data/processed/cleaned.pkl')
     return df
 
 def by_urbanicity(filepath):
@@ -220,7 +219,7 @@ def patient_transport(df):
 
 
 def main():
-    filepath='data-processing/data/processed/erin_trial2.pickle'
+    filepath='data-processing/data/processed/erin_trial3.pickle'
     dfurban, dfrural= by_urbanicity(filepath)
     df=clean_dataframe(filepath)
     tscores(dfurban, dfrural)
@@ -231,7 +230,7 @@ def main():
     mechanicalCPR(df)
     ArrestWitnessed(df)
     ALS_care(df)
-    #patient_transport(df)
+    patient_transport(df)
 
 if __name__ == "__main__":
     main()
