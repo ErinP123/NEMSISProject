@@ -1,3 +1,4 @@
+
 ## Purpose of outcome_indicator.py
 
 According to the article, [Development of a Binary End-of-Event Outcome Indicator for the NEMSIS Public Release Research Dataset](https://doi.org/10.1080/10903127.2020.1794435), emergency department and hospital discharge statuses are available for less than 2% of events recorded in the National EMS Information System (NEMSIS) Public Release Research dataset.

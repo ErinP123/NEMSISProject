@@ -12,6 +12,7 @@
 - [Data Analysis](#data-analysis)
     - [Reproduce Analysis](#reproduce-analysis)
 - [Findings](#findings)
+- [Outcome Indicator](#end-of-event-outcome-indicator)
 - Further Discussion
 - [Attribution](#Attribution)
 - [Contributors](#contributors)
@@ -24,7 +25,7 @@ It is a public repository for Emergency Medical Services (EMS) data from the USA
 >NEMSIS is a collaborative system used to improve prehospital patient care through the standardization, aggregation, and utilization of point-of-care EMS data at local, state, and national levels. 
 
 ## Project Purpose
-We seek to replicate the data analysis conducted in the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076) but with a more recent dataset (2022 vs 2018).  This analysis primarily aimed to describe treatment patterns and the odds of a favorable patient outcome (e.g., return of spontaneous circulation (ROSC) or being presumptively alive at the end of the incident) among rural OHCA patients in the U.S. by comparing the difference in outcomes between rural and non-rural settings cardiac arrest patients. In this analysis, we will also be investigating different factors in 911 Call times based on Urbanicty, including:
+We seek to replicate the data analysis conducted in the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076) but with a more recent dataset (2022 vs 2018).  This analysis primarily aimed to describe treatment patterns and the odds of a favorable patient outcome (e.g., return of spontaneous circulation (ROSC) or being presumptively alive at the end of the incident) among rural OHCA patients in the U.S. by comparing the difference in outcomes between rural and non-rural settings cardiac arrest patients. In this analysis, we will also be investigating different factors in 911 Call times based on Urbanicity, including:
 - Epinephrine Usage
 - CPR Administered Before EMS Arrival
 - Gender
@@ -60,6 +61,7 @@ For more information on our filtering standards, refer to them [here](data-proce
 The data analysis component of this project replicates the methodology of the referenced 2018 study while incorporating the 2022 dataset and additional features of interest to stakeholders. This project uses a series of 2 sided t-tests and chi-square tests to test statistical differences in factors based on the urbanicity of the 911 call.
 
 You will have to be in the data-analysis folder of this repo for these directions to work. 
+
 
 ### Reproduce Analysis 
 You can reproduce the tests run by using: 
@@ -314,6 +316,17 @@ p-score: 0.0000
 - After seeing dosages noticed there was one extreme outlier (this could have been a clerical error as I dont think anybody got 10000 mg of epinephrine).  We only kept the data that was within 3 standard deviations of the mean for both rural and urban data sets. This changed the overall amount of urban dosages substantially (from 12.3mg to 2.21mg)
 - Analyis was only run on chi square tests with codes and all NV codes were excluded(codes "7701001", "7701003") although did not blanket call this statement as when you dropped rows with ANY value you lots nearly all of your data set. This accounts for the different totals in the chi square tests.  
 - Since this is healthcare data I did not think it was smart and could have been potentially dangerous to impute data, which is why dropping values that we did not know the answer to was used. 
+
+### End of Event Outcome Indicator
+
+In addition to the previous analyses peformed, this project aimed to:
+
+1. Replicate the longer-term End-of-Event Outcome Indicator (indicates whether a patient is presumptively alive or dead after an OHCA event)
+2. Compare the likelihood of patients being "presumptively alive or dead" in rural, suburban, and urban settings.
+3. Use multivariable logistic regression to evaluate the association between the end-of-event outcome indicator and previously evaluated factors such as Urbanicity, Patient Age and Gender, EMS Response Times, Level of Care Provided, Ephinephrine Administration and Arrest Characteristics
+4. 
+
+
 
 ## TO DO - Further Discussion 
 ### Comments on Reproducibility
