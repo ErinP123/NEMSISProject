@@ -1,15 +1,14 @@
-#THE CODE BELOW IS NOT ACCURATE ENOUGH TO BE USED IN THE FINAL ANALYSIS
+#THE CODE BELOW IS NOT ACCURATE ENOUGH TO BE USED IN THE FINAL ANALYSIS FOR STAKEHOLDER USE
 #See outcome_indicator.md for details, challenges and possible solutions
 
-##############################################################################################################################
+######################################################################################################################
   
-# This code attempts to replicate the stata code of the article, Development 
+# This code attempts to replicate the Stata code of the article, Development 
 # of a Binary End-of-Event Outcome Indicator for the NEMSIS Public Release Research 
 # Dataset https://doi.org/10.1080/10903127.2020.1794435, Supplemental Material, 
 # Appendix A, for creating the end-of-event outcome indicator, 
-# but in Python. It cleans and adds binary outcome predictions
+# in Python. It cleans and adds binary outcome predictions
 # of (presumed) dead or alive based on specified criteria from the NEMSIS Data Dictionary
-# and Tables 1 and 2 of the article.
 
 import pandas as pd
 import numpy as np
@@ -20,7 +19,7 @@ def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pic
     Cleans the dataframe by removing spaces, fixing data types, and 
     converting relevant columns to numeric types.
     """
-    # Load and clean data
+    # Load and clean data 
     df = pd.read_pickle(filepath)
     df.columns = df.columns.str.replace(r'["\']', '', regex=True)
     
@@ -86,7 +85,7 @@ def add_intermediate_variables(df):
     """
     Adds intermediate variables per Stata Code logic.
     """
-    # Ensure column exists and add it with NaN values if missing
+    # Ensure column exists and add it with NaN values if missing 
     def ensure_column_exists(dataframe, column_name):
         if column_name not in dataframe.columns:
             print(f"Warning: Column '{column_name}' is missing. Creating it with NaN values.")
@@ -158,7 +157,7 @@ def binary_outcome(df):
         (df['arrest17dead'] == 1)
     ).astype(int)
 
-    # SBP and time difference logic 
+    # SBP and time difference logic - 
     if 'eVitals_01' in df.columns and 'eTimes_11' in df.columns:
         df['sbp_time_diff'] = (df['eTimes_11'] - df['eVitals_01']).dt.total_seconds()
     else:
