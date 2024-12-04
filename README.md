@@ -286,6 +286,27 @@ True        21.27  21.74  21.69
 Chi-Square Stat : 1.2197
 p-score: 0.8748
 ```
+- ***Revieved Adavanced Life Support***
+These results are consistant with the 2018 paper, there is a significant difference in recieving Advanced life support, with the Urban settings getting it slightly more of the time
+```
+Chi-Square Test Results For Advanced Life Support:
+
+Contingency Table(raw numbers):
+Urbanicity    Rural   Urban     All
+eResponse_15                       
+False          1512    9858   11370
+True           9064   92927  101991
+All           10576  102785  113361
+
+Contingency Table(Percents):
+Urbanicity    Rural  Urban    All
+eResponse_15                     
+False          14.3   9.59  10.03
+True           85.7  90.41  89.97
+
+Chi-Square Stat : 235.3030
+p-score: 0.0000
+```
 
 ### Data Issues 
 
