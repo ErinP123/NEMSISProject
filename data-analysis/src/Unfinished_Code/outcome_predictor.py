@@ -94,7 +94,7 @@ def add_intermediate_variables(df):
 
     # Ensure all required columns are present in the dataframe
     required_columns = [
-        'eArrest_03', 'eProcedures_03', #'eProcedure_02' (should be included, wasn't present in the pickle file at this time),
+        'eArrest_03', 'eProcedures_03', #'eProcedure_02' (should be included, wasn't present in the pickle file at the time this was tested),
         'eArrest_12', 'eArrest_17'
     ]
     for col in required_columns:
@@ -113,7 +113,7 @@ def add_intermediate_variables(df):
     # CPR or Defib documented as a procedure (proc03resus) 
     df['proc03resus'] = (
         df['eProcedures_03'].isin([429283006, 89666000, 426220008]) #&
-        #(df['eProcedures_02'] != 9923003)
+        #(df['eProcedures_02'] != 9923003) # eProcedures_02 should be included, but wasn't present in the pickle file at the time this was tested
     ).astype(int)
 
     # Arrest cases with no ROSC (arrest12dead) 
@@ -183,7 +183,7 @@ def binary_outcome(df):
         )
     ).astype(int)
 
-    # Additional SBP and time difference logic 
+    # Additional SBP and time difference logic  - This if statement was added, since 'eVitals_06' was not present in the pickle file at the time this was tested
     if 'sbp_time_diff' in df.columns and 'eVitals_06' in df.columns:
         df['alive'] |= (
             (df['eVitals_06'].between(60, 280)) &
@@ -215,6 +215,9 @@ def main():
 
     # Apply outcome predictor logic 
     df = binary_outcome(df)
+
+    # Save the DataFrame with binary outcome predictions
+    df.to_csv('./data-processing/data/processed/cardiac_joins_outcomessssss.csv') # Check that the path is correct
 
 if __name__ == "__main__":
     main()
