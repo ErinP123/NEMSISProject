@@ -177,7 +177,7 @@ def ArrestWitnessed(df):
     print(f"p-score: {p:.4f}")
 
 def ALS_care(df):
-    ''''Did EMS see the Arrest (eResponse_15)'''
+    ''''Did patient get ALS(eResponse_15)'''
     df = df.drop(df[df['eResponse_15'].isin(["7701001", "7701003"])].index) #drops no knowledge 
 
     contingency_table = pd.crosstab(df['eResponse_15'].isin(['2215009','2215011','2215013','2215015','2215017','2215019']),df['Urbanicity'],margins=True)
