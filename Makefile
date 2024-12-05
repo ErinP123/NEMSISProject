@@ -13,7 +13,6 @@ analysis: data-processing/data/processed/cardiac_joins.pickle
 	@echo "Analyzing Epinephrine usage..."
 	python -B data-analysis/src/epi.py
 
-
-imputation: data-processing/data/processed/cardiac_joins.pickle
+impute: data-processing/data/processed/cardiac_joins.pickle
 	@echo "Imputing dead or alive..."
-	python -B data-analysis\src\outcome_predictor.py
+	python -B data-analysis/src/outcome_predictor.py

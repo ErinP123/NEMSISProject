@@ -25,7 +25,7 @@ It is a public repository for Emergency Medical Services (EMS) data from the USA
 >NEMSIS is a collaborative system used to improve prehospital patient care through the standardization, aggregation, and utilization of point-of-care EMS data at local, state, and national levels. 
 
 ## Project Purpose
-We seek to replicate the data analysis conducted in the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076) but with a more recent dataset (2022 vs 2018).  This analysis primarily aimed to describe treatment patterns and the odds of a favorable patient outcome (e.g., return of spontaneous circulation (ROSC) or being presumptively alive at the end of the incident) among rural OHCA patients in the U.S. by comparing the difference in outcomes between rural and non-rural settings cardiac arrest patients. In this analysis, we will also be investigating different factors in 911 Call times based on Urbanicity, including:
+We seek to replicate the data analysis conducted in the article [Differences in Out-of-Hospital Cardiac Arrest Management and Outcomes across Urban, Suburban, and Rural Settings](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076) but with a more recent dataset (2022 vs 2018).  This analysis primarily aimed to describe treatment patterns and the odds of a favorable patient outcome (e.g., return of spontaneous circulation (ROSC) or being presumptively alive at the end of the incident) among rural OHCA patients in the U.S. by comparing the difference in outcomes between rural and non-rural settings cardiac arrest patients. In this analysis, we will also be investigating different factors in 911 Call times based on Urbanicity, including:
 - Epinephrine Usage
 - CPR Administered Before EMS Arrival
 - Gender
@@ -321,8 +321,8 @@ p-score: 0.0000
 
 In addition to the previous analyses peformed, this project aimed to:
 
-1. Replicate the longer-term End-of-Event Outcome Indicator imputation method (indicates whether a patient is presumptively alive or dead after an OHCA event using features and codes from the NEMSIS data dictionary)
-2. Compare the likelihood of patients being "presumptively alive or dead" in rural, suburban, and urban settings.
+1. Replicate the longer-term End-of-Event Outcome Indicator imputation method (indicates whether a patient is presumptively alive or dead) to use with patient care reports (PCR events) that are missing definitive outcomes of alive or dead after an OHCA event by using other available medical data
+2. Compare the likelihood of patients being "presumptively alive or dead" in rural, suburban, wilderness and urban settings.
 3. Use multivariable logistic regression to evaluate the association between the end-of-event outcome indicator and previously evaluated factors such as Urbanicity, Patient Age and Gender, EMS Response Times, Level of Care Provided, Ephinephrine Administration and Arrest Characteristics
 4. Perform sensitivity testing of the indicator imputation method by reporting True Positive Rates ("dead" prediction accuracy) and True Negative Rates ("alive" prediction accuracy) to ensure robustness of the analyses.
 
@@ -330,17 +330,19 @@ However, by the end of the semester, we were still troubleshooting step 1, and w
 [outcome_predictor.py](data-analysis\src\outcome_predictor.py), using the sample NEMSIS dataset pickle file, cardiac_joins.pickle in [data-processing\data\processed](data-processing\data\processed) as input, produced unrealistic results.  Out of 113,361 cases:
 - 56% were indicated as dead
 - 28.9% as alive
-- 10.1% as having conflicting results (indicated as both alive and dead, or so called "zombies")
+- 10.1% as having conflicting results (indicated as both alive and dead)
 
-As it was highly unlikely that OHCA patients were experiencing death rates akin to the bubonic plague in the 14th century, let alone there being 10.1% conflicting results, we could reasonably conclude that the indicator was not working properly and would need further work.
+In the research paper, [“Dead or Alive?” Assessment of the Binary End-of-Event Outcome Indicator for the NEMSIS Public Research Dataset](https://doi.org/10.1080/10903127.2024.2389551), Table 1, Summary of NEMSIS patient care reports (PCR events) for years 2017, 2018, 2019, 2020, 2021, and 2022 that involve ground transport and patient contact, and where a definitive end of event (“died” or “lived”) is indicated (3), it was stated that for the year 2022, there was a mortality rate of 1.7%, and survival rate of 98.3%, and so we could reasonably conclude that the indicator was not working properly and would need further work.
 
-For further details regarding the background, challenges and advice on the continuation of this part of the project, go to [outcome_indicator.md](outcome_indicator.md)
+For further details regarding the background, challenges and recommendations for continuation of this part of the project, go to [outcome_indicator.md](outcome_indicator.md)
 
 To reproduce the imputation results, use:
 
 ```
-make imputation
+make impute
 ```
+
+**Note**: to review the results of the imputation, we recommend uncommenting code provided in the script to output to a csv file before using the command.
 
 ## TO DO - Further Discussion 
 ### Comments on Reproducibility

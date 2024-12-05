@@ -215,8 +215,8 @@ def main():
     # Apply outcome predictor logic 
     df = binary_outcome(df)
 
-    # Save the DataFrame with binary outcome predictions
-    df.to_csv('./data-processing/data/processed/cardiac_joins_outcomessssss.csv') # Check that the path is correct
+    # Save the DataFrame with binary outcome predictions to a csv for reviewing and testing purposes
+    # df.to_csv('./data-processing/data/processed/cardiac_joins_outcomes.csv')
 
 if __name__ == "__main__":
     main()
