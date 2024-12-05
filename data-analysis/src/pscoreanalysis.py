@@ -95,8 +95,8 @@ def roscchi(df):
 
     df = df.drop(df[df['eArrest_12'].isin(["7701001", "7701003"])].index) #drops no knowledge 
 
-    contingency_table = pd.crosstab(df['eArrest_12'].isin(['3012003','3012005','3012007']),df['Urbanicity'],margins=True)
-    percent = pd.crosstab(df['eArrest_12'].isin(['3012003','3012005','3012007']),df['Urbanicity'], normalize='columns', margins=True)*100
+    contingency_table = pd.crosstab(df['eArrest_12'].isin(['3012005','3012007']),df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['eArrest_12'].isin(['3012005','3012007']),df['Urbanicity'], normalize='columns', margins=True)*100
 
    
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
