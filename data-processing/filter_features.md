@@ -84,8 +84,6 @@ We included the following codes based on the article explanation
     - eDisposition_12
         - 4212033 - Transported by EMS
         - 4212017 - Patient Dead at Scene-Resuscitation Attempted (With Transport)
-        - 4212013 - Patient Dead at Scene-No Resuscitation Attempted (With Transport)
-        - 4212019 - Patient Dead at Scene-Resuscitation Attempted (Without Transport)
 
 ### Ruling Out Injury as Source of Cardiac Event
 - Table: PUB_PCREVENTS
