@@ -26,7 +26,7 @@ As mentioned in the README, the created script returns unrealistic results for o
 
 ## Troubleshooting / Challenges
 
-There are several potential reasons that could cause the script to be incorrect, which should be explored by the inheritors of this project (with the list below likely needing to be being comprehensive).  For example:
+There are several potential reasons that could cause the script to be incorrect, which should be explored by the inheritors of this project (with the list below likely needing to be more comprehensive).  For example:
 - Faulty logic or syntax in the script 
 - Missing columns or NEMSIS features in the pickle file (created by the SQL queries) or in the script itself
 - Filtering issues with the dataset
