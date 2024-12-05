@@ -72,7 +72,7 @@ make analysis
 ## Findings
 
 ### Number of cases
-Our filtering resulted in ... cases compared to ... cases in the 2018 study, however the 2018 study had about half as many results as the 2023 study (22.5 million in 2018 to 2023's 54 million)
+Our filtering resulted in ... cases compared to ... cases in the 2018 study, however the 2018 study had about half as many results as the 2022 study (22.5 million in 2018 to 2022's 54 million)
 
 - **Urbanicity and Response Times**
 
@@ -321,12 +321,26 @@ p-score: 0.0000
 
 In addition to the previous analyses peformed, this project aimed to:
 
-1. Replicate the longer-term End-of-Event Outcome Indicator (indicates whether a patient is presumptively alive or dead after an OHCA event)
+1. Replicate the longer-term End-of-Event Outcome Indicator imputation method (indicates whether a patient is presumptively alive or dead after an OHCA event using features and codes from the NEMSIS data dictionary)
 2. Compare the likelihood of patients being "presumptively alive or dead" in rural, suburban, and urban settings.
 3. Use multivariable logistic regression to evaluate the association between the end-of-event outcome indicator and previously evaluated factors such as Urbanicity, Patient Age and Gender, EMS Response Times, Level of Care Provided, Ephinephrine Administration and Arrest Characteristics
-4. 
+4. Perform sensitivity testing of the indicator imputation method by reporting True Positive Rates ("dead" prediction accuracy) and True Negative Rates ("alive" prediction accuracy) to ensure robustness of the analyses.
 
+However, by the end of the semester, we were still troubleshooting step 1, and will need to pass the completion of steps 1-4 to the inheritors of this project.  Our Python script replication of the indicator via 
+[outcome_predictor.py](data-analysis\src\outcome_predictor.py), using the sample NEMSIS dataset pickle file, cardiac_joins.pickle in [data-processing\data\processed](data-processing\data\processed) as input, produced unrealistic results.  Out of 113,361 cases:
+- 56% were indicated as dead
+- 28.9% as alive
+- 10.1% as having conflicting results (indicated as both alive and dead, or so called "zombies")
 
+As it was highly unlikely that OHCA patients were experiencing death rates akin to the bubonic plague in the 14th century, let alone there being 10.1% conflicting results, we could reasonably conclude that the indicator was not working properly and would need further work.
+
+For further details regarding the background, challenges and advice on the continuation of this part of the project, go to [outcome_indicator.md](outcome_indicator.md)
+
+To reproduce the imputation results, use:
+
+```
+make imputation
+```
 
 ## TO DO - Further Discussion 
 ### Comments on Reproducibility
