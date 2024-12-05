@@ -81,8 +81,8 @@ Our filtering resulted in ... cases compared to ... cases in the 2018 study, how
     Using a two-sided t-test sourced from pre-authored Python libraries, we compared the mean age and EMS response times between rural and urban/suburban settings.
 
 ```
-Average Time of response for Urban Areas 7.18 minutes
-Average Age for Rural Areas 9.62 minutes
+Average Time of response for Urban Areas 7.23 minutes
+Average Age for Rural Areas 9.73 minutes
 Time in min P Score 0.0000
 ```
 
@@ -92,9 +92,9 @@ Rural settings were associated with significantly longer EMS response times than
 When examining the average age of these calls, there does not appear to be a statistically significant difference, with a relatively high p-score 
 
 ```
-Average Age for Urban Areas 65.75
-Average Age for Rural Areas 66.01
-Age In Year P Score 0.1040
+Average Age for Urban Areas 63.69
+Average Age for Rural Areas 64.29
+Age In Year P Score 0.0003
 ```
 
 
@@ -155,18 +155,18 @@ Chi-Square Test Results For Having Shockable Rhythm:
 Contingency Table(raw numbers):
 Urbanicity  Rural   Urban     All
 eArrest_11                       
-False        7864   76355   84219
-True         2712   26430   29142
-All         10576  102785  113361
+False        8784   88799   97583
+True         2401   24137   26538
+All         11185  112936  124121
 
 Contingency Table(Percents):
 Urbanicity  Rural  Urban    All
 eArrest_11                     
-False       74.36  74.29  74.29
-True        25.64  25.71  25.71
+False       78.53  78.63  78.62
+True        21.47  21.37  21.38
 
-Chi-Square Stat : 0.0252
-p-score: 0.9999
+Chi-Square Stat : 0.0535
+p-score: 0.9996
 ```
 - ***CPR Administerd Prior to EMS arrival***
 
@@ -178,19 +178,20 @@ Chi-Square Test Results for CPR Prior to EMS Arrival:
 Chi-Square Test Results for CPR Prior to EMS Arrival:
 
 Contingency Table(raw numbers):
-Urbanicity  Rural  Urban
-eArrest_05              
-False        4003  40415
-True         6121  55196
+Urbanicity  Rural   Urban     All
+eArrest_05                       
+False        4525   46723   51248
+True         6073   57664   63737
+All         10598  104387  114985
 
 Contingency Table(Percents):
 Urbanicity  Rural  Urban    All
 eArrest_05                     
-False       39.54  42.27  42.01
-True        60.46  57.73  57.99
+False        42.7  44.76  44.57
+True         57.3  55.24  55.43
 
-Chi-Square Stat : 27.91
-p-score : 0.0000
+Chi-Square Stat : 16.57
+p-score : 0.0023
 ```
 
 
@@ -204,18 +205,18 @@ Chi-Square Test Results for Males:
 Contingency Table(raw numbers):
 Urbanicity   Rural   Urban     All
 ePatient_13                       
-False         3686   37163   40849
-True          6857   65433   72290
-All          10543  102596  113139
+False         4260   43150   47410
+True          6896   69588   76484
+All          11156  112738  123894
 
 Contingency Table(Percents):
 Urbanicity   Rural  Urban    All
 ePatient_13                     
-False        34.96  36.22  36.11
-True         65.04  63.78  63.89
+False        38.19  38.27  38.27
+True         61.81  61.73  61.73
 
-Chi-Square Stat: 6.5907
-p-score : 0.1592
+Chi-Square Stat: 0.0339
+p-score : 0.9999
 ```
 - ***Having Achieved ROSC***
 
@@ -250,19 +251,19 @@ Similar to the paper, we saw a statistically significant difference in Rural and
 Chi-Square Test Results For Having Mechanical CPR:
 
 Contingency Table(raw numbers):
-Urbanicity  Rural  Urban     All
-eArrest_09                      
-False        7661  76976   84637
-True         1926  15869   17795
-All          9587  92845  102432
+Urbanicity  Rural   Urban     All
+eArrest_09                       
+False        8250   86570   94820
+True         1912   17181   19093
+All         10162  103751  113913
 
 Contingency Table(Percents):
 Urbanicity  Rural  Urban    All
 eArrest_09                     
-False       79.91  82.91  82.63
-True        20.09  17.09  17.37
+False       81.18  83.44  83.24
+True        18.82  16.56  16.76
 
-Chi-Square Stat : 54.4023
+Chi-Square Stat : 33.7443
 p-score: 0.0000
 ```
 
@@ -275,18 +276,18 @@ Chi-Square Test Results For Having been witnessed by a medical provider:
 Contingency Table(raw numbers):
 Urbanicity  Rural   Urban     All
 eArrest_04                       
-False        8166   78455   86621
-True         2206   21792   23998
-All         10372  100247  110619
+False        8121   82143   90264
+True         2851   27950   30801
+All         10972  110093  121065
 
 Contingency Table(Percents):
 Urbanicity  Rural  Urban    All
 eArrest_04                     
-False       78.73  78.26  78.31
-True        21.27  21.74  21.69
+False       74.02  74.61  74.56
+True        25.98  25.39  25.44
 
-Chi-Square Stat : 1.2197
-p-score: 0.8748
+Chi-Square Stat : 1.8728
+p-score: 0.7591
 ```
 - ***Revieved Advanced Life Support***
 These results are consistent with the 2018 paper. There is a significant difference in Urbanicity groups receiving Advanced life support, with the Urban settings getting it slightly more of the time.
@@ -296,17 +297,17 @@ Chi-Square Test Results For Advanced Life Support:
 Contingency Table(raw numbers):
 Urbanicity    Rural   Urban     All
 eResponse_15                       
-False          1512    9858   11370
-True           9064   92927  101991
-All           10576  102785  113361
+False          1513   11562   13075
+True           9672  101374  111046
+All           11185  112936  124121
 
 Contingency Table(Percents):
 Urbanicity    Rural  Urban    All
 eResponse_15                     
-False          14.3   9.59  10.03
-True           85.7  90.41  89.97
+False         13.53  10.24  10.53
+True          86.47  89.76  89.47
 
-Chi-Square Stat : 235.3030
+Chi-Square Stat : 116.8421
 p-score: 0.0000
 ```
 
