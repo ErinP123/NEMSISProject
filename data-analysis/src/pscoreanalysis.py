@@ -1,7 +1,7 @@
 import pandas as pd
 import scipy.stats as stats
 
-def clean_dataframe(filepath='data-processing/data/processed/erin_trial3.pickle'):
+def clean_dataframe(filepath='data-processing/data/processed/cardiac_joins.pickle'):
     '''cleans data frame
     This is ongoing as i run into type issues and spacing'''
     df=pd.read_pickle(filepath) 
@@ -87,19 +87,7 @@ def gender_differences(df):
 
     print(f"\nChi-Square Stat: {chi2:.4f}")
     print(f"p-score : {p:.4f}")
-    
 
-# def setting(df):
-#     '''is this a public setting'''
-    
-#     contingency_table = pd.crosstab(df['eScene_09'] == ''#WHATCODEGOESHERE, df['Urbanicity'], normalize='index')
-#     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-#     print("\nChi-Square Test Results for Males:")
-#     print("\nContingency Table:")
-#     print(contingency_table)
-
-#     print(f"\nChi-Square Stat: {chi2:.4f}")
-#     print(f"p-score : {p:.4f}")
 
 def roscchi(df):
     '''Used Chi square to determine differencein ROSC using 
@@ -193,7 +181,6 @@ def ALS_care(df):
     print(f"\nChi-Square Stat : {chi2:.4f}")
     print(f"p-score: {p:.4f}")
 
-#This needs to be rethought
 def patient_transport(df):
     ''''Did Patient get Transported? (eDisposition_12)
     From paper author - Only activations where patient was treated and 
@@ -219,7 +206,7 @@ def patient_transport(df):
 
 
 def main():
-    filepath='data-processing/data/processed/erin_trial3.pickle'
+    filepath='data-processing/data/processed/cardiac_joins.pickle'
     dfurban, dfrural= by_urbanicity(filepath)
     df=clean_dataframe(filepath)
     tscores(dfurban, dfrural)

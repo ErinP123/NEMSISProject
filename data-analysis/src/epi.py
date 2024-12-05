@@ -76,8 +76,8 @@ def EpiDose(filepath):
     dfepi['eMedications_05_standarized'] = dfepi.apply(lambda row: convert_dose(row['eMedications_05'], row['eMedications_06']), axis=1)
     dfepi = dfepi.dropna(subset=['eMedications_05_standarized'])
     #separate base on urbanicity for tscore
-    dfurban=dfepi[dfepi['Urbanicity'].isin(['Urban'])]
-    dfrural= dfepi[dfepi['Urbanicity'].isin(['Rural'])]
+    dfurban = dfepi[dfepi['Urbanicity'] == 'Urban'].copy()
+    dfrural = dfepi[dfepi['Urbanicity'] == 'Rural'].copy()
     #Remove outlier
     dfurban['z_scores'] = stats.zscore(dfurban['eMedications_05_standarized']) #fat outlier - refrenced Flights code
     dfurban = dfurban[np.abs(dfurban['z_scores']) <= 3]
@@ -86,8 +86,8 @@ def EpiDose(filepath):
     dfrural = dfrural[np.abs(dfrural['z_scores']) <= 3]
     p_valueEpiDose = stats.ttest_ind(dfurban['eMedications_05_standarized'], dfrural['eMedications_05_standarized'])[1]
     #print 
-    print(f"Average EpiDose for Urban Areas (mg): {dfurban['eMedications_05_standarized'].mean():.2f}")
-    print(f"Average EpiDose for Rural Areas(mg): {dfrural['eMedications_05_standarized'].mean():.2f}")
+    print(f"\n Average EpiDose for Urban Areas (mg): {dfurban['eMedications_05_standarized'].mean():.2f}")
+    print(f" Average EpiDose for Rural Areas(mg): {dfrural['eMedications_05_standarized'].mean():.2f}")
     print(f"p-value for Dose Difference: {p_valueEpiDose:.4f}")
 
 
@@ -112,36 +112,15 @@ def logisticReg(filepath):
     X_test = sm.add_constant(X_test)
     model = sm.Logit(y_train, X_train).fit()
 
-    print(model.summary())
+    print(f'\n{model.summary()}')
 
 
     
 def main():
-    filepath='data-processing/data/processed/erin_trial3.pickle'
+    filepath='data-processing/data/processed/cardiac_joins.pickle'
     compare_epi(filepath)
     EpiDose(filepath)
     logisticReg(filepath)
 
 if __name__ == "__main__":
     main()  
-
-
-    #DOES THIS LIVE IN SPECIAL EPI ANALYSIS NOW? 
-# def epinephrineusage(df): #add df in here
-#     '''used chi square for epinephrine use
-#     used eMedications_03 and codes
-#     317361,328316,330545,727345,727316'''
-#     df = df.drop(df[df['eMedications_03'].isin(["7701001", "7701003"])].index) #drops no knowledge
-#     contingency_table = pd.crosstab(df['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610', '1375913', '3992', '214545', '1010751', '1010759', '727386', '727347', '452470', '328314']),
-#     df['Urbanicity'])   
-#     percent = pd.crosstab(df['eMedications_03'].isin(['317361', '328316', '330545', '727345', '727316', '314610', '1375913', '3992', '214545', '1010751', '1010759', '727386', '727347', '452470', '328314']),
-#     df['Urbanicity'], normalize='columns')*100 
-#     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-#     print("\nChi-Square Test Results for Epinephrine Usage:")
-#     print('\nContingency Table(raw numbers):')
-#     print(contingency_table)
-#     print('\nContingency Table(Percents):')
-#     print(percent.round(2))
-
-#     print(f"\nChi-Square Stat : {chi2:.2f}")
-#     print(f"p-score: {p:.4f}")
