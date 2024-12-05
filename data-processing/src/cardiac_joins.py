@@ -50,30 +50,24 @@ FROM computed
 WHERE 
     CAST(computed.`'ageinyear'` AS INTEGER) > 18
     AND CAST(computed.`'EMSSystemResponseTimeMin'` AS INTEGER) < 60
+    AND CAST(computed.`'EMSSystemResponseTimeMin'` AS INTEGER) > -1
     AND (PUB_PCREVENTS.`'eArrest_01'` LIKE '%3001003%' OR PUB_PCREVENTS.`'eArrest_01'` LIKE '%3001005%')   
     AND PUB_PCREVENTS.`'eArrest_02'` NOT LIKE '%30022015%' 
-    AND PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212033%'
+    AND ( 
+    PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212013%'
+    OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212017%'
+    OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212019%'
+    OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212033%')
     AND (FACTPCRARRESTRESUSCITATION.`'eArrest_03'` LIKE '%3003001%' OR FACTPCRARRESTRESUSCITATION.`'eArrest_03'` LIKE '%3003003%' OR FACTPCRARRESTRESUSCITATION.`'eArrest_03'` LIKE '%3003005%')
+    AND PUB_PCREVENTS."'eResponse_05'" LIKE '%2205001%'
+    AND PUB_PCREVENTS."'eSituation_02'" LIKE '%9922001%'
 GROUP BY computed.`'PcrKey'`;
 '''
 
 # explanation of filtering
-'''
--- excluding traumatic
-3001003 is prior to EMS arrival and 3001005 is post EMS arrival  (eArrest01=cardiac Events) 
-edisposition12=was patient transported
-Patient Dead at Scene-No Resuscitation Attempted (With Transport) This can likely be removed? 
-Patient Dead at Scene-Resuscitation Attempted (With Transport)
-Patient Refused Evaluation/Care (With Transport) Should this be in here? 
-Patient Treated, Transferred Care to Another EMS Unit
-Patient Treated, Transported by this EMS Unit
-Attempted Defibrillation
-Attempted Ventilation
-Initiated Chest Compressions
-'''
+# see filter features md
 
 df = pd.read_sql_query(query, con)
-#print(df)
 df.to_pickle('data-processing/data/processed/cardiac_joins.pickle')
 
 

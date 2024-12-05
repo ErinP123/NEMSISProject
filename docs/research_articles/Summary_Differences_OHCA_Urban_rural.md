@@ -40,8 +40,8 @@ Sections pulled from abstract with additional notes from the reader
 - Secondary outcome whether patient was alive at end of EMS event (see citation Miller et al, see Appendix 2 for this paper) based on combination of variables (eOutcome.01 eOutcome.02)
 - included patient demographics, response time, EMS level of care, location (public/private), and resuscitation specific variables (see citations)
 - compared rural (rural plus wilderness) to urban/suburban using X^2 tests (categorical) and two sided student's t-tests for continuous variables
-- Multivariable logistic regressed for the primary adn secondary outcomes for EMS treated OHCA in rural, suburban, and urban settings, controlling for covariates
-- assess model fit with Hosmer-Lemeshow goodness-of-fit test using random subsets of overalldataset (see citations)
+- Multivariable logistic regressed for the primary and secondary outcomes for EMS treated OHCA in rural, suburban, and urban settings, controlling for covariates
+- assess model fit with Hosmer-Lemeshow goodness-of-fit test using random subsets of overall dataset (see citations)
 - After fitting, ran Hosmer-Lemeshow test with 100 random samples with replacement n = 1000
 - tested with urban, suburban, rural, and wilderness all separate to make sure lumping wilderness didn't skew
 - I don't understand this but they also repeated the modeling after using data imputation to handle missing data 
@@ -54,7 +54,7 @@ Sections pulled from abstract with additional notes from the reader
 - I am still confused about what "other factors" they are controlling for. Need to re-read and look at appendix to figure this out. Maybe patient demographics and setting?
 - No significant differences in rates of CPR before EMS arrival, OHCA witnessed by EMS, or shockable initial rhythm
 - Analysis performed on 47,666 complete records
-- Rural OHCA patients had 19% lower chance of ROSC than urban after controlling for other factors(what are those other factors, check tabel 2)
+- Rural OHCA patients had 19% lower chance of ROSC than urban after controlling for other factors(what are those other factors, check table 2)
 ### Conclusions
 >In this national sample of EMS-treated OHCAs, rural patients had lower odds of a favorable outcome (e.g., ROSC or presumptively alive) compared to those in urban settings.
 #### Notes

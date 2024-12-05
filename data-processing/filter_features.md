@@ -21,8 +21,27 @@ This database is built using 18 tables (targeted tables in the data processing M
 - PCRPATIENTRACEGROUP
 - FACTPCRARRESTRHYTHMDESTINATION
 
-## Making the Pickle File
+## Filtering to the Cardiac Cases
 In order to replicate the analysis conducted in the referenced study of the 2018 NEMSIS data, we made a pickle file with the necessary data features and cases. To identify the essential filtering criteria to make the pickle file we used the [Nemesis Data Dictionary](https://nemsis.org/media/nemsis_v3/release-3.5.1/DataDictionary/PDFHTML/EMSDEMSTATE/NEMSISDataDictionary.pdf). It was necessary to infer from the methods described in the paper to filter relevant cardiac arrest cases from the full dataset. See our explanation of the filtering below. 
+
+Example of the filtering criteria from the WHERE clause in cardiac_joins.py which produces the data-processing/data/processed/cardiac_joins.pickle.
+
+```
+    WHERE
+    CAST(computed.`'ageinyear'` AS INTEGER) > 18
+    AND CAST(computed.`'EMSSystemResponseTimeMin'` AS INTEGER) < 60
+    AND CAST(computed.`'EMSSystemResponseTimeMin'` AS INTEGER) > -1
+    AND (PUB_PCREVENTS.`'eArrest_01'` LIKE '%3001003%' OR PUB_PCREVENTS.`'eArrest_01'` LIKE '%3001005%')   
+    AND PUB_PCREVENTS.`'eArrest_02'` NOT LIKE '%30022015%' 
+    AND ( 
+    PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212013%'
+    OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212017%'
+    OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212019%'
+    OR PUB_PCREVENTS.`'eDisposition_12'` LIKE '%4212033%')
+    AND (FACTPCRARRESTRESUSCITATION.`'eArrest_03'` LIKE '%3003001%' OR FACTPCRARRESTRESUSCITATION.`'eArrest_03'` LIKE '%3003003%' OR FACTPCRARRESTRESUSCITATION.`'eArrest_03'` LIKE '%3003005%')
+    AND PUB_PCREVENTS."'eResponse_05'" LIKE '%2205001%'
+    AND PUB_PCREVENTS."'eSituation_02'" LIKE '%9922001%'
+```
 
 ### Pediatric Cases
 We filtered out pediatric cases 
@@ -33,23 +52,20 @@ We filtered out pediatric cases
 We were only looking at a response time of less than an hour
 - Table: ComputedElements
   - EMSSceneResponseTimeMin < 60
+  - EMSSceneResponseTimeMin > -1 (this seemed to remove null data)
+
+### Cardiac Arrest Event
+We included 
+- Table: PUB_PCREVENTS
+    - eArrest_01
+        - 3001003
+        - 3001005
 
 ### Injury Report
-We only included Cardiac Events 
+We only excluded trauma events 
 - Table: PUB_PCREVENTS
     - eArrest_02
-        - 3002001
-
-### Not a 911 Scene/Required Transport
-We included the following codes 
-- Table: PUB_PCREVENTS
-    - eDisposition_12
-        - 4212033 - Transported by EMS
-        - 4212017- Patient Dead at Scene-Resuscitation Attempted (With Transport)
-  These guidelines were provided by the Author of the paper
-
-
-## Codes used for Analysis 
+        - 30022015
 
 ### Was CPR Attempted? 
 We only incuded cases where CPR was attempted 
@@ -58,6 +74,25 @@ We only incuded cases where CPR was attempted
         - 3003001
         - 3003003
         - 3003005
+    
+### Not a 911 Scene/Required Transport
+
+AND PUB_PCREVENTS."'eResponse_05'" LIKE '%2205001%'
+
+We included the following codes based on the article explanation
+- Table: PUB_PCREVENTS
+    - eDisposition_12
+        - 4212033 - Transported by EMS
+        - 4212017 - Patient Dead at Scene-Resuscitation Attempted (With Transport)
+        - 4212013 - Patient Dead at Scene-No Resuscitation Attempted (With Transport)
+        - 4212019 - Patient Dead at Scene-Resuscitation Attempted (Without Transport)
+
+### Ruling Out Injury as Source of Cardiac Event
+- Table: PUB_PCREVENTS
+    - eSituation_02
+        - 9922001
+
+## Codes used for Analysis 
 
 ### Epinephrine 
   After consulting the NEMSIS database and RXNow we defined epinephrine use as
@@ -83,7 +118,7 @@ We only incuded cases where CPR was attempted
 Included the following Codes
 - Table : PUB_PCREVENTS
   - eResponse_15
-    - 2215009 	ALS-AEMT
+    - 2215009 ALS-AEMT
     - 2215011 ALS-Intermediate
     - 2215013 ALS-Paramedic
     - 2215015 ALS-Community Paramedicine
@@ -122,3 +157,7 @@ Included the following Codes
   - ePatient_13
     - 9906003 Male
   For this we excluded no value and also "9906005"	Unknown (Unable to Determine)
+
+## Not in Public Dataset
+eAirways
+eArrest_20

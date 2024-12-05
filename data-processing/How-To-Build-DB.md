@@ -30,10 +30,19 @@ Storage requirements:
 Note on Reducibility/Extensibility - We aimed to keep a significant portion of the data based on the fields that the stakeholder expressed interest in. A smaller scope is easily acheived by reducing the list of target_tables in the makefile and making parallel edits in the make_DB.sh file in data-processing/src folder. Similarly, you can include more tables. Add those table names to the target list in the Makefile and add the additional code to the make_DB.sh file.
 
 ## 4. Import CSV's to SQL DB
-cd into the src folder and run ./make_DB.sh from terminal... 
+cd into the src folder and from terminal: 
+```
+    ./make_DB.sh
+```
 
 Storage requirements:
 - NEMSIS2022.db file is 125.05 GB
+
+### 5. Add rural and urban PcrKey tables (optional)
+If you have completed Step 4, you can run python data-processing/src/add_rural_urban_table.py. This adds tables for rural and urban Pcrkeys based on the criteria in [Filter Features](filter_features.md).
+```
+    python data-processing/src/add_rural_urban_table.py
+```
 
 # How to add tables
 As noted, you can modify the code to build a smaller or larger database. If you have built your database and find that you need additional tables from the available .txt files, you can add those. Follow the directions below:
