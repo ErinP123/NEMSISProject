@@ -1,7 +1,7 @@
 import pandas as pd
 import scipy.stats as stats
 
-def clean_dataframe(filepath='data-processing/data/processed/erin_trial2.pickle'):
+def clean_dataframe(filepath='data-processing/data/processed/cardiac_joins.pickle'):
     '''cleans data frame
     This is ongoing as i run into type issues and spacing'''
     df=pd.read_pickle(filepath) 
@@ -18,7 +18,7 @@ def clean_dataframe(filepath='data-processing/data/processed/erin_trial2.pickle'
        'eOutcome_02', 'ePatient_13', 'eResponse_15', 'eScene_08', 'eScene_09',
        'eSituation_02', 'eSituation_13', 'eArrest_03', 'eArrest_04',
        'eArrest_09', 'eArrest_12', 'eMedications_03', 'eMedications_05', 'eMedications_06', 'eProcedures_03',
-       'eVitals_06', 'eArrest_17', 'eMedications_07'] #list of columns with trailing spaces
+       'eVitals_06', 'eArrest_17'] #list of columns with trailing spaces
 
     for col in columns: 
         df[col]=df[col].str.replace(r'\s+', '', regex=True).str.strip() #strip the spaces
@@ -220,7 +220,7 @@ def patient_transport(df):
 
 
 def main():
-    filepath='data-processing/data/processed/erin_trial2.pickle'
+    filepath='data-processing/data/processed/cardiac_joins.pickle'
     dfurban, dfrural= by_urbanicity(filepath)
     df=clean_dataframe(filepath)
     tscores(dfurban, dfrural)
