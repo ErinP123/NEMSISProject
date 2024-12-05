@@ -39,9 +39,9 @@ Storage requirements:
 - NEMSIS2022.db file is 125.05 GB
 
 ### 5. Add rural and urban PcrKey tables (optional)
-If you have completed Step 4, you can run python data-processing/src/add_rural_urban_table.py. This adds tables for rural and urban Pcrkeys based on the criteria in [Filter Features](filter_features.md).
+If you have completed Step 4, you can run python data-processing/src/add_rural_urban_tables.py. This adds tables for rural and urban Pcrkeys based on the criteria in [Filter Features](filter_features.md).
 ```
-    python data-processing/src/add_rural_urban_table.py
+    python data-processing/src/add_rural_urban_tables.py
 ```
 
 # How to add tables
