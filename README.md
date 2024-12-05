@@ -36,7 +36,7 @@ We seek to replicate the data analysis conducted in the article [Differences in 
 Working with this dataset has posed serious challenges, many of which we tried to mitigate using these steps. Because of the complexity of the work, this repository is divided into two main directories. There is a data-processing directory and a data-analysis directory. In addition, the docs directory includes some background research resources.  
 
 ## Data Processing
-If you are interested in working with NEMSIS data for a different research question, once you have the data, you can use the guidelines included in this repo to produced a tailored NEMSIS database. You can find more on our data-processing logic and what the code is doing [here](data-processing.md). 
+If you are interested in working with NEMSIS data for a different research question, once you have the data, you can use the guidelines included in this repo to produce a tailored NEMSIS database. You can find more on our data-processing logic and what the code is doing [here](data-processing.md). 
 
 ### Get Data 
 The 2022 NEMSIS dataset was retrieved [here](https://nemsis.org/using-ems-data/request-research-data/) from the national database.  You must request the research dataset, "ASCII 2022.zip", through the [NEMSIS Help Desk](https://nemsis.atlassian.net/servicedesk/customer/portals), but be forewarned that the dataset is large (16.78 GB zipped, 162 GB unzipped). 
@@ -53,7 +53,7 @@ Once you have the database, you can query it based on criteria of interest using
 make pickle
 ```
 
-This also takes ~1 hour but gives you a reasonably sized (58MB) file. To produced the reduced set of cases, the code is querying the data based on criteria from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). The list of features being extracted is based on features needed to conduct the analysis from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). In addition, we retained any features needed to generate the end of life outcome based on [this study](https://doi.org/10.1080/10903127.2024.2389551) (used by the reference study to generate their secondary outcome for analysis). 
+This also takes ~1 hour but gives you a reasonably sized (58MB) file. To produce the reduced set of cases, the code is querying the data based on criteria from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). The list of features being extracted is based on features needed to conduct the analysis from the [referenced study](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076). In addition, we retained any features needed to generate the end of life outcome based on [this study](https://doi.org/10.1080/10903127.2024.2389551) (used by the reference study to generate their secondary outcome for analysis). 
 
 For more information on our filtering standards, refer to them [here](data-processing/filter_features.md).
 
@@ -89,7 +89,7 @@ Time in min P Score 0.0000
 Rural settings were associated with significantly longer EMS response times than urban/suburban settings, replicating a key finding from the 2018 study.
 
 - **Urbanicity and Mean Age**
-When examining average age of these calls there does not appear to be a statisticically significant difference with a relatively high pscore 
+When examining the average age of these calls, there does not appear to be a statistically significant difference, with a relatively high p-score 
 
 ```
 Average Age for Urban Areas 65.75
@@ -121,7 +121,7 @@ Z-Statistic: 6.26, p-value: 0.0000
 Just as in the 2018 study, there is a statistically significant difference in whether or not Epinephrine was used on a patient, with rural patients getting it less. 
  
 
-When Analyzing the dose amount we had to take a few liberties with the data consisting of excluding doses that were not standardizable and excluding outliers. This showed there was a slight difference in dosage levels although more testing would have to be done to prove that it was statistically significant. 
+When analyzing the dose amount, we had to take a few liberties with the data by excluding doses that were not standardizable and excluding outliers. This showed there was a slight difference in dosage levels, although more testing would have to be done to prove that it was statistically significant. 
 
 ```
 Average EpiDose for Urban Areas (mg): 2.21
@@ -129,7 +129,7 @@ Average EpiDose for Rural Areas(mg): 1.04
 p-value for Dose Difference: 0.0524
 ```
 
-Trying to decipher the paper we also ran a multivariable logisitc regression on whether ROSC was achieved. Since we were most interested in Epinephrine usage we ran it based on Urbanicity and found significant results
+While trying to decipher the paper, we also ran a multivariable logistic regression to see whether ROSC was achieved. Since we were most interested in Epinephrine usage, we ran it based on Urbanicity and found significant results
 
 ```
 ====================================================================================
@@ -141,13 +141,13 @@ Urbanicity_Urban     0.2983      0.026     11.543      0.000       0.248       0
 ====================================================================================
 ```
 
-This shows that Urbanicity paired with epi usage (this is a binary Y/N recieved Epinephrine) was significantly important in whether a Patient achieved ROSC. 
+This shows that Urbanicity paired with epi usage (this is a binary Y/N for receiving Epinephrine) was significantly important in whether a Patient achieved ROSC. 
 
 - **Other Factors**
-  While we focused the majority of our analysis on the use of epinephrine we were able to compare other factors that could differ based on urbanicity.
+  While we focused the majority of our analysis on the use of epinephrine, we were able to compare other factors that could differ based on urbanicity.
 - ***Shockable Rhythm***
 
-Similar to the 2018 paper we found there was not a statistical difference in whether a patient had a shockable rhythm or not.  Both Urban and Rural patients had about a 25% chance of having a shockable rhythm, which is slightly higher than the percentages of the paper
+Similarly to the 2018 paper, we found there was no statistical difference in whether a patient had a shockable rhythm or not.  Both Urban and Rural patients had about a 25% chance of having a shockable rhythm, which is slightly higher than the percentages in the paper.
 
 ```
 Chi-Square Test Results For Having Shockable Rhythm:
@@ -170,7 +170,7 @@ p-score: 0.9999
 ```
 - ***CPR Administerd Prior to EMS arrival***
 
-This factor differs from the results in the 2018 study. In that study, there was no significant difference in this factor. We need to further verify that our filtering criteria align with the criteria used in the 2018 study. 
+This factor differs from the results in the 2018 study. In that study, there was no significant difference in this factor. We need to verify further that our filtering criteria align with the criteria used in the 2018 study. 
 
 ```
 Chi-Square Test Results for CPR Prior to EMS Arrival:
@@ -196,7 +196,7 @@ p-score : 0.0000
 
 - ***Male Population***
   
-This is consistant with the 2018 paper in both significance and percentages. There is not statistical significance in differences between percentage of male patients in Rural and urban areas. 
+This result is consistent with the 2018 paper in both significance and percentages. There is no statistical significance in differences between the percentage of male patients in Rural and urban areas. 
 
 ```
 Chi-Square Test Results for Males:
@@ -219,7 +219,7 @@ p-score : 0.1592
 ```
 - ***Having Achieved ROSC***
 
-The significance of the differences in proportion that achieved ROSC in rural versus urban settings matches the 2018 study, but the percent of patients that receive ROSC in both settings is higher that the study found. This is further evidence that we should confirm our filtering criteria to more confidently compare our results to the 2018 study results.
+The significance of the differences in the proportion that achieved ROSC in rural versus urban settings matches the 2018 study. Still, the percentage of patients that receive ROSC in both settings is higher than the study found. This is further evidence that we should confirm our filtering criteria to compare our results to the 2018 study results more confidently.
 
 ```
 Chi-Square Test Results For Having Achieved ROSC:
@@ -244,7 +244,7 @@ p-score: 0.0000
 
 - ***Mechanical CPR Use***
 
-Similar to the paper we saw a statisticaly significant difference in Rural and Urban use of Mechanical CPR - with Rural being higher, although the percentage is consistant with the paper it does seem much lower.
+Similar to the paper, we saw a statistically significant difference in Rural and Urban use of Mechanical CPR, with Rural use being higher. Although the percentage is consistent with the paper, it does seem much lower.
 
 ```
 Chi-Square Test Results For Having Mechanical CPR:
@@ -267,7 +267,7 @@ p-score: 0.0000
 ```
 
 - ***Witnessed by Medical Provider***
-These numbers are not significant and there is not statistical difference between Urbanicity and whether the event was witnessed by EMS with ~21% of cases in both Urban and Rural settings being seen. 
+These numbers are insignificant, and there is no statistical difference between Urbanicity and whether EMS witnessed the event, with ~21% of cases in both Urban and Rural settings being seen. 
 
 ```
 Chi-Square Test Results For Having been witnessed by a medical provider:
@@ -288,8 +288,8 @@ True        21.27  21.74  21.69
 Chi-Square Stat : 1.2197
 p-score: 0.8748
 ```
-- ***Revieved Adavanced Life Support***
-These results are consistant with the 2018 paper, there is a significant difference in recieving Advanced life support, with the Urban settings getting it slightly more of the time
+- ***Revieved Advanced Life Support***
+These results are consistent with the 2018 paper. There is a significant difference in Urbanicity groups receiving Advanced life support, with the Urban settings getting it slightly more of the time.
 ```
 Chi-Square Test Results For Advanced Life Support:
 
@@ -312,29 +312,29 @@ p-score: 0.0000
 
 ### Data Issues 
 
-- To make the amount of epinephrine administered standarized I dropped a few odd cases such as "Other" "Keep Vein Open" and "Milliequivalents" as well as cases that measured per hour. These made up a handful of cases (<20 cases per measurement) accounted for approximatly 2.46% of the overall analyzed data. 
-- After seeing dosages noticed there was one extreme outlier (this could have been a clerical error as I dont think anybody got 10000 mg of epinephrine).  We only kept the data that was within 3 standard deviations of the mean for both rural and urban data sets. This changed the overall amount of urban dosages substantially (from 12.3mg to 2.21mg)
-- Analyis was only run on chi square tests with codes and all NV codes were excluded(codes "7701001", "7701003") although did not blanket call this statement as when you dropped rows with ANY value you lots nearly all of your data set. This accounts for the different totals in the chi square tests.  
-- Since this is healthcare data I did not think it was smart and could have been potentially dangerous to impute data, which is why dropping values that we did not know the answer to was used. 
+- To make the amount of epinephrine administered standardized, I dropped a few odd cases such as "Other," "Keep Vein Open," and "Milliequivalents," as well as cases that measured per hour. These comprised a handful of cases (<20 cases per measurement) and accounted for approximately 2.46% of the overall analyzed data. 
+- After seeing the dosages, I noticed one extreme outlier (this could have been a clerical error as I don't think anybody got 10000 mg of epinephrine).  We only kept the data within three standard deviations of the mean for rural and urban datasets; this changed the overall amount of urban dosages substantially (from 12.3mg to 2.21mg)
+- Analysis was only run on chi-square tests with codes, and all NV codes were excluded (codes "7701001", "7701003"), although we did not blanket call this statement as when you dropped rows with ANY value, you lost nearly all of your data set. This accounts for the different totals in the chi-square tests.  
+- Since this is healthcare data, I did not think it was smart and could have been potentially dangerous to impute data, so we dropped values we did not know the answer to.
 
 ### End of Event Outcome Indicator
 
-In addition to the previous analyses peformed, this project aimed to:
+In addition to the previous analyses performed, this project aimed to:
 
-1. Replicate the longer-term End-of-Event Outcome Indicator imputation method (indicates whether a patient is presumptively alive or dead) to use with patient care reports (PCR events) that are missing definitive outcomes of alive or dead after an OHCA event by using other available medical data
+1. Replicate the longer-term End-of-Event Outcome Indicator imputation method (indicates whether a patient is presumptively alive or dead) to use with patient care reports (PCR events) that are missing definitive outcomes of alive or dead after an OHCA event by using other available medical data.
 2. Compare the likelihood of patients being "presumptively alive or dead" in rural, suburban, wilderness and urban settings.
-3. Use multivariable logistic regression to evaluate the association between the end-of-event outcome indicator and previously evaluated factors such as Urbanicity, Patient Age and Gender, EMS Response Times, Level of Care Provided, Ephinephrine Administration and Arrest Characteristics
-4. Perform sensitivity testing of the indicator imputation method by reporting True Positive Rates ("dead" prediction accuracy) and True Negative Rates ("alive" prediction accuracy) to ensure robustness of the analyses.
+3. Use multivariable logistic regression to evaluate the association between the end-of-event outcome indicator and previously evaluated factors such as Urbanicity, Patient Age and Gender, EMS Response Times, Level of Care Provided, Epinephrine Administration and Arrest Characteristics
+4. Perform sensitivity testing of the indicator imputation method by reporting True Positive Rates ("dead" prediction accuracy) and True Negative Rates ("alive" prediction accuracy) to ensure the robustness of the analyses.
 
-However, by the end of the semester, we were still troubleshooting step 1, and will need to pass the completion of steps 1-4 to the inheritors of this project.  Our Python script replication of the indicator via 
+However, by the end of the semester, we were still troubleshooting step 1 and will need to pass the completion of steps 1-4 to the inheritors of this project.  Our Python script replication of the indicator via 
 [outcome_predictor.py](data-analysis\src\outcome_predictor.py), using the sample NEMSIS dataset pickle file, cardiac_joins.pickle in [data-processing\data\processed](data-processing\data\processed) as input, produced unrealistic results.  Out of 113,361 cases:
 - 56% were indicated as dead
 - 28.9% as alive
 - 10.1% as having conflicting results (indicated as both alive and dead)
 
-In the research paper, [“Dead or Alive?” Assessment of the Binary End-of-Event Outcome Indicator for the NEMSIS Public Research Dataset](https://doi.org/10.1080/10903127.2024.2389551), Table 1, Summary of NEMSIS patient care reports (PCR events) for years 2017, 2018, 2019, 2020, 2021, and 2022 that involve ground transport and patient contact, and where a definitive end of event (“died” or “lived”) is indicated (3), it was stated that for the year 2022, there was a mortality rate of 1.7%, and survival rate of 98.3%, and so we could reasonably conclude that the indicator was not working properly and would need further work.
+In the research paper, [“Dead or Alive?” Assessment of the Binary End-of-Event Outcome Indicator for the NEMSIS Public Research Dataset](https://doi.org/10.1080/10903127.2024.2389551), Table 1, "Summary of NEMSIS patient care reports (PCR events) for years 2017, 2018, 2019, 2020, 2021, and 2022 that involve ground transport and patient contact, and where a definitive end of event (“died” or “lived”) is indicated (3)", it was stated that for the year 2022, there was a mortality rate of 1.7%, and survival rate of 98.3%. So, we can conclude that the indicator was not working correctly and would need further work.
 
-For further details regarding the background, challenges and recommendations for continuation of this part of the project, go to [outcome_indicator.md](outcome_indicator.md)
+For further details regarding the background, challenges, and recommendations for the continuation of this part of the project, go to [outcome_indicator.md](outcome_indicator.md)
 
 To reproduce the imputation results, use:
 
@@ -342,16 +342,16 @@ To reproduce the imputation results, use:
 make impute
 ```
 
-**Note**: to review the results of the imputation, we recommend uncommenting code provided in the script to output to a csv file before using the command.
+**Note**: to review the imputation results, we recommend uncommenting code provided in the script to output to a csv file before using the command.
 
 ## TO DO - Further Discussion 
 ### Comments on Reproducibility
-It is very challenging to determine the exact query used in the study based on the way it is described in the article (for example, cases involving trauma/injury need to be filtered out and many features in the database contain codes that might indicate trauma/injury). The determination of filtering criteria has proven to be one of the most challenging aspects of this project even with correspondence with the article authors and conversations with the project stakeholders.
+It is very challenging to determine the exact query used in the study based on how it is described in the article (for example, cases involving trauma/injury need to be filtered out, and many features in the database contain codes that might indicate trauma/injury). Determining filtering criteria has proven to be one of the most challenging aspects of this project, even with correspondence with the article authors and conversations with the project stakeholders.
 
 Find some contrasting cases/share the example of the end of event outcome article and the article that was able to test that protocol because they had code to work with...
 
-### Comments on value of content expertise and need for background knowledge building
-Worth discussing the importance of having content experts and/or digging in and exploring the research base to help understand what results make sense. 
+### Comments on the value of content expertise and the need for background knowledge building
+It is worth discussing the importance of having content experts and digging in and exploring the research base to help understand what results make sense. 
 
 ## Attribution
 
