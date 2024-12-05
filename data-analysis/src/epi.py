@@ -76,8 +76,8 @@ def EpiDose(filepath):
     dfepi['eMedications_05_standarized'] = dfepi.apply(lambda row: convert_dose(row['eMedications_05'], row['eMedications_06']), axis=1)
     dfepi = dfepi.dropna(subset=['eMedications_05_standarized'])
     #separate base on urbanicity for tscore
-    dfurban=dfepi[dfepi['Urbanicity'].isin(['Urban'])]
-    dfrural= dfepi[dfepi['Urbanicity'].isin(['Rural'])]
+    dfurban = dfepi[dfepi['Urbanicity'] == 'Urban'].copy()
+    dfrural = dfepi[dfepi['Urbanicity'] == 'Rural'].copy()
     #Remove outlier
     dfurban['z_scores'] = stats.zscore(dfurban['eMedications_05_standarized']) #fat outlier - refrenced Flights code
     dfurban = dfurban[np.abs(dfurban['z_scores']) <= 3]
@@ -86,8 +86,8 @@ def EpiDose(filepath):
     dfrural = dfrural[np.abs(dfrural['z_scores']) <= 3]
     p_valueEpiDose = stats.ttest_ind(dfurban['eMedications_05_standarized'], dfrural['eMedications_05_standarized'])[1]
     #print 
-    print(f"Average EpiDose for Urban Areas (mg): {dfurban['eMedications_05_standarized'].mean():.2f}")
-    print(f"Average EpiDose for Rural Areas(mg): {dfrural['eMedications_05_standarized'].mean():.2f}")
+    print(f"\n Average EpiDose for Urban Areas (mg): {dfurban['eMedications_05_standarized'].mean():.2f}")
+    print(f" Average EpiDose for Rural Areas(mg): {dfrural['eMedications_05_standarized'].mean():.2f}")
     print(f"p-value for Dose Difference: {p_valueEpiDose:.4f}")
 
 
@@ -112,7 +112,7 @@ def logisticReg(filepath):
     X_test = sm.add_constant(X_test)
     model = sm.Logit(y_train, X_train).fit()
 
-    print(model.summary())
+    print(f'\n{model.summary()}')
 
 
     
@@ -124,3 +124,5 @@ def main():
 
 if __name__ == "__main__":
     main()  
+
+

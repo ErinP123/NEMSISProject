@@ -8,11 +8,11 @@ def clean_dataframe(filepath='data-processing/data/processed/cardiac_joins.pickl
     df.columns = df.columns.str.replace(r'["\']', '', regex=True) #columns had lots of characters 
     df=df.drop(df[df['Urbanicity'].str.strip() == ''].index) #doesn't come up as NA just as a bunch of spaces
     df['Urbanicity']=df['Urbanicity'].str.strip()
-    df['ageinyear']=df['ageinyear'].astype(int)
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].str.replace('. ', '')
     df=df.drop(df[df['EMSSystemResponseTimeMin'].str.strip() == ''].index)
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].astype(float) #everythin is an OBJECT
-    
+    df['ageinyear']=df['ageinyear'].astype(float)
+
     columns=['eArrest_01', 'eArrest_02', 'eArrest_05', 'eArrest_11', 'eArrest_16',
        'eArrest_18', 'eDisposition_12', 'eDisposition_19', 'eOutcome_01',
        'eOutcome_02', 'ePatient_13', 'eResponse_15', 'eScene_08', 'eScene_09',
@@ -29,7 +29,6 @@ def clean_dataframe(filepath='data-processing/data/processed/cardiac_joins.pickl
         lambda place: 'Urban' if place in ['Urban', 'Suburban']
         else 'Rural' if place in ['Rural', 'Wilderness'] 
         else None)
-    #df.to_pickle('./data-processing/data/processed/cleaned.pkl')
     return df
 
 def by_urbanicity(filepath):
@@ -88,19 +87,7 @@ def gender_differences(df):
 
     print(f"\nChi-Square Stat: {chi2:.4f}")
     print(f"p-score : {p:.4f}")
-    
 
-# def setting(df):
-#     '''is this a public setting'''
-    
-#     contingency_table = pd.crosstab(df['eScene_09'] == ''#WHATCODEGOESHERE, df['Urbanicity'], normalize='index')
-#     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-#     print("\nChi-Square Test Results for Males:")
-#     print("\nContingency Table:")
-#     print(contingency_table)
-
-#     print(f"\nChi-Square Stat: {chi2:.4f}")
-#     print(f"p-score : {p:.4f}")
 
 def roscchi(df):
     '''Used Chi square to determine differencein ROSC using 
@@ -194,7 +181,6 @@ def ALS_care(df):
     print(f"\nChi-Square Stat : {chi2:.4f}")
     print(f"p-score: {p:.4f}")
 
-#This needs to be rethought
 def patient_transport(df):
     ''''Did Patient get Transported? (eDisposition_12)
     From paper author - Only activations where patient was treated and 
@@ -231,7 +217,7 @@ def main():
     mechanicalCPR(df)
     ArrestWitnessed(df)
     ALS_care(df)
-    #patient_transport(df)
+    patient_transport(df)
 
 if __name__ == "__main__":
     main()
