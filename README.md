@@ -103,6 +103,8 @@ Age In Year P Score 0.0003
     **Method:**
     The paper used a chi-square test to assess the relationship between urbanicity and epinephrine administration. We also used a proportional Z-test to see if there was a difference in the results. 
 
+    These will need to be double checked as our codes could differ or not be inclusive. The majority of used codes came from  [RxNorm](http://uts.nlm.nih.gov). 
+
 
 ```
 Epinephrine Use Rates by Urbanicity:
