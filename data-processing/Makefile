@@ -87,8 +87,6 @@ target_tables = ./data/interim/Pub_PCRevents.txt \
 # Default rule to convert all .txt files in target_tables to .csv files
 csvs: $(patsubst ./data/interim/%.txt, ./data/csv/%.csv, $(target_tables))
 
-database: csvs
-	./src/make_DB.sh 
 clean:
 	find ./data/processed/ -type f -not -name '.gitignore' -delete
 	find ./data/csv/ -type f -not -name '.gitignore' -delete
