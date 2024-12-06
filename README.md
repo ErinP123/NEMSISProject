@@ -319,12 +319,13 @@ Chi-Square Stat : 116.8421
 p-score: 0.0000
 ```
 
-### Data Issues 
+### Data Issues & Thoughts
 
 - To make the amount of epinephrine administered standardized, I dropped a few odd cases such as "Other," "Keep Vein Open," and "Milliequivalents," as well as cases that measured per hour. These comprised a handful of cases (<20 cases per measurement) and accounted for approximately 2.46% of the overall analyzed data. 
 - After seeing the dosages, I noticed one extreme outlier (this could have been a clerical error as I don't think anybody got 10000 mg of epinephrine).  We only kept the data within three standard deviations of the mean for rural and urban datasets; this changed the overall amount of urban dosages substantially (from 12.3mg to 2.21mg)
 - Analysis was only run on chi-square tests with codes, and all NV codes were excluded (codes "7701001", "7701003"), although we did not blanket call this statement as when you dropped rows with ANY value, you lost nearly all of your data set. This accounts for the different totals in the chi-square tests.  
 - Since this is healthcare data, I did not think it was smart and could have been potentially dangerous to impute data, so we dropped values we did not know the answer to.
+- We found difference in significance for a few features significantly age and CPR Adminsitered. This could be due to the difference in filtering, or the vast difference in degrees of freedom as our data set has ~2x the sample size.  
 
 ### End of Event Outcome Indicator
 
