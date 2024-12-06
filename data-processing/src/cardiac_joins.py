@@ -1,10 +1,9 @@
 import sqlite3
 import pandas as pd
 
-
-# Create your connection.
 filepath = 'data-processing/data/csv/NEMSIS2022.db'
 con = sqlite3.connect(filepath)
+# For explanation of filters see Filter_Features.md
 query = '''
 SELECT 
     computed.`'PcrKey'`,
@@ -26,7 +25,12 @@ SELECT
     PUB_PCREVENTS.`'eScene_08'`,
     PUB_PCREVENTS.`'eScene_09'`, 
     PUB_PCREVENTS.`'eSituation_02'`, 
-    PUB_PCREVENTS.`'eSituation_13'`, 
+    PUB_PCREVENTS.`'eSituation_13'`,
+    PUB_PCREVENTS.`'eDisposition_21'`,
+    PUB_PCREVENTS.`'ePayment_50'`,
+    PUB_PCREVENTS.`'eResponse_05'`,
+    PUB_PCREVENTS.`'eResponse_07'`,
+    PUB_PCREVENTS.`'eTimes_11'`, 
     FACTPCRARRESTRESUSCITATION.`'eArrest_03'`, 
     FACTPCRARRESTWITNESS.`'eArrest_04'`, 
     FACTPCRARRESTCPRPROVIDED.`'eArrest_09'`, 
@@ -34,8 +38,10 @@ SELECT
     FACTPCRMEDICATION.`'eMedications_03'`, 
     FACTPCRMEDICATION.`'eMedications_05'`,
     FACTPCRMEDICATION.`'eMedications_06'`,
+    FACTPCRPROCEDURE.`'eProcedures_02'`,
     FACTPCRPROCEDURE.`'eProcedures_03'`, 
     FACTPCRVITAL.`'eVitals_06'`,
+    FACTPCRVITAL.`'eVitals_01'`,
     FACTPCRARRESTRHYTHMDESTINATION.`'eArrest_17'`
 FROM computed
     INNER JOIN PUB_PCREVENTS ON computed.`'PcrKey'`=PUB_PCREVENTS.`'PcrKey'`
@@ -61,9 +67,6 @@ WHERE
     AND PUB_PCREVENTS."'eSituation_02'" LIKE '%9922001%'
 GROUP BY computed.`'PcrKey'`;
 '''
-
-# explanation of filtering
-# see filter features md
 
 df = pd.read_sql_query(query, con)
 df.to_pickle('data-processing/data/processed/cardiac_joins.pickle')
