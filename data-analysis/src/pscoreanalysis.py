@@ -181,25 +181,26 @@ def ALS_care(df):
     print(f"\nChi-Square Stat : {chi2:.4f}")
     print(f"p-score: {p:.4f}")
 
-def patient_transport(df):
-    ''''Did Patient get Transported? (eDisposition_12)
-    From paper author - Only activations where patient was treated and 
-    transported by this EMS unit or dead at scene with resuscitation attempted were included.'''
-    df = df.drop(df[df['eDisposition_12'].isin(["7701001", "7701003"])].index) #drops no knowledge 
+##this would be interesting if the filtering was different
+# def patient_transport(df):
+#     ''''Did Patient get Transported? (eDisposition_12)
+#     From paper author - Only activations where patient was treated and 
+#     transported by this EMS unit or dead at scene with resuscitation attempted were included.'''
+#     df = df.drop(df[df['eDisposition_12'].isin(["7701001", "7701003"])].index) #drops no knowledge 
 
-    contingency_table = pd.crosstab(df['eDisposition_12'].isin(['4212017','4212033']),df['Urbanicity'],margins=True)
-    percent = pd.crosstab(df['eDisposition_12'].isin(['4212017','4212033']),df['Urbanicity'], normalize='columns',margins=True)*100
+#     contingency_table = pd.crosstab(df['eDisposition_12'].isin(['4212017','4212033']),df['Urbanicity'],margins=True)
+#     percent = pd.crosstab(df['eDisposition_12'].isin(['4212017','4212033']),df['Urbanicity'], normalize='columns',margins=True)*100
 
    
-    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
-    print("\nChi-Square Test Results For Patient Transported:")
-    print('\nContingency Table(raw numbers):')
-    print(contingency_table)
-    print('\nContingency Table(Percents):')
-    print(percent.round(2))
+#     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+#     print("\nChi-Square Test Results For Patient Transported:")
+#     print('\nContingency Table(raw numbers):')
+#     print(contingency_table)
+#     print('\nContingency Table(Percents):')
+#     print(percent.round(2))
 
-    print(f"\nChi-Square Stat : {chi2:.4f}")
-    print(f"p-score: {p:.4f}")
+#     print(f"\nChi-Square Stat : {chi2:.4f}")
+#     print(f"p-score: {p:.4f}")
 
 
 
@@ -217,7 +218,7 @@ def main():
     mechanicalCPR(df)
     ArrestWitnessed(df)
     ALS_care(df)
-    patient_transport(df)
+
 
 if __name__ == "__main__":
     main()

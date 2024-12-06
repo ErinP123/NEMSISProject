@@ -96,12 +96,12 @@ Time in min P Score 0.0000
 Rural settings were associated with significantly longer EMS response times than urban/suburban settings, replicating a key finding from the 2018 study.
 
 - **Urbanicity and Mean Age**
-When examining the average age of these calls, there does not appear to be a statistically significant difference, with a relatively high p-score 
+Using our method of filtering there does look like theres a significant difference in pscore  
 
 ```
 Average Age for Urban Areas 63.69
 Average Age for Rural Areas 64.29
-Age In Year P Score 0.37893104
+Age In Year P Score 0.0003
 ```
 
 
@@ -182,7 +182,6 @@ p-score: 0.9996
 This factor differs from the results in the 2018 study. In that study, there was no significant difference in this factor. We need to verify further that our filtering criteria align with the criteria used in the 2018 study. 
 
 ```
-Chi-Square Test Results for CPR Prior to EMS Arrival:
 
 Chi-Square Test Results for CPR Prior to EMS Arrival:
 
