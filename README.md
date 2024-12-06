@@ -13,7 +13,7 @@
     - [Reproduce Analysis](#reproduce-analysis)
 - [Findings](#findings)
 - [Outcome Indicator](#end-of-event-outcome-indicator)
-- Further Discussion
+- [Further Discussion](#Further-Discussion)
 - [Attribution](#Attribution)
 - [Contributors](#contributors)
 
@@ -69,15 +69,22 @@ You can reproduce the tests run by using:
 make analysis
 ```
 
+We did test an alternative analysis method that relies on just-in-time sql queries of the the database rather than the generation of the full cardiac_joins.pickle. You can see this in table1.py. To run table1.py you must have made the rural and urban PcrKey tables. See those instructions in the [](data-processing/How-To-Build-DB.md) under optional step 5 of the database build.
+
+There are small differences 
+
 ## Findings
 
 ### Number of cases
-Our filtering resulted in ... cases compared to ... cases in the 2018 study, however the 2018 study had about half as many results as the 2022 study (22.5 million in 2018 to 2022's 54 million)
+Our filtering resulted in 124,317 cases compared to 64,489 cases in the 2018 study. The 2018 NEMSIS dataset has about half as many results as the 2022 dataset (22.5 million in 2018 to 2022's 54 million)
+```
+Total Included
+All incidents: 124317 || Rural: 11301, 9.09% || Urban: 113016, 90.91%
+```
 
 - **Urbanicity and Response Times**
 
     **Method:**
-
     Using a two-sided t-test sourced from pre-authored Python libraries, we compared the mean age and EMS response times between rural and urban/suburban settings.
 
 ```
@@ -94,7 +101,7 @@ When examining the average age of these calls, there does not appear to be a sta
 ```
 Average Age for Urban Areas 63.69
 Average Age for Rural Areas 64.29
-Age In Year P Score 0.0003
+Age In Year P Score 0.37893104
 ```
 
 
@@ -347,17 +354,16 @@ make impute
 
 **Note**: to review the imputation results, we recommend uncommenting code provided in the script to output to a csv file before using the command.
 
-## TO DO - Further Discussion 
+## Further Discussion 
 ### Comments on Reproducibility
 It is very challenging to determine the exact query used in the study based on how it is described in the article (for example, cases involving trauma/injury need to be filtered out, and many features in the database contain codes that might indicate trauma/injury). Determining filtering criteria has proven to be one of the most challenging aspects of this project, even with correspondence with the article authors and conversations with the project stakeholders.
 
-Find some contrasting cases/share the example of the end of event outcome article and the article that was able to test that protocol because they had code to work with...
+A useful next step is to use the database to reproduced a more well defined article methodology. The outcome indicator offers one such example.
 
 ### Comments on the value of content expertise and the need for background knowledge building
-It is worth discussing the importance of having content experts and digging in and exploring the research base to help understand what results make sense. 
+It is worth discussing the importance of having content experts and digging in and exploring the research base to help understand what results make sense. Engaging subject matter experts who can speak to use of and intpretation of the features and codes would be extremely valuable.
 
 ## Attribution
-
 See our list of many Attributions [here](docs/attributions.md)
 
 ## Contributors
