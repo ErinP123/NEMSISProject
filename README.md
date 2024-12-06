@@ -96,12 +96,12 @@ Time in min P Score 0.0000
 Rural settings were associated with significantly longer EMS response times than urban/suburban settings, replicating a key finding from the 2018 study.
 
 - **Urbanicity and Mean Age**
-When examining the average age of these calls, there does not appear to be a statistically significant difference, with a relatively high p-score 
+Using our method of filtering there does look like theres a significant difference in pscore  
 
 ```
 Average Age for Urban Areas 63.69
 Average Age for Rural Areas 64.29
-Age In Year P Score 0.37893104
+Age In Year P Score 0.0003
 ```
 
 
@@ -182,7 +182,6 @@ p-score: 0.9996
 This factor differs from the results in the 2018 study. In that study, there was no significant difference in this factor. We need to verify further that our filtering criteria align with the criteria used in the 2018 study. 
 
 ```
-Chi-Square Test Results for CPR Prior to EMS Arrival:
 
 Chi-Square Test Results for CPR Prior to EMS Arrival:
 
@@ -320,12 +319,13 @@ Chi-Square Stat : 116.8421
 p-score: 0.0000
 ```
 
-### Data Issues 
+### Data Issues & Thoughts
 
 - To make the amount of epinephrine administered standardized, I dropped a few odd cases such as "Other," "Keep Vein Open," and "Milliequivalents," as well as cases that measured per hour. These comprised a handful of cases (<20 cases per measurement) and accounted for approximately 2.46% of the overall analyzed data. 
 - After seeing the dosages, I noticed one extreme outlier (this could have been a clerical error as I don't think anybody got 10000 mg of epinephrine).  We only kept the data within three standard deviations of the mean for rural and urban datasets; this changed the overall amount of urban dosages substantially (from 12.3mg to 2.21mg)
 - Analysis was only run on chi-square tests with codes, and all NV codes were excluded (codes "7701001", "7701003"), although we did not blanket call this statement as when you dropped rows with ANY value, you lost nearly all of your data set. This accounts for the different totals in the chi-square tests.  
 - Since this is healthcare data, I did not think it was smart and could have been potentially dangerous to impute data, so we dropped values we did not know the answer to.
+- We found difference in significance for a few features significantly age and CPR Adminsitered. This could be due to the difference in filtering, or the vast difference in degrees of freedom as our data set has ~2x the sample size.  
 
 ### End of Event Outcome Indicator
 
