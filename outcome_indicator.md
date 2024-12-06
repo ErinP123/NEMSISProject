@@ -1,3 +1,4 @@
+# Imputing Dead/Alive
 
 ## Purpose of outcome_indicator.py
 
@@ -18,7 +19,7 @@ In the paper, [Development of a Binary End-of-Event Outcome Indicator for the NE
 
 For this project, we attempted to create a Python script that would perform the same function.  Coding this script was challenging, as it required learning Stata code and implementing the analogous code in Python.  
 
-As mentioned in the README, the created script returns unrealistic results for outcome indication, requiring improvement. Out of 113,361 cases:
+As mentioned in the README, when mishandled features (eVitals_01 and eTimes_11) are removed, the created script returns unrealistic results for outcome indication, requiring improvement. Out of 113,361 cases:
 - 56% were indicated as dead
 - 28.9% as alive
 - 10.1% as having conflicting results (indicated as both alive and dead)
@@ -28,8 +29,7 @@ As mentioned in the README, the created script returns unrealistic results for o
 
 There are several potential reasons that could cause the script to be incorrect, which should be explored by the inheritors of this project (with the list below likely needing to be more comprehensive).  For example:
 - Faulty logic or syntax in the script 
-- Missing columns or NEMSIS features in the pickle file (created by the SQL queries) or in the script itself
-- Filtering issues with the dataset
+- Misshandling of features - currently need to resolve how the script handles. These features may help resolve conflicts 
 - Choice of imputation method for missing NEMSIS codes/data (per [Differences in Out-of-Hospital Cardiac Arrest Management and Outcomes across Urban, Suburban, and Rural Settings](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076), m = 25 imputations using multiple
 imputation with chained equations to impute the missing variables was used and assessed)  The m = 25 imputations method was not used in this script and should be considered.
 - Choice of method for dealing with conflicting indicator results (one method that was used in the "Dead or Alive"? article that we hadn't explored was to indicate them as -1 and drop them)
