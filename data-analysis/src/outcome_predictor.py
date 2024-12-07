@@ -65,7 +65,7 @@ def add_intermediate_variables(df):
     """
     Adds intermediate variables per Stata Code logic.
     """
-    # Ensure column exists and add it with NaN values if missing 
+    #Ensure column exists and add it with NaN values if missing 
     def ensure_column_exists(dataframe, column_name):
         if column_name not in dataframe.columns:
             print(f"Warning: Column '{column_name}' is missing. Creating it with NaN values.")
@@ -200,7 +200,7 @@ def outcome_predict(df):
     print('\nContingency Table(Percents):')
     print(percent.round(2))
 
-    print(f"\nChi-Square Stat : {chi2:.4f}")
+    print(f"\n Chi-Square Stat : {chi2:.4f} ")
     print(f"p-score: {p:.4f}")
 
 
@@ -211,7 +211,7 @@ def main():
 
     # Apply outcome predictor logic 
     df = binary_outcome(df)
-    print('Saving to new pickle file...')
+    #print('Saving to new pickle file...')
     # Save the DataFrame with binary outcome predictions to a csv for reviewing and testing purposes
     #df.to_pickle('./data-processing/data/processed/cardiac_joins_outcomes.pickle')
     outcome_predict(df)
