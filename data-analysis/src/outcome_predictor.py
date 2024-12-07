@@ -12,47 +12,26 @@
 
 import pandas as pd
 import numpy as np
+from pscoreanalysis import clean_dataframe
 
 # Clean DataFrame Function
-def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pickle'): # Check that the path is correct
+def convert_data(filepath='./data-processing/data/processed/cardiac_joins.pickle'): # Check that the path is correct
     """
     Cleans the dataframe by removing spaces, fixing data types, and 
     converting relevant columns to numeric types.
     """
-    # Load and clean data 
-    df = pd.read_pickle(filepath)
-    df.columns = df.columns.str.replace(r'["\']', '', regex=True)
-    
-    # Remove leading and trailing spaces from column names and convert to lowercase 
-    df['Urbanicity'] = df['Urbanicity'].astype(str)
-    df = df.drop(df[df['Urbanicity'].str.strip() == ''].index)
-    df['Urbanicity'] = df['Urbanicity'].str.strip()
-    
-    # Convert 'ageinyear' to integers
-    df['ageinyear'] = df['ageinyear'].astype(int)
-    
-    # Convert 'EMSSystemResponseTimeMin' to float and remove spaces and periods in the values 
-    df['EMSSystemResponseTimeMin'] = df['EMSSystemResponseTimeMin'].astype(str).str.replace('. ', '')
-    df = df.drop(df[df['EMSSystemResponseTimeMin'].str.strip() == ''].index)
-    df['EMSSystemResponseTimeMin'] = df['EMSSystemResponseTimeMin'].astype(float)
+    df=clean_dataframe(filepath)
 
     # Clean up specific columns with expected values and convert to numeric types 
-    columns_to_clean = [
-        'eArrest_01', 'eArrest_02', 'eArrest_05', 'eArrest_11', 'eArrest_16',
-        'eArrest_18', 'eDisposition_12', 'eDisposition_19', 'eOutcome_01',
-        'eOutcome_02', 'ePatient_13', 'eResponse_15', 'eScene_08', 'eScene_09',
-        'eSituation_02', 'eSituation_13', 'eArrest_03', 'eArrest_04',
-        'eArrest_09', 'eArrest_12', 'eMedications_03', 'eProcedures_03',
-        'eVitals_06', 'eArrest_17', 'eVitals_01', 'eTimes_11'
-    ]
+    columns_to_clean = ['eVitals_01', 'eTimes_11']
     
     # Check for missing columns and add them with NaN values 
-    missing_columns = [col for col in columns_to_clean if col not in df.columns]
-    if missing_columns:
-        print(f"Warning: The following expected columns are missing from the file: {missing_columns}")
-        for col in missing_columns:
-            # Add missing columns with NaN values 
-            df[col] = np.nan
+    # missing_columns = [col for col in columns_to_clean if col not in df.columns]
+    # if missing_columns:
+    #     print(f"Warning: The following expected columns are missing from the file: {missing_columns}")
+    #     for col in missing_columns:
+    #         # Add missing columns with NaN values 
+    #         df[col] = np.nan
 
     # Clean up columns with expected values and convert to numeric types 
     for col in columns_to_clean:
@@ -93,7 +72,7 @@ def add_intermediate_variables(df):
 
     # Ensure all required columns are present in the dataframe
     required_columns = [
-        'eArrest_03', 'eProcedures_03', #'eProcedure_02' (should be included, wasn't present in the pickle file at the time this was tested),
+        'eArrest_03', 'eProcedures_03', 
         'eArrest_12', 'eArrest_17'
     ]
     for col in required_columns:
@@ -111,9 +90,8 @@ def add_intermediate_variables(df):
 
     # CPR or Defib documented as a procedure (proc03resus) 
     df['proc03resus'] = (
-        df['eProcedures_03'].isin([429283006, 89666000, 426220008]) #&
-        #(df['eProcedures_02'] != 9923003) # eProcedures_02 should be included, but wasn't present in the pickle file at the time this was tested
-    ).astype(int)
+        df['eProcedures_03'].isin([429283006, 89666000, 426220008]))
+  
 
     # Arrest cases with no ROSC (arrest12dead) 
     df['arrest12dead'] = (df['eArrest_12'] == 3012001).astype(int)
@@ -149,7 +127,7 @@ def binary_outcome(df):
         (df['eScene_08'] == 2708009) |
         (df['eSituation_13'] == 2813007) |
         (df['eDisposition_19'] == 4219007) |
-        (df['eDisposition_21'] == 4221009) |
+        #(df['eDisposition_21'] == 4221009) |
         (df['eArrest_16'].isin([3016001, 3016005])) |
         (df['eArrest_18'] == 3018003) |
         (df['arrest03dead'] == 1) |
@@ -158,10 +136,10 @@ def binary_outcome(df):
     ).astype(int)
 
     # SBP and time difference logic - 
-    if 'eVitals_01' in df.columns and 'eTimes_11' in df.columns:
-        df['sbp_time_diff'] = (df['eTimes_11'] - df['eVitals_01']).dt.total_seconds()
-    else:
-        df['sbp_time_diff'] = np.nan
+    # if 'eVitals_01' in df.columns and 'eTimes_11' in df.columns:
+    #     df['sbp_time_diff'] = (df['eTimes_11'] - df['eVitals_01']).dt.total_seconds()
+    # else:
+    #     df['sbp_time_diff'] = np.nan
 
     # Presumptively alive logic 
     df['alive'] = (
@@ -183,12 +161,12 @@ def binary_outcome(df):
     ).astype(int)
 
     # Additional SBP and time difference logic  - This if statement was added, since 'eVitals_06' was not present in the pickle file at the time this was tested
-    if 'sbp_time_diff' in df.columns and 'eVitals_06' in df.columns:
-        df['alive'] |= (
-            (df['eVitals_06'].between(60, 280)) &
-            (df['sbp_time_diff'] < 180) &
-            (df['sbp_time_diff'] > -60)
-        )
+    # if 'sbp_time_diff' in df.columns and 'eVitals_06' in df.columns:
+    #     df['alive'] |= (
+    #         (df['eVitals_06'].between(60, 280)) &
+    #         (df['sbp_time_diff'] < 180) &
+    #         (df['sbp_time_diff'] > -60)
+    #    )
 
     # Convert alive to integers (1 for True, 0 for False)
     df['alive'] = df['alive'].astype(int)
@@ -214,9 +192,9 @@ def main():
 
     # Apply outcome predictor logic 
     df = binary_outcome(df)
-
+    print('Saving to new pickle file...')
     # Save the DataFrame with binary outcome predictions to a csv for reviewing and testing purposes
-    # df.to_csv('./data-processing/data/processed/cardiac_joins_outcomes.csv')
+    df.to_pickle('./data-processing/data/processed/cardiac_joins_outcomes.pickle')
 
 if __name__ == "__main__":
     main()
