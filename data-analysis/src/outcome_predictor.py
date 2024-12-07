@@ -12,6 +12,7 @@
 
 import pandas as pd
 import numpy as np
+import scipy.stats as stats
 from pscoreanalysis import clean_dataframe
 
 # Clean DataFrame Function
@@ -185,16 +186,35 @@ def binary_outcome(df):
 
     return df
 
+def outcome_predict(df):
+    '''analysis of prediction quick from ep'''
+    contingency_table=pd.crosstab(df['binary_outcome'], df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['binary_outcome'], df['Urbanicity'], normalize='columns',margins=True)*100
+
+    contingency_table.rename(index={0: 'Alive', 1: 'Dead'},inplace=True)
+    percent.rename(index={0: 'Alive', 1: 'Dead'},inplace=True)
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results For End of Event:")
+    print('\nContingency Table(raw numbers):')
+    print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
+    print(f"\nChi-Square Stat : {chi2:.4f}")
+    print(f"p-score: {p:.4f}")
+
+
 # Main Function 
 def main():
     # Load and clean the DataFrame 
-    df = clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pickle') # Check that the path is correct
+    df = convert_data(filepath='./data-processing/data/processed/cardiac_joins.pickle') # Check that the path is correct
 
     # Apply outcome predictor logic 
     df = binary_outcome(df)
     print('Saving to new pickle file...')
     # Save the DataFrame with binary outcome predictions to a csv for reviewing and testing purposes
-    df.to_pickle('./data-processing/data/processed/cardiac_joins_outcomes.pickle')
+    #df.to_pickle('./data-processing/data/processed/cardiac_joins_outcomes.pickle')
+    outcome_predict(df)
 
 if __name__ == "__main__":
     main()
