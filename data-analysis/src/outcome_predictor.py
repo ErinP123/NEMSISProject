@@ -22,10 +22,7 @@ def convert_data(filepath='./data-processing/data/processed/cardiac_joins.pickle
     converting relevant columns to numeric types.
     """
     df=clean_dataframe(filepath)
-
-    # Clean up specific columns with expected values and convert to numeric types 
-    columns_to_clean = ['eVitals_01', 'eTimes_11']
-    
+ 
     # Check for missing columns and add them with NaN values 
     # missing_columns = [col for col in columns_to_clean if col not in df.columns]
     # if missing_columns:
@@ -34,11 +31,6 @@ def convert_data(filepath='./data-processing/data/processed/cardiac_joins.pickle
     #         # Add missing columns with NaN values 
     #         df[col] = np.nan
 
-    # Clean up columns with expected values and convert to numeric types 
-    for col in columns_to_clean:
-        if col in df.columns:
-            # Convert to string first, then clean
-            df[col] = df[col].astype(str).str.replace(r'\s+', '', regex=True).str.strip()
 
     # Convert relevant columns to numeric, except eVitals_01 and eTimes_11
     columns_to_convert = [
