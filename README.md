@@ -340,24 +340,28 @@ In addition to the previous analyses performed, this project aimed to:
 However, by the end of the semester, we were still troubleshooting step 1 and will need to pass the completion of steps 1-4 to the inheritors of this project.  Our Python script replication of the indicator via 
 [outcome_predictor.py](data-analysis\src\outcome_predictor.py), using the sample NEMSIS dataset pickle file, cardiac_joins.pickle in [data-processing\data\processed](data-processing\data\processed) as input, produced the following results. 
 
-- 54.17% were indicated as dead
-- 31.2% as alive
-- 14.55% as having conflicting results (indicated as both alive and dead)
+- 53.45% of the total were indicated as dead
+- 31.57% as alive
+- 14.98% as having conflicting results (indicated as both alive and dead)
 ```
-    There were 18054 unresolved cases out of 124121 total cases, 14.55%.
+    Chi-Square Test Results For End of Event:
+    There were 18590 unresolved cases out of 124121 total cases, 14.98%
 
     Contingency Table(raw numbers):
     Urbanicity      Rural  Urban     All
     binary_outcome                      
-    Alive            3052  35773   38825
-    Dead             6537  60705   67242
-    All              9589  96478  106067
+    Alive            3069  36119   39188
+    Dead             6476  59867   66343
+    All              9545  95986  105531
 
-    Contingency Table(Percents Excluding Unresolved):
-    Urbanicity      Rural  Urban   All
-    binary_outcome                    
-    Alive           31.83  37.08  36.6
-    Dead            68.17  62.92  63.4
+    Contingency Table(Percents):
+    Urbanicity      Rural  Urban    All
+    binary_outcome                     
+    Alive           32.15  37.63  37.13
+    Dead            67.85  62.37  62.87
+
+    Chi-Square Stat : 111.5372 
+    p-score: 0.0000
 ```
 
 In the (Peters et al, 2023), they found 14,704 (22.8%) of total cases were presumed alive, 1,128 (20.1%) for rural and 13,111 (23.0%) for urban. Given the challenges replicating the filtering criteria, there are a number of reasons that our numbers could be divergent. We do think that this imputation script needs additional attention. In addtion, given that the original authors fo this imputation method found cardiac events particularly rife with conflicting outcomes, there may be a better imputation method to use in the case of cardiac events.

@@ -154,12 +154,12 @@ def binary_outcome(df):
     ).astype(int)
 
     # Additional SBP and time difference logic  - This if statement was added, since 'eVitals_06' was not present in the pickle file at the time this was tested
-    # if 'sbp_time_diff' in df.columns and 'eVitals_06' in df.columns:
-    #     df['alive'] |= (
-    #         (df['eVitals_06'].between(60, 280)) &
-    #         (df['sbp_time_diff'] < 180) &
-    #         (df['sbp_time_diff'] > -60)
-    #    )
+    if 'sbp_time_diff' in df.columns and 'eVitals_06' in df.columns:
+        df['alive'] |= (
+            (df['eVitals_06'].between(60, 280)) &
+            (df['sbp_time_diff'] < 180) &
+            (df['sbp_time_diff'] > -60)
+        )
 
     # Convert alive to integers (1 for True, 0 for False)
     df['alive'] = df['alive'].astype(int)

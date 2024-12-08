@@ -19,18 +19,28 @@ In the paper, [Development of a Binary End-of-Event Outcome Indicator for the NE
 
 For this project, we attempted to create a Python script that would perform the same function.  Coding this script was challenging, as it required learning Stata code and implementing the analogous code in Python. The implemented code returned the following results. 
 
-- 54.17% were indicated as dead
-- 31.2% as alive
-- 14.55% as having conflicting results (indicated as both alive and dead)
+- 53.45% of the total were indicated as dead
+- 31.57% as alive
+- 14.98% as having conflicting results (indicated as both alive and dead)
 ```
-    There were 18054 unresolved cases out of 124121 total cases, 14.55%
+    Chi-Square Test Results For End of Event:
+    There were 18590 unresolved cases out of 124121 total cases, 14.98%
 
     Contingency Table(raw numbers):
     Urbanicity      Rural  Urban     All
     binary_outcome                      
-    Alive            3052  35773   38825
-    Dead             6537  60705   67242
-    All              9589  96478  106067
+    Alive            3069  36119   39188
+    Dead             6476  59867   66343
+    All              9545  95986  105531
+
+    Contingency Table(Percents):
+    Urbanicity      Rural  Urban    All
+    binary_outcome                     
+    Alive           32.15  37.63  37.13
+    Dead            67.85  62.37  62.87
+
+    Chi-Square Stat : 111.5372 
+    p-score: 0.0000
 ```
 This is not a bad starting place. In [Development of a Binary End-of-Event Outcome Indicator for the NEMSIS Public Release Research Dataset](https://doi.org/10.1080/10903127.2020.1794435) they found found about 10% of cardiac events to be indeterminable with a significant percentage having conflicting outcomes.
 
