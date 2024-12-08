@@ -339,7 +339,6 @@ In addition to the previous analyses performed, this project aimed to:
 
 However, by the end of the semester, we were still troubleshooting step 1 and will need to pass the completion of steps 1-4 to the inheritors of this project.  Our Python script replication of the indicator via 
 [outcome_predictor.py](data-analysis\src\outcome_predictor.py), using the sample NEMSIS dataset pickle file, cardiac_joins.pickle in [data-processing\data\processed](data-processing\data\processed) as input, produced the following results. 
-The implemented code returned the following results. 
 
 - 54.17% were indicated as dead
 - 31.2% as alive
