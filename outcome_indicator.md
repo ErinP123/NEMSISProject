@@ -17,19 +17,36 @@ To address this gap in the dataset, we worked on developing a script, [outcome_p
 ## Method
 In the paper, [Development of a Binary End-of-Event Outcome Indicator for the NEMSIS Public Release Research Dataset](https://doi.org/10.1080/10903127.2020.1794435), all of the data manipulations and calculations for the outcome indicator were performed in Stata Version 16.0. The Stata commands used for creating the binary end-of-event outcome indicator were included in Appendix A (supplemental material) and are also available from the authors as an annotated Stata “.do file.”
 
-For this project, we attempted to create a Python script that would perform the same function.  Coding this script was challenging, as it required learning Stata code and implementing the analogous code in Python.  
+For this project, we attempted to create a Python script that would perform the same function.  Coding this script was challenging, as it required learning Stata code and implementing the analogous code in Python. The implemented code returned the following results. 
 
-As mentioned in the README, when mishandled features (eVitals_01 and eTimes_11) are removed, the created script returns unrealistic results for outcome indication, requiring improvement. Out of 113,361 cases:
-- 56% were indicated as dead
-- 28.9% as alive
-- 10.1% as having conflicting results (indicated as both alive and dead)
+- 54.17% were indicated as dead
+- 31.2% as alive
+- 14.55% as having conflicting results (indicated as both alive and dead)
+```
+    There were 18054 unresolved cases out of 124121 total cases, 14.55%
 
+    Contingency Table(raw numbers):
+    Urbanicity      Rural  Urban     All
+    binary_outcome                      
+    Alive            3052  35773   38825
+    Dead             6537  60705   67242
+    All              9589  96478  106067
+```
+This is not a bad starting place. In [Differences in Out-of-Hospital Cardiac Arrest Management and Outcomes across Urban, Suburban, and Rural Settings](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076) they found found about 10% of cardiac events to be indeterminable with a significant percentage having conflicting outcomes.
+
+>The events with determinable outcomes appear
+representative of the entire set of ground 9-1-1 initiated
+scene responses that result in patient contact,
+but end-of-event outcomes could not be determined
+for some of the NEMSIS events—including 10.9% of
+cardiac arrest events. The majority (77%) of the cardiac
+arrest events without a determinable outcome
+had conflicting dead and alive indicators. (Miller et al, 2021)
 
 ## Troubleshooting / Challenges
 
 There are several potential reasons that could cause the script to be incorrect, which should be explored by the inheritors of this project (with the list below likely needing to be more comprehensive).  For example:
-- Faulty logic or syntax in the script 
-- Misshandling of features - currently need to resolve how the script handles. These features may help resolve conflicts 
+- Faulty logic or syntax in the script  
 - Choice of imputation method for missing NEMSIS codes/data (per [Differences in Out-of-Hospital Cardiac Arrest Management and Outcomes across Urban, Suburban, and Rural Settings](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076), m = 25 imputations using multiple
 imputation with chained equations to impute the missing variables was used and assessed)  The m = 25 imputations method was not used in this script and should be considered.
 - Choice of method for dealing with conflicting indicator results (one method that was used in the "Dead or Alive"? article that we hadn't explored was to indicate them as -1 and drop them)

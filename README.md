@@ -69,14 +69,15 @@ You can reproduce the tests run by using:
 make analysis
 ```
 
-We did test an alternative analysis method that relies on just-in-time sql queries of the the database rather than the generation of the full cardiac_joins.pickle. You can see this in table1.py. To run table1.py you must have made the rural and urban PcrKey tables. See those instructions in the [](data-processing/How-To-Build-DB.md) under optional step 5 of the database build.
+We did test an alternative analysis method that relies on just-in-time sql queries of the the database rather than the generation of the full cardiac_joins.pickle. You can see this in table1.py. To run table1.py you must have made the rural and urban PcrKey tables. See those instructions in the [](data-processing/How-To-Build-DB.md) under optional step 5 of the database build. This method takes less time at the outset as you save the time of building a large pickle file. However, it does take a similar amount of time when you account for running each query. This could be addressed through database optimization methods. This would be an interesting avenue to explore fo renxt steps.
 
-There are small differences 
+There are small differences between these two analyses methods. We attribute these to the data cleaning process required to use the data features in the python analysis code, cleaning that results in dropping some cases. We present the results from the python analysis script below since this included more tests and is easily reproduced by the make command.
 
 ## Findings
 
 ### Number of cases
-Our filtering resulted in 124,317 cases compared to 64,489 cases in the 2018 study. The 2018 NEMSIS dataset has about half as many results as the 2022 dataset (22.5 million in 2018 to 2022's 54 million)
+Our filtering resulted in 124,317 cases compared to 64,489 cases in the 2018 study. The 2018 NEMSIS dataset has about half as many events as the 2022 dataset (22.5 million in 2018 to 2022's 54 million). Keep in mind, that not all cases will have the data for each analysis test, so total cases per test will be less than 124,317.
+
 ```
 Total Included
 All incidents: 124317 || Rural: 11301, 9.09% || Urban: 113016, 90.91%
@@ -337,12 +338,30 @@ In addition to the previous analyses performed, this project aimed to:
 4. Perform sensitivity testing of the indicator imputation method by reporting True Positive Rates ("dead" prediction accuracy) and True Negative Rates ("alive" prediction accuracy) to ensure the robustness of the analyses.
 
 However, by the end of the semester, we were still troubleshooting step 1 and will need to pass the completion of steps 1-4 to the inheritors of this project.  Our Python script replication of the indicator via 
-[outcome_predictor.py](data-analysis\src\outcome_predictor.py), using the sample NEMSIS dataset pickle file, cardiac_joins.pickle in [data-processing\data\processed](data-processing\data\processed) as input, produced unrealistic results.  Out of 113,361 cases:
-- 56% were indicated as dead
-- 28.9% as alive
-- 10.1% as having conflicting results (indicated as both alive and dead)
+[outcome_predictor.py](data-analysis\src\outcome_predictor.py), using the sample NEMSIS dataset pickle file, cardiac_joins.pickle in [data-processing\data\processed](data-processing\data\processed) as input, produced the following results. 
+The implemented code returned the following results. 
 
-In the research paper, [“Dead or Alive?” Assessment of the Binary End-of-Event Outcome Indicator for the NEMSIS Public Research Dataset](https://doi.org/10.1080/10903127.2024.2389551), Table 1, "Summary of NEMSIS patient care reports (PCR events) for years 2017, 2018, 2019, 2020, 2021, and 2022 that involve ground transport and patient contact, and where a definitive end of event (“died” or “lived”) is indicated (3)", it was stated that for the year 2022, there was a mortality rate of 1.7%, and survival rate of 98.3%. So, we can conclude that the indicator was not working correctly and would need further work.
+- 54.17% were indicated as dead
+- 31.2% as alive
+- 14.55% as having conflicting results (indicated as both alive and dead)
+```
+    There were 18054 unresolved cases out of 124121 total cases, 14.55%.
+
+    Contingency Table(raw numbers):
+    Urbanicity      Rural  Urban     All
+    binary_outcome                      
+    Alive            3052  35773   38825
+    Dead             6537  60705   67242
+    All              9589  96478  106067
+
+    Contingency Table(Percents Excluding Unresolved):
+    Urbanicity      Rural  Urban   All
+    binary_outcome                    
+    Alive           31.83  37.08  36.6
+    Dead            68.17  62.92  63.4
+```
+
+In the (Peters et al, 2023), they found 14,704 (22.8%) of total cases were presumed alive, 1,128 (20.1%) for rural and 13,111 (23.0%) for urban. Given the challenges replicating the filtering criteria, there are a number of reasons that our numbers could be divergent. We do think that this imputation script needs additional attention. In addtion, given that the original authors fo this imputation method found cardiac events particularly rife with conflicting outcomes, there may be a better imputation method to use in the case of cardiac events.
 
 For further details regarding the background, challenges, and recommendations for the continuation of this part of the project, go to [outcome_indicator.md](outcome_indicator.md)
 

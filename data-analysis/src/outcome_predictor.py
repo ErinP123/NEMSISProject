@@ -46,9 +46,9 @@ def convert_data(filepath='./data-processing/data/processed/cardiac_joins.pickle
 
     # Ensure eVitals_01 and eTimes_11 are in datetime format if present
     if 'eVitals_01' in df.columns:
-        df['eVitals_01'] = pd.to_datetime(df['eVitals_01'], errors='coerce')
+        df['eVitals_01'] = pd.to_datetime(df['eVitals_01'],format='%d%b%Y:%H:%M:%S', errors='coerce')
     if 'eTimes_11' in df.columns:
-        df['eTimes_11'] = pd.to_datetime(df['eTimes_11'], errors='coerce')
+        df['eTimes_11'] = pd.to_datetime(df['eTimes_11'],format='%d%b%Y:%H:%M:%S', errors='coerce')
 
     return df
 
@@ -129,10 +129,10 @@ def binary_outcome(df):
     ).astype(int)
 
     # SBP and time difference logic - 
-    # if 'eVitals_01' in df.columns and 'eTimes_11' in df.columns:
-    #     df['sbp_time_diff'] = (df['eTimes_11'] - df['eVitals_01']).dt.total_seconds()
-    # else:
-    #     df['sbp_time_diff'] = np.nan
+    if 'eVitals_01' in df.columns and 'eTimes_11' in df.columns:
+        df['sbp_time_diff'] = (df['eTimes_11'] - df['eVitals_01']).dt.total_seconds()
+    else:
+        df['sbp_time_diff'] = np.nan
 
     # Presumptively alive logic 
     df['alive'] = (
@@ -187,6 +187,9 @@ def outcome_predict(df):
     percent.rename(index={0: 'Alive', 1: 'Dead'},inplace=True)
     chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
     print("\nChi-Square Test Results For End of Event:")
+    conflicts = df['binary_outcome'].isna().sum()
+    percent_conflicts = conflicts/df['binary_outcome'].shape[0]*100
+    print(f'There were {conflicts} unresolved cases out of {df['binary_outcome'].shape[0]} total cases, {percent_conflicts:.2f}%')
     print('\nContingency Table(raw numbers):')
     print(contingency_table)
     print('\nContingency Table(Percents):')
@@ -203,9 +206,10 @@ def main():
 
     # Apply outcome predictor logic 
     df = binary_outcome(df)
-    #print('Saving to new pickle file...')
-    # Save the DataFrame with binary outcome predictions to a csv for reviewing and testing purposes
-    #df.to_pickle('./data-processing/data/processed/cardiac_joins_outcomes.pickle')
+
+    print('Saving to new pickle file...')
+    # Save the DataFrame with binary outcome predictions to a pickle for further analysis
+    df.to_pickle('./data-processing/data/processed/cardiac_joins_outcomes.pickle')
     outcome_predict(df)
 
 if __name__ == "__main__":
