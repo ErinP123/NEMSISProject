@@ -120,7 +120,7 @@ def binary_outcome(df):
         (df['eScene_08'] == 2708009) |
         (df['eSituation_13'] == 2813007) |
         (df['eDisposition_19'] == 4219007) |
-        #(df['eDisposition_21'] == 4221009) |
+        (df['eDisposition_21'] == 4221009) |
         (df['eArrest_16'].isin([3016001, 3016005])) |
         (df['eArrest_18'] == 3018003) |
         (df['arrest03dead'] == 1) |
