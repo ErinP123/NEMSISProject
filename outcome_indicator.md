@@ -32,7 +32,7 @@ For this project, we attempted to create a Python script that would perform the 
     Dead             6537  60705   67242
     All              9589  96478  106067
 ```
-This is not a bad starting place. In [Differences in Out-of-Hospital Cardiac Arrest Management and Outcomes across Urban, Suburban, and Rural Settings](https://www.tandfonline.com/doi/full/10.1080/10903127.2021.2018076) they found found about 10% of cardiac events to be indeterminable with a significant percentage having conflicting outcomes.
+This is not a bad starting place. In [Development of a Binary End-of-Event Outcome Indicator for the NEMSIS Public Release Research Dataset](https://doi.org/10.1080/10903127.2020.1794435) they found found about 10% of cardiac events to be indeterminable with a significant percentage having conflicting outcomes.
 
 >The events with determinable outcomes appear
 representative of the entire set of ground 9-1-1 initiated
