@@ -379,6 +379,22 @@ It is very challenging to determine the exact query used in the study based on h
 
 A useful next step is to use the database to reproduced a more well defined article methodology. The outcome indicator offers one such example.
 
+### Comments on challenges of the NEMSIS Dataset
+In addition to the size of the dataset, the data itself is challenging to work with. As noted, this is made worse when authors do not specify their methodology in a way that supports replication. Even with that level of detail, as noted by Miller et al (2021),
+>Finally, the end-of-event indicator determinations
+depend on the documentation practices of the
+responding EMS systems and the attending EMS
+professionals, with many missing and sometimes
+contradictory entries. The NEMSIS dataset also does
+not delineate chart entries recorded in real time, versus
+those recorded after the conclusion of the event.
+This highlights the need for careful data entry by
+EMS clinicians and attentive data cleaning by data
+coordinators, but it is a commonly reported limitation
+of NEMSIS-based studies (12–14).(Miller et al, 2021)
+
+Hopefully they will continue to refine the data collection and entry methods. With so much data available, it seems likely that many import innovations in emergency response medicine can be gleaned. We hope the stakeholders and future student groups find this work helpful in progressing toward that end.
+
 ### Comments on the value of content expertise and the need for background knowledge building
 It is worth discussing the importance of having content experts and digging in and exploring the research base to help understand what results make sense. Engaging subject matter experts who can speak to use of and intpretation of the features and codes would be extremely valuable.
 
