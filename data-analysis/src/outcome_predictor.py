@@ -12,53 +12,25 @@
 
 import pandas as pd
 import numpy as np
+import scipy.stats as stats
+from pscoreanalysis import clean_dataframe
 
 # Clean DataFrame Function
-def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pickle'): # Check that the path is correct
+def convert_data(filepath='./data-processing/data/processed/cardiac_joins.pickle'): # Check that the path is correct
     """
     Cleans the dataframe by removing spaces, fixing data types, and 
     converting relevant columns to numeric types.
     """
-    # Load and clean data 
-    df = pd.read_pickle(filepath)
-    df.columns = df.columns.str.replace(r'["\']', '', regex=True)
-    
-    # Remove leading and trailing spaces from column names and convert to lowercase 
-    df['Urbanicity'] = df['Urbanicity'].astype(str)
-    df = df.drop(df[df['Urbanicity'].str.strip() == ''].index)
-    df['Urbanicity'] = df['Urbanicity'].str.strip()
-    
-    # Convert 'ageinyear' to integers
-    df['ageinyear'] = df['ageinyear'].astype(int)
-    
-    # Convert 'EMSSystemResponseTimeMin' to float and remove spaces and periods in the values 
-    df['EMSSystemResponseTimeMin'] = df['EMSSystemResponseTimeMin'].astype(str).str.replace('. ', '')
-    df = df.drop(df[df['EMSSystemResponseTimeMin'].str.strip() == ''].index)
-    df['EMSSystemResponseTimeMin'] = df['EMSSystemResponseTimeMin'].astype(float)
-
-    # Clean up specific columns with expected values and convert to numeric types 
-    columns_to_clean = [
-        'eArrest_01', 'eArrest_02', 'eArrest_05', 'eArrest_11', 'eArrest_16',
-        'eArrest_18', 'eDisposition_12', 'eDisposition_19', 'eOutcome_01',
-        'eOutcome_02', 'ePatient_13', 'eResponse_15', 'eScene_08', 'eScene_09',
-        'eSituation_02', 'eSituation_13', 'eArrest_03', 'eArrest_04',
-        'eArrest_09', 'eArrest_12', 'eMedications_03', 'eProcedures_03',
-        'eVitals_06', 'eArrest_17', 'eVitals_01', 'eTimes_11'
-    ]
-    
+    df=clean_dataframe(filepath)
+ 
     # Check for missing columns and add them with NaN values 
-    missing_columns = [col for col in columns_to_clean if col not in df.columns]
-    if missing_columns:
-        print(f"Warning: The following expected columns are missing from the file: {missing_columns}")
-        for col in missing_columns:
-            # Add missing columns with NaN values 
-            df[col] = np.nan
+    # missing_columns = [col for col in columns_to_clean if col not in df.columns]
+    # if missing_columns:
+    #     print(f"Warning: The following expected columns are missing from the file: {missing_columns}")
+    #     for col in missing_columns:
+    #         # Add missing columns with NaN values 
+    #         df[col] = np.nan
 
-    # Clean up columns with expected values and convert to numeric types 
-    for col in columns_to_clean:
-        if col in df.columns:
-            # Convert to string first, then clean
-            df[col] = df[col].astype(str).str.replace(r'\s+', '', regex=True).str.strip()
 
     # Convert relevant columns to numeric, except eVitals_01 and eTimes_11
     columns_to_convert = [
@@ -74,9 +46,9 @@ def clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pic
 
     # Ensure eVitals_01 and eTimes_11 are in datetime format if present
     if 'eVitals_01' in df.columns:
-        df['eVitals_01'] = pd.to_datetime(df['eVitals_01'], errors='coerce')
+        df['eVitals_01'] = pd.to_datetime(df['eVitals_01'],format='%d%b%Y:%H:%M:%S', errors='coerce')
     if 'eTimes_11' in df.columns:
-        df['eTimes_11'] = pd.to_datetime(df['eTimes_11'], errors='coerce')
+        df['eTimes_11'] = pd.to_datetime(df['eTimes_11'],format='%d%b%Y:%H:%M:%S', errors='coerce')
 
     return df
 
@@ -85,7 +57,7 @@ def add_intermediate_variables(df):
     """
     Adds intermediate variables per Stata Code logic.
     """
-    # Ensure column exists and add it with NaN values if missing 
+    #Ensure column exists and add it with NaN values if missing 
     def ensure_column_exists(dataframe, column_name):
         if column_name not in dataframe.columns:
             print(f"Warning: Column '{column_name}' is missing. Creating it with NaN values.")
@@ -93,7 +65,7 @@ def add_intermediate_variables(df):
 
     # Ensure all required columns are present in the dataframe
     required_columns = [
-        'eArrest_03', 'eProcedures_03', #'eProcedure_02' (should be included, wasn't present in the pickle file at the time this was tested),
+        'eArrest_03', 'eProcedures_03', 
         'eArrest_12', 'eArrest_17'
     ]
     for col in required_columns:
@@ -111,9 +83,8 @@ def add_intermediate_variables(df):
 
     # CPR or Defib documented as a procedure (proc03resus) 
     df['proc03resus'] = (
-        df['eProcedures_03'].isin([429283006, 89666000, 426220008]) #&
-        #(df['eProcedures_02'] != 9923003) # eProcedures_02 should be included, but wasn't present in the pickle file at the time this was tested
-    ).astype(int)
+        df['eProcedures_03'].isin([429283006, 89666000, 426220008]))
+  
 
     # Arrest cases with no ROSC (arrest12dead) 
     df['arrest12dead'] = (df['eArrest_12'] == 3012001).astype(int)
@@ -207,16 +178,39 @@ def binary_outcome(df):
 
     return df
 
+def outcome_predict(df):
+    '''analysis of prediction quick from ep'''
+    contingency_table=pd.crosstab(df['binary_outcome'], df['Urbanicity'],margins=True)
+    percent = pd.crosstab(df['binary_outcome'], df['Urbanicity'], normalize='columns',margins=True)*100
+
+    contingency_table.rename(index={0: 'Alive', 1: 'Dead'},inplace=True)
+    percent.rename(index={0: 'Alive', 1: 'Dead'},inplace=True)
+    chi2, p, dof, expected = stats.chi2_contingency(contingency_table)
+    print("\nChi-Square Test Results For End of Event:")
+    conflicts = df['binary_outcome'].isna().sum()
+    percent_conflicts = conflicts/df['binary_outcome'].shape[0]*100
+    print(f'There were {conflicts} unresolved cases out of {df['binary_outcome'].shape[0]} total cases, {percent_conflicts:.2f}%')
+    print('\nContingency Table(raw numbers):')
+    print(contingency_table)
+    print('\nContingency Table(Percents):')
+    print(percent.round(2))
+
+    print(f"\n Chi-Square Stat : {chi2:.4f} ")
+    print(f"p-score: {p:.4f}")
+
+
 # Main Function 
 def main():
     # Load and clean the DataFrame 
-    df = clean_dataframe(filepath='./data-processing/data/processed/cardiac_joins.pickle') # Check that the path is correct
+    df = convert_data(filepath='./data-processing/data/processed/cardiac_joins.pickle') # Check that the path is correct
 
     # Apply outcome predictor logic 
     df = binary_outcome(df)
 
-    # Save the DataFrame with binary outcome predictions to a csv for reviewing and testing purposes
-    # df.to_csv('./data-processing/data/processed/cardiac_joins_outcomes.csv')
+    print('Saving to new pickle file...')
+    # Save the DataFrame with binary outcome predictions to a pickle for further analysis
+    df.to_pickle('./data-processing/data/processed/cardiac_joins_outcomes.pickle')
+    outcome_predict(df)
 
 if __name__ == "__main__":
     main()

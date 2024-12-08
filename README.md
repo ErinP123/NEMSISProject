@@ -69,14 +69,15 @@ You can reproduce the tests run by using:
 make analysis
 ```
 
-We did test an alternative analysis method that relies on just-in-time sql queries of the the database rather than the generation of the full cardiac_joins.pickle. You can see this in table1.py. To run table1.py you must have made the rural and urban PcrKey tables. See those instructions in the [](data-processing/How-To-Build-DB.md) under optional step 5 of the database build.
+We did test an alternative analysis method that relies on just-in-time sql queries of the the database rather than the generation of the full cardiac_joins.pickle. You can see this in table1.py. To run table1.py you must have made the rural and urban PcrKey tables. See those instructions in the [](data-processing/How-To-Build-DB.md) under optional step 5 of the database build. This method takes less time at the outset as you save the time of building a large pickle file. However, it does take a similar amount of time when you account for running each query. This could be addressed through database optimization methods. This would be an interesting avenue to explore fo renxt steps.
 
-There are small differences 
+There are small differences between these two analyses methods. We attribute these to the data cleaning process required to use the data features in the python analysis code, cleaning that results in dropping some cases. We present the results from the python analysis script below since this included more tests and is easily reproduced by the make command.
 
 ## Findings
 
 ### Number of cases
-Our filtering resulted in 124,317 cases compared to 64,489 cases in the 2018 study. The 2018 NEMSIS dataset has about half as many results as the 2022 dataset (22.5 million in 2018 to 2022's 54 million)
+Our filtering resulted in 124,317 cases compared to 64,489 cases in the 2018 study. The 2018 NEMSIS dataset has about half as many events as the 2022 dataset (22.5 million in 2018 to 2022's 54 million). Keep in mind, that not all cases will have the data for each analysis test, so total cases per test will be less than 124,317.
+
 ```
 Total Included
 All incidents: 124317 || Rural: 11301, 9.09% || Urban: 113016, 90.91%
@@ -337,12 +338,33 @@ In addition to the previous analyses performed, this project aimed to:
 4. Perform sensitivity testing of the indicator imputation method by reporting True Positive Rates ("dead" prediction accuracy) and True Negative Rates ("alive" prediction accuracy) to ensure the robustness of the analyses.
 
 However, by the end of the semester, we were still troubleshooting step 1 and will need to pass the completion of steps 1-4 to the inheritors of this project.  Our Python script replication of the indicator via 
-[outcome_predictor.py](data-analysis\src\outcome_predictor.py), using the sample NEMSIS dataset pickle file, cardiac_joins.pickle in [data-processing\data\processed](data-processing\data\processed) as input, produced unrealistic results.  Out of 113,361 cases:
-- 56% were indicated as dead
-- 28.9% as alive
-- 10.1% as having conflicting results (indicated as both alive and dead)
+[outcome_predictor.py](data-analysis\src\outcome_predictor.py), using the sample NEMSIS dataset pickle file, cardiac_joins.pickle in [data-processing\data\processed](data-processing\data\processed) as input, produced the following results. 
 
-In the research paper, [“Dead or Alive?” Assessment of the Binary End-of-Event Outcome Indicator for the NEMSIS Public Research Dataset](https://doi.org/10.1080/10903127.2024.2389551), Table 1, "Summary of NEMSIS patient care reports (PCR events) for years 2017, 2018, 2019, 2020, 2021, and 2022 that involve ground transport and patient contact, and where a definitive end of event (“died” or “lived”) is indicated (3)", it was stated that for the year 2022, there was a mortality rate of 1.7%, and survival rate of 98.3%. So, we can conclude that the indicator was not working correctly and would need further work.
+- 53.45% of the total were indicated as dead
+- 31.57% as alive
+- 14.98% as having conflicting results (indicated as both alive and dead)
+```
+    Chi-Square Test Results For End of Event:
+    There were 18590 unresolved cases out of 124121 total cases, 14.98%
+
+    Contingency Table(raw numbers):
+    Urbanicity      Rural  Urban     All
+    binary_outcome                      
+    Alive            3069  36119   39188
+    Dead             6476  59867   66343
+    All              9545  95986  105531
+
+    Contingency Table(Percents):
+    Urbanicity      Rural  Urban    All
+    binary_outcome                     
+    Alive           32.15  37.63  37.13
+    Dead            67.85  62.37  62.87
+
+    Chi-Square Stat : 111.5372 
+    p-score: 0.0000
+```
+
+In the (Peters et al, 2023), they found 14,704 (22.8%) of total cases were presumed alive, 1,128 (20.1%) for rural and 13,111 (23.0%) for urban. Given the challenges replicating the filtering criteria, there are a number of reasons that our numbers could be divergent. We do think that this imputation script needs additional attention. In addtion, given that the original authors fo this imputation method found cardiac events particularly rife with conflicting outcomes, there may be a better imputation method to use in the case of cardiac events.
 
 For further details regarding the background, challenges, and recommendations for the continuation of this part of the project, go to [outcome_indicator.md](outcome_indicator.md)
 
@@ -359,6 +381,22 @@ make impute
 It is very challenging to determine the exact query used in the study based on how it is described in the article (for example, cases involving trauma/injury need to be filtered out, and many features in the database contain codes that might indicate trauma/injury). Determining filtering criteria has proven to be one of the most challenging aspects of this project, even with correspondence with the article authors and conversations with the project stakeholders.
 
 A useful next step is to use the database to reproduced a more well defined article methodology. The outcome indicator offers one such example.
+
+### Comments on challenges of the NEMSIS Dataset
+In addition to the size of the dataset, the data itself is challenging to work with. As noted, this is made worse when authors do not specify their methodology in a way that supports replication. Even with that level of detail, as noted by Miller et al (2021),
+>Finally, the end-of-event indicator determinations
+depend on the documentation practices of the
+responding EMS systems and the attending EMS
+professionals, with many missing and sometimes
+contradictory entries. The NEMSIS dataset also does
+not delineate chart entries recorded in real time, versus
+those recorded after the conclusion of the event.
+This highlights the need for careful data entry by
+EMS clinicians and attentive data cleaning by data
+coordinators, but it is a commonly reported limitation
+of NEMSIS-based studies (12–14).(Miller et al, 2021)
+
+Hopefully they will continue to refine the data collection and entry methods. With so much data available, it seems likely that many import innovations in emergency response medicine can be gleaned. We hope the stakeholders and future student groups find this work helpful in progressing toward that end.
 
 ### Comments on the value of content expertise and the need for background knowledge building
 It is worth discussing the importance of having content experts and digging in and exploring the research base to help understand what results make sense. Engaging subject matter experts who can speak to use of and intpretation of the features and codes would be extremely valuable.

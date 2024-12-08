@@ -10,21 +10,14 @@ def clean_dataframe(filepath='data-processing/data/processed/cardiac_joins.pickl
     df['Urbanicity']=df['Urbanicity'].str.strip()
     df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].str.replace('. ', '')
     df=df.drop(df[df['EMSSystemResponseTimeMin'].str.strip() == ''].index)
-    df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].astype(float) #everythin is an OBJECT
-    df['ageinyear']=df['ageinyear'].astype(float)
 
-    columns=['eArrest_01', 'eArrest_02', 'eArrest_05', 'eArrest_11', 'eArrest_16',
-       'eArrest_18', 'eDisposition_12', 'eDisposition_19', 'eOutcome_01',
-       'eOutcome_02', 'ePatient_13', 'eResponse_15', 'eScene_08', 'eScene_09',
-       'eSituation_02', 'eSituation_13', 'eArrest_03', 'eArrest_04',
-       'eArrest_09', 'eArrest_12', 'eMedications_03', 'eMedications_05', 'eMedications_06', 'eProcedures_03',
-       'eVitals_06', 'eArrest_17'] #list of columns with trailing spaces
-
+    columns=(df.columns.tolist())
     for col in columns: 
         df[col]=df[col].str.replace(r'\s+', '', regex=True).str.strip() #strip the spaces
     
     df['eMedications_05']=df['eMedications_05'].astype(float) #makes float for use in later analysis
-    
+    df['EMSSystemResponseTimeMin']=df['EMSSystemResponseTimeMin'].astype(float) #everythin is an OBJECT
+    df['ageinyear']=df['ageinyear'].astype(float)
     df['Urbanicity'] = df['Urbanicity'].apply(
         lambda place: 'Urban' if place in ['Urban', 'Suburban']
         else 'Rural' if place in ['Rural', 'Wilderness'] 
