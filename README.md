@@ -69,9 +69,9 @@ You can reproduce the tests run by using:
 make analysis
 ```
 
-We did test an alternative analysis method that relies on just-in-time sql queries of the the database rather than the generation of the full cardiac_joins.pickle. You can see this in table1.py. To run table1.py you must have made the rural and urban PcrKey tables. See those instructions in the [](data-processing/How-To-Build-DB.md) under optional step 5 of the database build. This method takes less time at the outset as you save the time of building a large pickle file. However, it does take a similar amount of time when you account for running each query. This could be addressed through database optimization methods. This would be an interesting avenue to explore fo renxt steps.
+We did test an alternative analysis method that relies on just-in-time sql queries of the the database rather than the generation of the full cardiac_joins.pickle. You can see this in table1.py. To run table1.py you must have made the rural and urban PcrKey tables. See those instructions in the [](data-processing/How-To-Build-DB.md) under optional step 5 of the database build. This method takes less time at the outset as you save the time of building a large pickle file. However, it does take a similar amount of time when you account for running each query. This could be addressed through database optimization methods. This would be an interesting avenue to explore fo next steps.
 
-There are small differences between these two analyses methods. We attribute these to the data cleaning process required to use the data features in the python analysis code, cleaning that results in dropping some cases. We present the results from the python analysis script below since this included more tests and is easily reproduced by the make command.
+There are small differences between these two analyses methods. We attribute these to the data cleaning process required to use the data features in the python analysis code, cleaning that results in dropping some cases. But these differences are another avenue worth exploring. We present the results from the python analysis script below since this included more tests and is easily reproduced by the make command.
 
 ## Findings
 
